@@ -1,0 +1,18 @@
+# Ignore everything in wp-content
+/*
+
+# Keep .github
+!/.github
+
+# Keep .gitignore
+!/.gitignore
+
+# Keep themes folder
+!/themes
+
+# Ignore all themes
+/themes/*
+
+# Keep ONLY this theme
+!/themes/my-ollie-child
+!/themes/my-ollie-child/**

@@ -1,0 +1,33 @@
+name: Deploy WordPress
+on:
+  push:
+    branches:
+      - main
+jobs:
+  deploy:
+    name: 🚀 Deploy Child Theme
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Deploy Child Theme
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          set -e
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H shell.express.conves.io >> ~/.ssh/known_hosts
+          echo "=== Remote rsync version ==="
+          ssh \
+            -i ~/.ssh/deploy_key \
+            -o StrictHostKeyChecking=no \
+            susrfbd9a7@shell.express.conves.io \
+            "rsync --version"
+          echo "=== Deploying child theme ==="
+          rsync \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
+            -rltv \
+            ./themes/my-ollie-child/ \
+            susrfbd9a7@shell.express.conves.io:/srv/htdocs/wp-content/themes/my-ollie-child/
