@@ -18,16 +18,16 @@ jobs:
           mkdir -p ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -H shell.express.conves.io >> ~/.ssh/known_hosts
+          ssh-keyscan -H cc10-3.conves.io >> ~/.ssh/known_hosts
           echo "=== Remote rsync version ==="
           ssh \
             -i ~/.ssh/deploy_key \
             -o StrictHostKeyChecking=no \
-            susrfbd9a7@shell.express.conves.io \
+            susrfbd9a7@cc10-3.conves.io \
             "rsync --version"
           echo "=== Deploying child theme ==="
           rsync \
             -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
             -rltv \
             ./themes/my-ollie-child/ \
-            susrfbd9a7@shell.express.conves.io:/srv/htdocs/wp-content/themes/my-ollie-child/
+            susrfbd9a7@cc10-3.conves.io:/srv/htdocs/wp-content/themes/my-ollie-child/
