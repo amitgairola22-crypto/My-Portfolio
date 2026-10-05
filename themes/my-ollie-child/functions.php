@@ -1,7 +1,22 @@
 <?php
 
-add_action( 'wp_enqueue_scripts', 'my_ollie_child_enqueue_styles' );
-function my_ollie_child_enqueue_styles() {
+add_action( 'wp_enqueue_scripts', 'cop_enqueue_tokens', 5 );
+function cop_enqueue_tokens() {
+	wp_enqueue_style(
+		'cop-tokens',
+		get_stylesheet_directory_uri() . '/assets/css/tokens.css',
+		array(),
+		filemtime( get_stylesheet_directory() . '/assets/css/tokens.css' )
+	);
+}
+
+add_action( 'after_setup_theme', 'cop_add_editor_tokens' );
+function cop_add_editor_tokens() {
+	add_editor_style( 'assets/css/tokens.css' );
+}
+
+add_action( 'wp_enqueue_scripts', 'cop_enqueue_styles' );
+function cop_enqueue_styles() {
 	wp_enqueue_style(
 		'ollie-parent-style',
 		get_template_directory_uri() . '/style.css'
@@ -10,7 +25,7 @@ function my_ollie_child_enqueue_styles() {
 	wp_enqueue_style(
 		'my-ollie-child-style',
 		get_stylesheet_uri(),
-		array( 'ollie-parent-style' ),
+		array( 'ollie-parent-style', 'cop-tokens' ),
 		wp_get_theme()->get( 'Version' )
 	);
 }

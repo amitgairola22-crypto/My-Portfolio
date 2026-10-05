@@ -3,21 +3,3 @@ Theme Name: City of Palms Classic
 Template: ollie
 Version: 1.0.0
 */
-
-body {
-  background-color: deepskyblue !important;
-}
-
-h1, h2, h3 {
-  color: limegreen !important;
-  border: 3px dashed orange !important;
-}
-
-a {
-  text-decoration: underline wavy red !important;
-}
-
-button, input[type="submit"] {
-  background-color: purple !important;
-  color: yellow !important;
-}
