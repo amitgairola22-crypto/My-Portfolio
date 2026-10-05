@@ -1,0 +1,156 @@
+{
+    "key": "group_cop_premiere_game",
+    "title": "COP — Premiere Game",
+    "fields": [
+        {
+            "key": "field_pg_number",
+            "label": "Game number",
+            "name": "game_number",
+            "type": "number",
+            "instructions": "1–7.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "min": 1
+        },
+        {
+            "key": "field_pg_status",
+            "label": "Status",
+            "name": "status",
+            "type": "select",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "scheduled",
+            "choices": {
+                "scheduled": "Scheduled",
+                "in_progress": "In progress",
+                "final": "Final",
+                "postponed": "Postponed / TBD"
+            }
+        },
+        {
+            "key": "field_pg_home",
+            "label": "Home team",
+            "name": "home_team",
+            "type": "post_object",
+            "instructions": "Home team (white uniforms) is the team listed first on the tournament sheet. Points at cop_team — five Premiere schools also play the Classic and must reuse the SAME team record, not a duplicate.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "cop_team"
+            ],
+            "return_format": "id"
+        },
+        {
+            "key": "field_pg_away",
+            "label": "Away team",
+            "name": "away_team",
+            "type": "post_object",
+            "instructions": "",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "cop_team"
+            ],
+            "return_format": "id"
+        },
+        {
+            "key": "field_pg_home_score",
+            "label": "Home score",
+            "name": "home_score",
+            "type": "number",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "min": 0
+        },
+        {
+            "key": "field_pg_away_score",
+            "label": "Away score",
+            "name": "away_score",
+            "type": "number",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "min": 0
+        },
+        {
+            "key": "field_pg_tipoff",
+            "label": "Tip-off",
+            "name": "tipoff",
+            "type": "date_time_picker",
+            "instructions": "Eastern time. All 2026 Premiere games are Saturday, Dec. 12 at Bishop Verot HS.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_pg_recap",
+            "label": "Recap",
+            "name": "recap",
+            "type": "textarea",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "rows": 4
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "cop_premiere_game"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Separate event: 8th Annual City of Palms Premiere, Dec. 12, Bishop Verot HS. Deliberately NOT cop_game so no Classic query can pick it up.",
+    "show_in_rest": 1,
+    "modified": 1791196698
+}

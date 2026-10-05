@@ -1,0 +1,318 @@
+{
+    "key": "group_cop_settings",
+    "title": "COP — Site Settings",
+    "fields": [
+        {
+            "key": "field_set_tab_phase",
+            "label": "Phase",
+            "name": "tab_phase",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_set_phase",
+            "label": "Homepage phase",
+            "name": "homepage_phase",
+            "type": "select",
+            "instructions": "Leave on Automatic in normal operation. The forced settings exist for rehearsal and for the day something goes wrong. See homepage-switch.php.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "auto",
+            "choices": {
+                "auto": "Automatic (by date)",
+                "preseason": "Force — Preseason",
+                "in_tournament": "Force — In tournament",
+                "recap": "Force — Recap"
+            }
+        },
+        {
+            "key": "field_set_year",
+            "label": "Current tournament year",
+            "name": "current_year",
+            "type": "taxonomy",
+            "instructions": "Every front-end query scopes to this term unless the visitor is in the archive.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "taxonomy": "cop_year",
+            "field_type": "select",
+            "return_format": "id"
+        },
+        {
+            "key": "field_set_start",
+            "label": "Tournament start",
+            "name": "tournament_start",
+            "type": "date_picker",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "Y-m-d",
+            "display_format": "M j, Y"
+        },
+        {
+            "key": "field_set_end",
+            "label": "Tournament end",
+            "name": "tournament_end",
+            "type": "date_picker",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "Y-m-d",
+            "display_format": "M j, Y"
+        },
+        {
+            "key": "field_set_datelabel",
+            "label": "Date label",
+            "name": "date_label",
+            "type": "text",
+            "instructions": "The typeset form used in the hero. En dash, not hyphen.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "Dec. 18–23, 2026"
+        },
+        {
+            "key": "field_set_milestone",
+            "label": "Milestone",
+            "name": "milestone",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "50 Years"
+        },
+        {
+            "key": "field_set_tab_tickets",
+            "label": "Tickets",
+            "name": "tab_tickets",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_set_tickets_url",
+            "label": "Ticketing URL",
+            "name": "tickets_url",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_set_tiers",
+            "label": "Ticket tiers",
+            "name": "ticket_tiers",
+            "type": "repeater",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "button_label": "Add tier",
+            "sub_fields": [
+                {
+                    "key": "field_tier_name",
+                    "label": "Name",
+                    "name": "name",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_tier_price",
+                    "label": "Price",
+                    "name": "price",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placeholder": "$200"
+                },
+                {
+                    "key": "field_tier_onsale",
+                    "label": "On sale",
+                    "name": "on_sale",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placeholder": "June 6, 2026"
+                },
+                {
+                    "key": "field_tier_note",
+                    "label": "Note",
+                    "name": "note",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    }
+                }
+            ]
+        },
+        {
+            "key": "field_set_tab_ticker",
+            "label": "Ticker",
+            "name": "tab_ticker",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_set_ticker_on",
+            "label": "Show announcement ticker",
+            "name": "ticker_enabled",
+            "type": "true_false",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "ui": 1,
+            "default_value": 0
+        },
+        {
+            "key": "field_set_ticker_msg",
+            "label": "Ticker message",
+            "name": "ticker_message",
+            "type": "text",
+            "instructions": "One sentence. If it wraps, it is too long.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_set_ticker_on",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": 90
+        },
+        {
+            "key": "field_set_ticker_url",
+            "label": "Ticker link",
+            "name": "ticker_url",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_set_ticker_on",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "cop-settings"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 1,
+    "modified": 1791196698
+}

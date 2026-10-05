@@ -1,0 +1,514 @@
+{
+    "key": "group_cop_game",
+    "title": "COP — Game",
+    "fields": [
+        {
+            "key": "field_game_number",
+            "label": "Game number",
+            "name": "game_number",
+            "type": "number",
+            "instructions": "The tournament's own game number (1–38). Authoritative ordering key and how every feed below is expressed. Unique within a tournament year.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "min": 1
+        },
+        {
+            "key": "field_game_status",
+            "label": "Status",
+            "name": "status",
+            "type": "select",
+            "instructions": "The entire live surface keys off this field. Use \"Pending\" only for the two challenge-round games whose teams are genuinely undetermined (\"0-2 team TBA\"). Derived games are \"Scheduled\" — see the Matchup source tab.",
+            "required": 1,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "scheduled",
+            "choices": {
+                "scheduled": "Scheduled",
+                "pending": "Pending — participants unknown",
+                "in_progress": "In progress",
+                "final": "Final",
+                "postponed": "Postponed / TBD"
+            }
+        },
+        {
+            "key": "field_game_tab_teams",
+            "label": "Teams",
+            "name": "tab_teams",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_game_away",
+            "label": "Away team",
+            "name": "away_team",
+            "type": "post_object",
+            "instructions": "Optional. Before the draw, a game may exist with a round and time but no teams — templates must render a pending state, not a placeholder matchup.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "cop_team"
+            ],
+            "return_format": "id"
+        },
+        {
+            "key": "field_game_home",
+            "label": "Home team",
+            "name": "home_team",
+            "type": "post_object",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "cop_team"
+            ],
+            "return_format": "id"
+        },
+        {
+            "key": "field_game_away_score",
+            "label": "Away score",
+            "name": "away_score",
+            "type": "number",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "min": 0
+        },
+        {
+            "key": "field_game_home_score",
+            "label": "Home score",
+            "name": "home_score",
+            "type": "number",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "min": 0
+        },
+        {
+            "key": "field_game_tab_feeds",
+            "label": "Matchup source",
+            "name": "tab_feeds",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_game_is_derived",
+            "label": "Participants are derived",
+            "name": "is_derived",
+            "type": "true_false",
+            "instructions": "Tick for consolation, challenge, fifth-place, third-place, semifinal and championship games — any game whose teams come out of earlier results rather than the draw. 12 of the 38 games in 2026. A derived game is NOT the same as a pending one: it is fully known, just not yet resolved.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 0,
+            "ui": 1
+        },
+        {
+            "key": "field_game_feed_home_game",
+            "label": "Home comes from game #",
+            "name": "feed_home_game",
+            "type": "number",
+            "instructions": "Game number this slot feeds from.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_game_is_derived",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "min": 1
+        },
+        {
+            "key": "field_game_feed_home_result",
+            "label": "Home takes the",
+            "name": "feed_home_result",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_game_is_derived",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "winner",
+            "choices": {
+                "winner": "Winner of",
+                "loser": "Loser of"
+            }
+        },
+        {
+            "key": "field_game_feed_away_game",
+            "label": "Away comes from game #",
+            "name": "feed_away_game",
+            "type": "number",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_game_is_derived",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "min": 1
+        },
+        {
+            "key": "field_game_feed_away_result",
+            "label": "Away takes the",
+            "name": "feed_away_result",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_game_is_derived",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "winner",
+            "choices": {
+                "winner": "Winner of",
+                "loser": "Loser of"
+            }
+        },
+        {
+            "key": "field_game_matchup_label",
+            "label": "Matchup label",
+            "name": "matchup_label",
+            "type": "text",
+            "instructions": "What the site shows until the feeding games are final — e.g. \"Gm 2 loser vs. Gm 4 loser\". Render THIS, not a placeholder or an empty slot. Auto-composable from the feeds above; stored as text so the tournament can override wording.",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_game_is_derived",
+                        "operator": "==",
+                        "value": "1"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_game_tab_sched",
+            "label": "Schedule",
+            "name": "tab_schedule",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_game_datetime",
+            "label": "Tip-off",
+            "name": "tipoff",
+            "type": "date_time_picker",
+            "instructions": "Eastern time. Empty means TBD — render as TBD, never as a guess.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "display_format": "D, M j, Y g:i a",
+            "return_format": "Y-m-d H:i:s",
+            "first_day": 0
+        },
+        {
+            "key": "field_game_court",
+            "label": "Court",
+            "name": "court",
+            "type": "text",
+            "instructions": "e.g. \"Main\" — only if more than one court is in use.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_game_bracket_pos",
+            "label": "Bracket position",
+            "name": "bracket_position",
+            "type": "number",
+            "instructions": "Ordering within the round, top to bottom. Drives BracketTree layout. Classic series only.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_game_tab_live",
+            "label": "Live",
+            "name": "tab_live",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_game_period",
+            "label": "Period",
+            "name": "period",
+            "type": "select",
+            "instructions": "Only meaningful while status is In progress.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "allow_null": 1,
+            "choices": {
+                "1": "1st",
+                "2": "2nd",
+                "3": "3rd",
+                "4": "4th",
+                "HALF": "Halftime",
+                "OT": "OT",
+                "2OT": "2OT"
+            }
+        },
+        {
+            "key": "field_game_clock",
+            "label": "Clock",
+            "name": "clock",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "maxlength": 5,
+            "placeholder": "4:21"
+        },
+        {
+            "key": "field_game_tab_after",
+            "label": "After",
+            "name": "tab_after",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_game_recap",
+            "label": "Recap",
+            "name": "recap",
+            "type": "wysiwyg",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "media_upload": 0,
+            "toolbar": "basic",
+            "delay": 1
+        },
+        {
+            "key": "field_game_mvp",
+            "label": "Standout player",
+            "name": "standout",
+            "type": "post_object",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "post_type": [
+                "cop_player"
+            ],
+            "return_format": "id"
+        },
+        {
+            "key": "field_game_box",
+            "label": "Box score URL",
+            "name": "box_score_url",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_game_stream",
+            "label": "Stream URL",
+            "name": "stream_url",
+            "type": "url",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_game_tv",
+            "label": "Televised",
+            "name": "is_televised",
+            "type": "true_false",
+            "instructions": "Marked \"/ TV\" on the tournament schedule. 2026: games 30, 31, 37, 38.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 0,
+            "ui": 1
+        },
+        {
+            "key": "field_game_label",
+            "label": "Game label",
+            "name": "game_label",
+            "type": "text",
+            "instructions": "Named games only — \"City of Palms Tipoff\", \"Hugh Thimlar Tribute\", \"Signature Series Championship\", \"City of Palms Championship\". Leave empty otherwise.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "cop_game"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 1,
+    "modified": 1791196698
+}
