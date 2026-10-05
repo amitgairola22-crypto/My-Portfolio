@@ -30,4 +30,4 @@ jobs:
             -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
             -rltv \
             ./themes/my-ollie-child/ \
-            susrfbd9a7@cc10-3.conves.io:/srv/htdocs/wp-content/themes/my-ollie-child/
+            susrfbd9a7@cc10-3.conves.io:/var/convesio/wordpress/wp-content/themes/my-ollie-child/
