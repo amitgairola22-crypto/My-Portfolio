@@ -12,3 +12,12 @@ h1, h2, h3 {
   color: limegreen !important;
   border: 3px dashed orange !important;
 }
+
+a {
+  text-decoration: underline wavy red !important;
+}
+
+button, input[type="submit"] {
+  background-color: purple !important;
+  color: yellow !important;
+}
