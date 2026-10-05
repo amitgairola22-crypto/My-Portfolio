@@ -16,12 +16,12 @@ jobs:
         run: |
           set -e
           mkdir -p ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/authorized_keys
+          chmod 600 ~/.ssh/authorized_keys
           ssh-keyscan -H cc10-3.conves.io >> ~/.ssh/known_hosts
           echo "=== Remote rsync version ==="
           ssh \
-            -i ~/.ssh/deploy_key \
+            -i ~/.ssh/authorized_keys \
             -o StrictHostKeyChecking=no \
             susrfbd9a7@cc10-3.conves.io \
             "rsync --version"
