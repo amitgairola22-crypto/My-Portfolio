@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cop/plan-your-trip",
+	"title": "Plan Your Trip",
+	"category": "widgets",
+	"description": "Getting here / Where to stay / The arena / While you're here — from HomePreseason.jsx.",
+	"textdomain": "my-ollie-child",
+	"supports": {
+		"html": false
+	},
+	"render": "file:./render.php"
+}

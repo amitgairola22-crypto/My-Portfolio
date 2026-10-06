@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cop/phase-switch",
+	"title": "Homepage Phase Switch",
+	"category": "widgets",
+	"description": "Renders whichever homepage pattern cop_home_pattern_slug() resolves to for the current date/override.",
+	"textdomain": "my-ollie-child",
+	"supports": {
+		"html": false
+	},
+	"render": "file:./render.php"
+}

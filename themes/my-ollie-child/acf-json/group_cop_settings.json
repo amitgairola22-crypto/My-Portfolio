@@ -145,6 +145,36 @@
             }
         },
         {
+            "key": "field_set_advance",
+            "label": "Advance sales window",
+            "name": "advance_sales",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "June 16 – December 17, 2026"
+        },
+        {
+            "key": "field_set_singleday",
+            "label": "Single-day on-sale date",
+            "name": "single_day_onsale",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placeholder": "September 14, 2026"
+        },
+        {
             "key": "field_set_tiers",
             "label": "Ticket tiers",
             "name": "ticket_tiers",

@@ -123,6 +123,103 @@
 	border: 1px solid var(--border-default);
 }
 
+/* ===== Hero (blocks/hero — CountdownHero) ===== */
+
+.cop-hero {
+	position: relative;
+	isolation: isolate;
+	background: var(--surface-inset);
+}
+.cop-hero__bg {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+}
+.cop-hero__bg img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.cop-hero__scrim {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	background: linear-gradient(
+		180deg,
+		rgba(23, 20, 16, 0.62) 0%,
+		rgba(23, 20, 16, 0.74) 45%,
+		rgba(23, 20, 16, 0.95) 100%
+	);
+}
+.cop-hero__container {
+	position: relative;
+	z-index: 2;
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 64px var(--gutter-desktop) 0;
+	text-align: center;
+}
+.cop-hero__kicker {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 16px;
+}
+.cop-hero__kicker-line {
+	height: 1px;
+	width: 28px;
+	background: var(--gold-400);
+}
+.cop-hero__kicker span:not(.cop-hero__kicker-line) {
+	font-family: var(--font-body);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--gold-400);
+}
+.cop-hero__title {
+	font-family: var(--font-display);
+	font-weight: 700;
+	text-transform: uppercase;
+	font-size: clamp(48px, 6.2vw, 92px);
+	line-height: 0.88;
+	letter-spacing: 0.005em;
+	margin: 0 0 18px;
+	color: var(--text-primary);
+}
+.cop-hero__title span {
+	color: var(--gold-400);
+}
+.cop-hero__lede {
+	max-width: 52ch;
+	margin: 0 auto 34px;
+	font-size: 18px;
+	line-height: 1.5;
+	color: var(--text-secondary);
+}
+.cop-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 12px;
+	margin: 30px 0 34px;
+}
+.cop-btn-ghost--lg {
+	height: 44px;
+	padding: 0 18px;
+	font-size: 15px;
+	color: var(--text-primary);
+}
+.cop-hero__tags {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+	padding-bottom: 30px;
+}
+
 /* ===== Countdown (blocks/countdown) ===== */
 
 .cop-countdown__tiles {
@@ -289,6 +386,80 @@
 	}
 }
 
+/* ===== PlanYourTrip (blocks/plan-your-trip) ===== */
+
+.cop-trip {
+	background: var(--surface-page);
+}
+.cop-trip__container {
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 52px var(--gutter-desktop) 0;
+}
+.cop-trip__grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 12px;
+	margin-top: 20px;
+}
+.cop-trip__card {
+	background: var(--surface-card);
+	border: 1px solid var(--border-subtle);
+	border-top: 3px solid var(--gold-500);
+	border-radius: var(--radius-sm);
+	padding: 20px 20px 22px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.cop-trip__icon {
+	color: var(--gold-400);
+}
+.cop-trip__title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: 21px;
+	font-weight: 700;
+	text-transform: uppercase;
+	line-height: 1.05;
+	color: var(--text-primary);
+}
+.cop-trip__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+}
+.cop-trip__list li {
+	font-size: 13.5px;
+	line-height: 1.5;
+	color: var(--text-secondary);
+	padding-left: 14px;
+	position: relative;
+}
+.cop-trip__list li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 8px;
+	width: 5px;
+	height: 5px;
+	background: var(--gold-500);
+}
+
+@media (max-width: 1024px) {
+	.cop-trip__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (max-width: 560px) {
+	.cop-trip__grid {
+		grid-template-columns: 1fr;
+	}
+}
+
 /* ===== WatchList (blocks/watch-list) ===== */
 
 .cop-watch {
@@ -450,6 +621,109 @@
 	min-height: 100%;
 }
 
+/* ===== TicketsBand (blocks/tickets-band) ===== */
+
+.cop-tickets {
+	background: var(--surface-page);
+}
+.cop-tickets__container {
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 52px var(--gutter-desktop) 0;
+}
+.cop-tickets-band {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+	border: 1px solid var(--border-default);
+	border-top: 3px solid var(--gold-500);
+	background: var(--surface-card);
+}
+.cop-tickets-band__copy {
+	padding: 34px 36px 36px;
+	border-right: 1px solid var(--border-subtle);
+}
+.cop-tickets-band__kicker {
+	display: block;
+	font: 700 11px/1 var(--font-body);
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--text-accent);
+	margin-bottom: 12px;
+}
+.cop-tickets-band__title {
+	font-family: var(--font-display);
+	text-transform: uppercase;
+	font-size: 38px;
+	font-weight: 700;
+	line-height: 1;
+	margin: 0 0 14px;
+	color: var(--text-primary);
+}
+.cop-tickets-band__text {
+	margin: 0 0 22px;
+	max-width: 44ch;
+	font-size: 16px;
+	line-height: 1.55;
+	color: var(--text-secondary);
+}
+.cop-tickets-band__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+.cop-tickets-band__rows {
+	display: flex;
+	flex-direction: column;
+}
+.cop-tickets-band__row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 20px;
+	padding: 22px 32px;
+	border-bottom: 1px solid var(--border-subtle);
+}
+.cop-tickets-band__row:last-child {
+	border-bottom: none;
+}
+.cop-tickets-band__row-text {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+}
+.cop-tickets-band__row-label {
+	font-family: var(--font-display);
+	font-size: 21px;
+	font-weight: 700;
+	text-transform: uppercase;
+	line-height: 1.1;
+	color: var(--text-primary);
+}
+.cop-tickets-band__row-note {
+	margin-top: 4px;
+	font-size: 13px;
+	line-height: 1.45;
+	color: var(--text-muted);
+}
+.cop-tickets-band__row-price {
+	font-family: var(--font-display);
+	font-size: 40px;
+	font-weight: 800;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+	color: var(--text-accent);
+}
+
+@media (max-width: 768px) {
+	.cop-tickets-band {
+		grid-template-columns: 1fr;
+	}
+	.cop-tickets-band__copy {
+		border-right: none;
+		border-bottom: 1px solid var(--border-subtle);
+	}
+}
+
 /* ===== SponsorRibbon (blocks/sponsor-wall) ===== */
 
 .cop-ribbon {
@@ -582,6 +856,19 @@
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 }
+.cop-wall__cta-image {
+	position: relative;
+	min-height: 260px;
+	overflow: hidden;
+}
+.cop-wall__cta-image img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
 @media (max-width: 768px) {
 	.cop-wall__cta {
 		grid-template-columns: 1fr;
