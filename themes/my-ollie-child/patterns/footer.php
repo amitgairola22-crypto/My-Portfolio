@@ -22,7 +22,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$cop_logo_src = get_stylesheet_directory_uri() . '/assets/images/logo-crest-sponsored.webp';
+$cop_logo_src = get_stylesheet_directory_uri() . '/assets/images/logo-50th.webp';
 
 $cop_columns = array(
 	array(

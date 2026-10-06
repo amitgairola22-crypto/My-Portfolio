@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
 
 $cop_tickets_url = function_exists( 'get_field' ) ? get_field( 'tickets_url', 'option' ) : '';
 $cop_tickets_href = $cop_tickets_url ?: home_url( '/tickets/' );
-$cop_logo_src     = get_stylesheet_directory_uri() . '/assets/images/logo-crest-sponsored.webp';
+$cop_logo_src     = get_stylesheet_directory_uri() . '/assets/images/logo-50th.webp';
 $cop_icons        = get_stylesheet_directory_uri() . '/assets/icons';
 
 $cop_ticket_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>';
