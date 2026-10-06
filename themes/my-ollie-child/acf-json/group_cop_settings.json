@@ -251,6 +251,114 @@
             ]
         },
         {
+            "key": "field_set_tab_watchlist",
+            "label": "Watch List",
+            "name": "tab_watchlist",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_set_watch_prospects",
+            "label": "Prospect watch list",
+            "name": "watch_list_prospects",
+            "type": "repeater",
+            "instructions": "Up to 6 rows. Published by the tournament in November. Leave a row's Name blank (or don't add the row at all) to keep showing that slot's \"Name pending\" placeholder on the homepage — nothing invents a name.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "min": 0,
+            "max": 6,
+            "layout": "block",
+            "button_label": "Add prospect",
+            "sub_fields": [
+                {
+                    "key": "field_prospect_headshot",
+                    "label": "Headshot",
+                    "name": "headshot",
+                    "type": "image",
+                    "instructions": "900×1200 portrait, if available.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "mime_types": "jpg,jpeg,png,webp"
+                },
+                {
+                    "key": "field_prospect_name",
+                    "label": "Name",
+                    "name": "name",
+                    "type": "text",
+                    "instructions": "Leave blank to keep this slot as \"Name pending.\"",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_prospect_position",
+                    "label": "Position",
+                    "name": "position",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placeholder": "PG"
+                },
+                {
+                    "key": "field_prospect_class",
+                    "label": "Class",
+                    "name": "class_year",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placeholder": "2027"
+                },
+                {
+                    "key": "field_prospect_school",
+                    "label": "School",
+                    "name": "school",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    }
+                }
+            ]
+        },
+        {
             "key": "field_set_tab_ticker",
             "label": "Ticker",
             "name": "tab_ticker",

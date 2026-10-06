@@ -1,14 +1,16 @@
 <?php
 /**
  * WatchList — decompiled from ui_kits/site-desktop/HomePreseason.jsx. Six
- * "Name pending" headshot placeholders (the prototype's own comment: "the
- * ranked watch list is published by the tournament in November... the card
- * states plainly that it's pending rather than inventing a name") plus six
- * real "Program to Watch" cards — the prototype's own hand-picked slugs,
- * not a guess.
+ * prospect slots, editable via the "Watch List" tab on Site Settings
+ * (watch_list_prospects repeater) — any slot with no row, or a row with no
+ * Name, falls back to the prototype's own honest "Name pending" placeholder
+ * rather than inventing anything. Plus six real "Program to Watch" cards —
+ * the prototype's own hand-picked slugs, not a guess.
  */
 
 defined( 'ABSPATH' ) || exit;
+
+$cop_watch_prospects = get_field( 'watch_list_prospects', 'option' ) ?: array();
 
 $cop_watch_program_slugs = array( 'greensboro-day-school', 'bartlett-hs', 'madison-ridgeland-academy', 'st-frances-academy', 'montverde-academy', 'dynamic-prep' );
 
@@ -37,15 +39,27 @@ foreach ( $cop_watch_program_slugs as $cop_slug ) {
 		?>
 
 		<div class="cop-watch__grid">
-			<?php for ( $n = 1; $n <= 6; $n++ ) : ?>
+			<?php for ( $n = 1; $n <= 6; $n++ ) :
+				$cop_p    = isset( $cop_watch_prospects[ $n - 1 ] ) ? $cop_watch_prospects[ $n - 1 ] : null;
+				$cop_name = $cop_p ? trim( (string) $cop_p['name'] ) : '';
+				?>
 				<div class="cop-watch__card">
 					<div class="cop-watch__photo">
-						<span class="cop-watch__photo-placeholder">Prospect <?php echo (int) $n; ?> headshot<br />900×1200 portrait</span>
+						<?php if ( $cop_name && ! empty( $cop_p['headshot']['url'] ) ) : ?>
+							<img src="<?php echo esc_url( $cop_p['headshot']['url'] ); ?>" alt="<?php echo esc_attr( $cop_name ); ?>" loading="lazy" />
+						<?php else : ?>
+							<span class="cop-watch__photo-placeholder">Prospect <?php echo (int) $n; ?> headshot<br />900×1200 portrait</span>
+						<?php endif; ?>
 					</div>
 					<div class="cop-watch__card-body">
 						<span class="cop-watch__no">No. <?php echo (int) $n; ?></span>
-						<span class="cop-watch__name">Name pending</span>
-						<span class="cop-watch__pos">Position · Class · School</span>
+						<?php if ( $cop_name ) : ?>
+							<span class="cop-watch__name cop-watch__name--filled"><?php echo esc_html( $cop_name ); ?></span>
+							<span class="cop-watch__pos"><?php echo esc_html( implode( ' · ', array_filter( array( $cop_p['position'], $cop_p['class_year'], $cop_p['school'] ) ) ) ); ?></span>
+						<?php else : ?>
+							<span class="cop-watch__name">Name pending</span>
+							<span class="cop-watch__pos">Position · Class · School</span>
+						<?php endif; ?>
 					</div>
 				</div>
 			<?php endfor; ?>
