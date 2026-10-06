@@ -24,8 +24,21 @@
 	margin: 0 auto;
 	padding: 0 var(--gutter-desktop);
 	display: flex;
-	align-items: center;
+	align-items: center !important;
 	gap: 28px;
+}
+.cop-bar > .cop-nav,
+.cop-bar > .cop-actions {
+	align-self: center;
+}
+/* WP's layout-support "render_block" filter injects the Group block's
+   layout classes onto whatever raw element is first inside the block's
+   content — here that lands on .cop-bar (since this part's markup is
+   hand-authored HTML, not the block editor's own output) — which brings
+   along core's `:where(.is-layout-flow) > * { margin-block-start: ... }`
+   rule and pushes the nav/actions down out of vertical center. */
+.cop-bar > * {
+	margin-block-start: 0;
 }
 
 .cop-brand {
