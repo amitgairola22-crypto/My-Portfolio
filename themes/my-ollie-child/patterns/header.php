@@ -24,6 +24,11 @@ $cop_tickets_url = function_exists( 'get_field' ) ? get_field( 'tickets_url', 'o
 $cop_tickets_href = $cop_tickets_url ?: home_url( '/tickets/' );
 $cop_logo_src     = get_stylesheet_directory_uri() . '/assets/images/logo-50th.webp';
 $cop_icons        = get_stylesheet_directory_uri() . '/assets/icons';
+$cop_milestone    = function_exists( 'get_field' ) ? get_field( 'milestone', 'option' ) : '';
+$cop_milestone    = $cop_milestone ?: '50 Years';
+$cop_date_label   = function_exists( 'get_field' ) ? get_field( 'date_label', 'option' ) : '';
+$cop_date_label   = $cop_date_label ?: 'Dec. 18–23, 2026';
+$cop_subline      = $cop_milestone . ' · ' . $cop_date_label . ' · Fort Myers';
 
 $cop_ticket_svg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>';
 $cop_search_svg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>';
@@ -43,7 +48,7 @@ has no attributes to validate against, so there's nothing to "recover". -->
 		<a class="cop-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">
 			<img class="cop-logo" src="<?php echo esc_url( $cop_logo_src ); ?>" alt="City of Palms Classic" height="80" />
 			<span class="cop-wordmark">City of Palms<span class="cop-wordmark__accent"> Classic</span>
-				<span class="cop-subline">50 years &middot; Dec 18&ndash;23, 2026 &middot; Fort Myers</span>
+				<span class="cop-subline"><?php echo esc_html( $cop_subline ); ?></span>
 			</span>
 		</a>
 <!-- /wp:html -->
