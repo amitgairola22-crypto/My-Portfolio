@@ -4,6 +4,7 @@ require_once get_stylesheet_directory() . '/inc/post-types.php';
 require_once get_stylesheet_directory() . '/inc/taxonomies.php';
 require_once get_stylesheet_directory() . '/inc/acf-options.php';
 require_once get_stylesheet_directory() . '/inc/block-styles.php';
+require_once get_stylesheet_directory() . '/inc/template-tags.php';
 require_once get_stylesheet_directory() . '/inc/blocks.php';
 require_once get_stylesheet_directory() . '/inc/homepage-switch.php';
 

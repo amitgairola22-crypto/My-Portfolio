@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cop/team-grid",
+	"title": "Team Grid",
+	"category": "widgets",
+	"description": "The field: 28-team grid with a series filter, scoped to the current tournament year.",
+	"textdomain": "my-ollie-child",
+	"supports": {
+		"html": false
+	},
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}
