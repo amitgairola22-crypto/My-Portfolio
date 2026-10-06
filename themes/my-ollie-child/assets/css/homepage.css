@@ -1,0 +1,60 @@
+/* City of Palms Classic — preseason homepage.
+   Values transcribed verbatim from the approved prototype's own component
+   source (ui_kits/site-desktop/HomePreseason.jsx + HomeAlt.jsx, decompiled
+   out of handoff/05-standalone), same method as the header/footer. Only
+   loaded on the front page (see functions.php). */
+
+/* ===== Countdown (blocks/countdown) ===== */
+
+.cop-countdown__tiles {
+	display: inline-flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 12px;
+	margin-bottom: 30px;
+}
+.cop-countdown__tile {
+	min-width: 122px;
+	background: rgba(11, 10, 8, 0.72);
+	backdrop-filter: blur(8px);
+	border: 1px solid var(--border-default);
+	border-top: 3px solid var(--gold-500);
+	padding: 16px 20px 13px;
+}
+.cop-countdown__value {
+	display: block;
+	font-family: var(--font-display);
+	font-size: 56px;
+	font-weight: 800;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+	color: var(--text-primary);
+}
+.cop-countdown__label {
+	display: block;
+	margin-top: 8px;
+	font-family: var(--font-body);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--gold-400);
+}
+.cop-countdown__caption {
+	margin: 0 0 30px;
+	font-size: 13px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+/* "light" hero variant isn't used yet (dark is the only style we ship), but
+   keep the hook so it's a one-line change later if a light hero is needed. */
+[data-hero-light] .cop-countdown__tile {
+	background: var(--surface-card);
+	backdrop-filter: none;
+	border-color: var(--border-default);
+	box-shadow: 0 2px 10px rgba(11, 10, 8, 0.08);
+}
+[data-hero-light] .cop-countdown__label {
+	color: var(--gold-700, var(--gold-600));
+}

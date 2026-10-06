@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cop/countdown",
+	"title": "Countdown",
+	"category": "widgets",
+	"description": "Live countdown to opening tip-off (Days/Hours/Minutes/Seconds tiles).",
+	"textdomain": "my-ollie-child",
+	"attributes": {
+		"light": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}
