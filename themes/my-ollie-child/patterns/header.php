@@ -47,13 +47,14 @@ has no attributes to validate against, so there's nothing to "recover". -->
 
 		<a class="cop-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">
 			<img class="cop-logo" src="<?php echo esc_url( $cop_logo_src ); ?>" alt="City of Palms Classic" height="80" />
-			<span class="cop-wordmark">City of Palms<span class="cop-wordmark__accent"> Classic</span>
+			<span class="cop-wordmark">
+				<span class="cop-wordmark__title">City of Palms<span class="cop-wordmark__accent"> Classic</span></span>
 				<span class="cop-subline"><?php echo esc_html( $cop_subline ); ?></span>
 			</span>
 		</a>
 <!-- /wp:html -->
 
-		<!-- wp:navigation {"openSubmenusOnClick":false,"overlayMenu":"mobile","icon":"menu","className":"cop-nav"} -->
+		<!-- wp:navigation {"openSubmenusOnClick":false,"overlayMenu":"mobile","icon":"menu","className":"cop-nav","mobileMenuSlug":"menu-mobile","mobileMenuBreakpointEnabled":true,"mobileMenuBreakpoint":1201} -->
 			<!-- wp:navigation-submenu {"label":"Schedule","type":"custom","url":"/scores/"} -->
 				<!-- wp:navigation-link {"label":"Brackets","type":"custom","url":"/bracket/"} /-->
 				<!-- wp:navigation-link {"label":"Scores & Stats","type":"custom","url":"/scores/"} /-->
