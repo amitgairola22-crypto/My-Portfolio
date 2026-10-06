@@ -1,42 +1,340 @@
 /* City of Palms Classic — header & footer chrome.
-   Supplements theme.json; covers things the block editor's style panels
-   can't reach (split-color wordmark, persistent-gold CTA, dropdown chevrons). */
+   Values below are transcribed verbatim from the approved prototype's own
+   component source (ui_kits/site-desktop/SiteHeader.jsx, decompiled out of
+   handoff/05-standalone), not estimated off a screenshot. Kept as hand-written
+   CSS rather than theme.json presets because the spec's exact px values
+   (31px wordmark, 11.5px subline, 28px bar gap, 22px nav gap…) don't line up
+   with the preset spacing/font-size scale. */
+
+/* ===== Header ===== */
+
+.cop-header {
+	position: sticky;
+	top: 0;
+	z-index: 30;
+	background: var(--grad-chyron);
+	border-bottom: 1px solid var(--border-default);
+	box-shadow: var(--shadow-sticky);
+	margin-top: 0 !important;
+	padding: 0 !important;
+}
+
+.cop-bar {
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 0 var(--gutter-desktop);
+	display: flex;
+	align-items: center;
+	gap: 28px;
+}
+
+.cop-brand {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex: 0 0 auto;
+	text-decoration: none !important;
+	border-bottom: none !important;
+	color: inherit;
+}
+
+.cop-logo {
+	height: 80px;
+	width: auto;
+	display: block;
+}
+
+.cop-wordmark {
+	font-family: var(--font-display);
+	font-size: 31px;
+	line-height: 28px;
+	font-weight: 800;
+	letter-spacing: -0.01em;
+	text-transform: uppercase;
+	color: #fff;
+	white-space: nowrap;
+}
 
 .cop-wordmark__accent {
-	color: var(--gold-500);
+	color: var(--gold-400);
 }
 
-.cop-tagline {
-	letter-spacing: var(--ls-caps);
-	text-transform: uppercase;
+.cop-subline {
+	display: block;
+	font-family: var(--font-body);
+	font-size: 11.5px;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	color: var(--text-muted);
+	margin-top: 6px;
+	white-space: nowrap;
+	text-transform: none;
 }
 
-/* Gold CTA button style (registered via register_block_style in inc/block-styles.php).
-   Needed because the default button element style (theme.json) only goes gold
-   on :hover — the Tickets button must read as gold at rest. */
-.wp-block-button.is-style-cop-gold > .wp-block-button__link {
-	background-color: var(--gold-500);
-	color: var(--n-950);
-	text-transform: uppercase;
-	font-weight: var(--fw-bold);
-	letter-spacing: var(--ls-caps);
-}
-.wp-block-button.is-style-cop-gold > .wp-block-button__link:hover {
-	background-color: var(--gold-400);
-	color: var(--n-950);
-}
+/* -- Navigation (core/navigation, restyled to spec) -- */
 
-/* Header search toggle: icon should read in body text color, not link-blue default. */
-.cop-header .wp-block-search__button-only .wp-block-search__button {
-	color: var(--text-primary);
+.cop-header .cop-nav {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+.cop-header .cop-nav .wp-block-navigation__container {
+	display: flex;
+	align-items: center;
+	gap: 22px;
+	justify-content: flex-end;
+}
+.cop-header .cop-nav .wp-block-navigation-item {
+	position: relative;
+}
+.cop-header .cop-nav .wp-block-navigation-item__content,
+.cop-header .cop-nav .wp-block-navigation-submenu__toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
 	background: none;
+	border: none;
+	padding: 8px 0 !important;
+	border-bottom: 2px solid transparent;
+	color: var(--text-secondary);
+	font-family: var(--font-body);
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	text-decoration: none;
+	transition: var(--transition-control);
 }
-.cop-header .wp-block-search__button-only .wp-block-search__button:hover {
-	color: var(--text-accent);
+.cop-header .cop-nav .wp-block-navigation-item:hover > .wp-block-navigation-item__content,
+.cop-header .cop-nav .wp-block-navigation-item:hover > .wp-block-navigation-submenu__toggle,
+.cop-header .cop-nav .wp-block-navigation-item__content:focus,
+.cop-header .cop-nav .wp-block-navigation-submenu__toggle:focus {
+	color: #fff;
+	text-decoration: none;
+}
+.cop-header .cop-nav .wp-block-navigation-item.current-menu-item > .wp-block-navigation-item__content,
+.cop-header .cop-nav .wp-block-navigation-item.current-menu-parent > .wp-block-navigation-submenu__toggle,
+.cop-header .cop-nav .wp-block-navigation-item.current-menu-ancestor > .wp-block-navigation-submenu__toggle {
+	color: #fff;
+	border-bottom-color: var(--gold-500);
 }
 
-/* Footer bottom bar divider + small print */
-.cop-footer-meta {
-	font-size: var(--fs-body-sm);
+/* chevron (WP's own submenu icon — same down-chevron shape as the spec's Lucide icon) */
+.cop-header .cop-nav .wp-block-navigation__submenu-icon {
+	width: 14px;
+	height: 14px;
+}
+.cop-header .cop-nav .wp-block-navigation__submenu-icon svg {
+	width: 14px;
+	height: 14px;
+	stroke: currentColor;
+}
+
+/* dropdown panel */
+.cop-header .cop-nav .wp-block-navigation__submenu-container {
+	top: 100%;
+	left: -12px;
+	margin-top: 10px;
+	min-width: 196px;
+	padding: 6px;
+	background: var(--surface-raised);
+	border: 1px solid var(--border-default);
+	border-radius: var(--radius-sm);
+	box-shadow: var(--shadow-raised);
+}
+.cop-header .cop-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	padding: 9px 12px !important;
+	border-bottom: none;
+	border-radius: var(--radius-xs);
 	color: var(--text-secondary);
+	font-size: 13.5px;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.cop-header .cop-nav .wp-block-navigation__submenu-container .wp-block-navigation-item:hover > .wp-block-navigation-item__content {
+	color: #fff;
+	text-decoration: none;
+	background: var(--state-hover);
+}
+
+/* mobile overlay drawer, restyled to brand colors (WP's own slide-out, not the
+   prototype's custom chip-wrap drawer — see build notes) */
+.cop-header .cop-nav .wp-block-navigation__responsive-container-open,
+.cop-header .cop-nav .wp-block-navigation__responsive-container-close {
+	color: #fff;
+}
+.cop-header .cop-nav .wp-block-navigation__responsive-container.is-menu-open {
+	background: var(--surface-raised);
+}
+.cop-header .cop-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content,
+.cop-header .cop-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-submenu__toggle {
+	font-family: var(--font-display);
+	font-size: 20px;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	color: var(--text-primary);
+}
+
+/* -- Actions: search + tickets -- */
+
+.cop-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	flex: 0 0 auto;
+}
+
+.cop-iconbtn {
+	width: 44px;
+	height: 44px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: var(--radius-sm);
+	background: transparent;
+	border: 1px solid transparent;
+	color: var(--text-secondary);
+	cursor: pointer;
+	transition: var(--transition-control);
+}
+.cop-iconbtn:hover {
+	background: var(--state-hover);
+	color: var(--text-primary);
+}
+
+.cop-btn-gold {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	height: 44px;
+	padding: 0 18px;
+	font-family: var(--font-body);
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	border-radius: var(--radius-sm);
+	background: var(--gold-500);
+	color: var(--text-on-gold);
+	border: 1px solid var(--gold-500);
+	text-decoration: none !important;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: var(--transition-control);
+}
+.cop-btn-gold:hover {
+	background: var(--gold-400);
+	border-color: var(--gold-400);
+	color: var(--text-on-gold);
+	box-shadow: var(--shadow-gold-glow);
+}
+.cop-btn-gold:active {
+	background: var(--gold-600);
+	border-color: var(--gold-600);
+	box-shadow: none;
+}
+
+/* ===== Footer ===== */
+
+.cop-footer {
+	border-top: 1px solid rgba(255, 255, 255, 0.11);
+	margin-top: 64px !important;
+	background: var(--n-950);
+	padding: 0 !important;
+}
+
+.cop-footer-grid {
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 40px var(--gutter-desktop);
+	display: grid;
+	grid-template-columns: 2fr 1fr 1fr 1fr;
+	gap: 32px;
+}
+
+.cop-footer-brand p {
+	font-size: 12px;
+	color: var(--text-muted);
+	max-width: 280px;
+	margin: 0;
+}
+.cop-footer-brand img {
+	margin-bottom: 12px;
+	display: block;
+}
+
+.cop-footer-col__heading {
+	font-family: var(--font-body);
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--gold-400);
+	margin-bottom: 10px;
+}
+.cop-footer-col__links {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+}
+.cop-footer-col__links a {
+	font-size: 13px;
+	color: var(--text-secondary);
+	text-decoration: none;
+	border-bottom: 1px solid transparent;
+	transition: var(--transition-control);
+}
+.cop-footer-col__links a:hover {
+	border-bottom-color: currentColor;
+}
+
+.cop-footer-legal-wrap {
+	border-top: 1px solid var(--border-subtle);
+}
+.cop-footer-legal {
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 16px var(--gutter-desktop);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+.cop-footer-copyright {
+	font-size: 11px;
+	color: var(--text-muted);
+	letter-spacing: 0.04em;
+}
+.cop-footer-social {
+	display: flex;
+	gap: 14px;
+	color: var(--text-muted);
+}
+.cop-footer-social a {
+	display: inline-flex;
+	color: inherit;
+}
+.cop-footer-social svg {
+	width: 16px;
+	height: 16px;
+}
+.cop-footer-social a:hover {
+	color: #fff;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 782px) {
+	.cop-wordmark {
+		font-size: 24px;
+	}
+	.cop-logo {
+		height: 56px;
+	}
+	.cop-footer-grid {
+		grid-template-columns: 1fr 1fr;
+	}
+	.cop-footer-brand {
+		grid-column: 1 / -1;
+	}
 }
