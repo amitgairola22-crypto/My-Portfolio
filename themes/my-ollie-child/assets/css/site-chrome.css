@@ -22,7 +22,7 @@
 .cop-bar {
 	max-width: var(--container-max);
 	margin: 0 auto;
-	padding: 0 var(--gutter-desktop);
+	padding: var(--sp-2) var(--gutter-desktop);
 	display: flex;
 	align-items: center !important;
 	gap: 28px;
@@ -272,6 +272,8 @@
 	margin: 0;
 }
 .cop-footer-brand img {
+	height: 72px;
+	width: auto;
 	margin-bottom: 12px;
 	display: block;
 }
