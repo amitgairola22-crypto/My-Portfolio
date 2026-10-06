@@ -56,8 +56,13 @@ $cop_columns = array(
 
 $cop_social = array( 'facebook', 'instagram', 'twitter', 'youtube' );
 ?>
-<!-- wp:group {"metadata":{"name":"Footer"},"align":"full","className":"cop-footer"} -->
-<footer class="wp-block-group alignfull cop-footer" data-theme="dark">
+<!-- Plain wp:html, not wp:group — see patterns/header.php for why (this
+markup can't round-trip through a Group block's attributes, so a wp:group
+wrapper gets flagged "invalid content" / Attempt Recovery in the editor,
+and clicking that would regenerate-and-wipe this whole footer). No nested
+dynamic blocks in here, so unlike the header this doesn't need splitting. -->
+<!-- wp:html -->
+<footer class="cop-footer alignfull" data-theme="dark">
 
 	<div class="cop-footer-grid">
 		<div class="cop-footer-brand">
@@ -98,4 +103,4 @@ $cop_social = array( 'facebook', 'instagram', 'twitter', 'youtube' );
 	</div>
 
 </footer>
-<!-- /wp:group -->
+<!-- /wp:html -->
