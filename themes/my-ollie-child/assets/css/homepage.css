@@ -4,6 +4,17 @@
    out of handoff/05-standalone), same method as the header/footer. Only
    loaded on the front page (see functions.php). */
 
+/* cop/phase-switch renders the home-preseason pattern inline with no
+   wrapper div, so each section (.cop-hero, .cop-ribbon, .cop-field, etc.)
+   lands as a direct child of core's `.wp-site-blocks` — which core's own
+   global styles give an unwanted top margin via
+   `:where(.wp-site-blocks) > * { margin-block-start: ... }` (every child
+   except the first). Same root cause as the header .cop-bar fix, one level
+   up the tree. */
+.wp-site-blocks > [class^="cop-"] {
+	margin-block-start: 0;
+}
+
 /* ===== Shared primitives (SectionHeader / Tag / ghost+secondary buttons) ===== */
 
 .cop-section-header {
