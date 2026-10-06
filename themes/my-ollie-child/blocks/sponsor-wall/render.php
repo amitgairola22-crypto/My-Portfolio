@@ -46,7 +46,7 @@ $cop_supporting = get_posts( array(
 				?>
 				<div class="cop-wall__tile" title="<?php echo esc_attr( $p->post_title ); ?>">
 					<?php if ( $url ) : ?>
-						<a href="<?php echo esc_url( $url ); ?>"><?php echo $img; ?></a>
+						<a href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo $img; ?></a>
 					<?php else : ?>
 						<?php echo $img; ?>
 					<?php endif; ?>

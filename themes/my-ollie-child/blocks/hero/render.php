@@ -54,7 +54,7 @@ $cop_tickets_url = get_field( 'tickets_url', 'option' ) ?: '#';
 		<?php echo do_blocks( '<!-- wp:cop/countdown /-->' ); // phpcs:ignore ?>
 
 		<div class="cop-hero__actions">
-			<a class="cop-btn-gold" href="<?php echo esc_url( $cop_tickets_url ); ?>"><?php echo cop_icon( 'ticket', 16 ); ?> Get tickets</a>
+			<a class="cop-btn-gold" href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo cop_icon( 'ticket', 16 ); ?> Get tickets</a>
 			<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/schedule/2025-results/' ) ); ?>">2025 results <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
 			<a class="cop-btn-ghost cop-btn-ghost--lg" href="<?php echo esc_url( home_url( '/watch/' ) ); ?>"><?php echo cop_icon( 'tv', 16 ); ?> How to watch</a>
 		</div>

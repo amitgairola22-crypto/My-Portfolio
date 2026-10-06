@@ -34,7 +34,7 @@ $cop_official = get_posts( array(
 				$img = sprintf( '<img src="%s" alt="%s" title="%s" loading="lazy" />', esc_url( $logo['url'] ), esc_attr( $p->post_title ), esc_attr( $p->post_title ) );
 				?>
 				<?php if ( $url ) : ?>
-					<a href="<?php echo esc_url( $url ); ?>" class="cop-ribbon__logo-link"><?php echo $img; ?></a>
+					<a href="<?php echo esc_url( $url ); ?>" class="cop-ribbon__logo-link" target="_blank" rel="noopener noreferrer"><?php echo $img; ?></a>
 				<?php else : ?>
 					<?php echo $img; ?>
 				<?php endif; ?>

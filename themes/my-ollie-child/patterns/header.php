@@ -69,7 +69,7 @@ has no attributes to validate against, so there's nothing to "recover". -->
 <!-- wp:html -->
 		<span class="cop-actions">
 			<button type="button" class="cop-iconbtn" aria-label="Search"><?php echo $cop_search_svg; // phpcs:ignore -- static trusted SVG ?></button>
-			<a class="cop-btn-gold" href="<?php echo esc_url( $cop_tickets_href ); ?>"><?php echo $cop_ticket_svg; // phpcs:ignore -- static trusted SVG ?><?php esc_html_e( 'Tickets', 'my-ollie-child' ); ?></a>
+			<a class="cop-btn-gold" href="<?php echo esc_url( $cop_tickets_href ); ?>" target="_blank" rel="noopener noreferrer"><?php echo $cop_ticket_svg; // phpcs:ignore -- static trusted SVG ?><?php esc_html_e( 'Tickets', 'my-ollie-child' ); ?></a>
 		</span>
 
 	</div>

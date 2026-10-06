@@ -96,7 +96,7 @@ dynamic blocks in here, so unlike the header this doesn't need splitting. -->
 					$cop_svg = preg_replace( '/width="24"/', 'width="16"', $cop_svg, 1 );
 					$cop_svg = preg_replace( '/height="24"/', 'height="16"', $cop_svg, 1 );
 					?>
-					<a href="#" aria-label="<?php echo esc_attr( ucfirst( $cop_service ) ); ?>"><?php echo $cop_svg; // phpcs:ignore -- static trusted SVG ?></a>
+					<a href="#" aria-label="<?php echo esc_attr( ucfirst( $cop_service ) ); ?>" target="_blank" rel="noopener noreferrer"><?php echo $cop_svg; // phpcs:ignore -- static trusted SVG ?></a>
 				<?php endforeach; ?>
 			</span>
 		</div>
