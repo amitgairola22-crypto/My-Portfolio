@@ -3,6 +3,7 @@
 require_once get_stylesheet_directory() . '/inc/post-types.php';
 require_once get_stylesheet_directory() . '/inc/taxonomies.php';
 require_once get_stylesheet_directory() . '/inc/acf-options.php';
+require_once get_stylesheet_directory() . '/inc/block-styles.php';
 
 add_action( 'wp_enqueue_scripts', 'cop_enqueue_tokens', 5 );
 function cop_enqueue_tokens() {
@@ -12,11 +13,19 @@ function cop_enqueue_tokens() {
 		array(),
 		filemtime( get_stylesheet_directory() . '/assets/css/tokens.css' )
 	);
+
+	wp_enqueue_style(
+		'cop-site-chrome',
+		get_stylesheet_directory_uri() . '/assets/css/site-chrome.css',
+		array( 'cop-tokens' ),
+		filemtime( get_stylesheet_directory() . '/assets/css/site-chrome.css' )
+	);
 }
 
 add_action( 'after_setup_theme', 'cop_add_editor_tokens' );
 function cop_add_editor_tokens() {
 	add_editor_style( 'assets/css/tokens.css' );
+	add_editor_style( 'assets/css/site-chrome.css' );
 }
 
 add_action( 'wp_enqueue_scripts', 'cop_enqueue_styles' );
