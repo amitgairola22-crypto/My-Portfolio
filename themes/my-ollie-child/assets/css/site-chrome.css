@@ -175,8 +175,16 @@
 .cop-header .cop-nav .wp-block-navigation__responsive-container-close {
 	color: #fff;
 }
+/* !important required: core's own inline style
+   `.wp-block-navigation:not(.has-background) .wp-block-navigation__
+   responsive-container.is-menu-open:not(.disable-default-overlay)` uses two
+   :not() pseudo-classes, which each count toward specificity — giving core
+   one more specificity point than this selector and silently forcing the
+   overlay back to its default white background (text stayed our light
+   --text-primary from a separate, lower-specificity core rule, so the menu
+   rendered as invisible light text on white — the "blank page" symptom). */
 .cop-header .cop-nav .wp-block-navigation__responsive-container.is-menu-open {
-	background: var(--surface-raised);
+	background: var(--surface-raised) !important;
 }
 .cop-header .cop-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content,
 .cop-header .cop-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-submenu__toggle {
