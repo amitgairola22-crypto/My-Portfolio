@@ -51,6 +51,17 @@ foreach ( $cop_team_posts as $p ) {
 	);
 }
 
+// Sort: series order first (classic → signature → sunshine → tipoff → thimlar),
+// then alphabetically by short_name within each group — matches the prototype.
+usort( $cop_teams, function ( $a, $b ) use ( $cop_series_order ) {
+	$ai = array_search( $a['series'], $cop_series_order, true );
+	$bi = array_search( $b['series'], $cop_series_order, true );
+	if ( $ai !== $bi ) {
+		return $ai - $bi;
+	}
+	return strcasecmp( $a['short_name'], $b['short_name'] );
+} );
+
 $cop_counts = array();
 foreach ( $cop_teams as $t ) {
 	$cop_counts[ $t['series'] ] = ( $cop_counts[ $t['series'] ] ?? 0 ) + 1;
