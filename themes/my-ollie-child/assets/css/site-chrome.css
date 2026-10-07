@@ -167,6 +167,16 @@
 	border-radius: var(--radius-sm);
 	box-shadow: var(--shadow-raised);
 }
+/* Transparent bridge fills the 10px gap so the mouse never leaves the nav
+   item's hover area while travelling down to the panel. */
+.cop-header .cop-nav .wp-block-navigation__submenu-container::before {
+	content: '';
+	position: absolute;
+	top: -10px;
+	left: 0;
+	right: 0;
+	height: 10px;
+}
 .cop-header .cop-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
 	padding: 9px 12px !important;
 	border-bottom: none;
