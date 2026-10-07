@@ -23,6 +23,8 @@ defined( 'ABSPATH' ) || exit;
 
 <!-- wp:cop/sponsor-ribbon /-->
 
+<!-- wp:cop/field-format /-->
+
 <!-- wp:cop/team-grid /-->
 
 <!-- wp:cop/watch-list /-->

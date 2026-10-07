@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cop/field-format",
+	"title": "Field Format",
+	"category": "widgets",
+	"description": "Five-series overview grid — 'Five series, six days'. Sits between SponsorRibbon and TheField on the preseason homepage.",
+	"textdomain": "my-ollie-child",
+	"supports": {
+		"html": false
+	},
+	"render": "file:./render.php"
+}
