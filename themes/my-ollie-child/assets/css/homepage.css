@@ -423,11 +423,11 @@
 	gap: 6px;
 	min-height: 122px;
 }
-.cop-field__card[data-series="classic"] {
-	border-left-color: var(--gold-500);
-}
 .cop-field__card[data-local="1"] {
 	border-left-color: var(--accent-500);
+}
+.cop-field__card[data-series="classic"] {
+	border-left-color: var(--gold-500);
 }
 .cop-field__eyebrow {
 	font: 700 9.5px/1 var(--font-body);
