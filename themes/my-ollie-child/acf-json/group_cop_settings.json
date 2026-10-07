@@ -42,7 +42,7 @@
             "label": "Current tournament year",
             "name": "current_year",
             "type": "taxonomy",
-            "instructions": "Every front-end query scopes to this term unless the visitor is in the archive.",
+            "instructions": "Every front-end query scopes to this term unless the visitor is in the archive. Controls which teams and games appear on the homepage, team grid, schedule, and bracket.",
             "required": 1,
             "conditional_logic": 0,
             "wrapper": {
@@ -59,7 +59,7 @@
             "label": "Tournament start",
             "name": "tournament_start",
             "type": "date_picker",
-            "instructions": "",
+            "instructions": "Used by the automatic phase switcher. The site switches from Preseason to In-Tournament on this date. Must match the first tip-off day (typically Dec. 18).",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -75,7 +75,7 @@
             "label": "Tournament end",
             "name": "tournament_end",
             "type": "date_picker",
-            "instructions": "",
+            "instructions": "Used by the automatic phase switcher. The site switches from In-Tournament to Recap the day after this date (typically Dec. 23, the championship day).",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -91,7 +91,7 @@
             "label": "Date label",
             "name": "date_label",
             "type": "text",
-            "instructions": "The typeset form used in the hero. En dash, not hyphen.",
+            "instructions": "Appears in: (1) the site header tagline after the milestone (e.g. \"50 Years · Dec. 18–23, 2026 · Fort Myers\"), (2) the footer tag on the TheField team grid, (3) the footer tag on the Five-Series overview, (4) the hero countdown. Use an en dash (–), not a hyphen.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -106,7 +106,7 @@
             "label": "Milestone",
             "name": "milestone",
             "type": "text",
-            "instructions": "",
+            "instructions": "Appears in the site header tagline as the first segment, combined with the Date label and venue — e.g. \"50 Years · Dec. 18–23, 2026 · Fort Myers\". Update each year (51 Years, 52 Years…).",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -135,7 +135,7 @@
             "label": "Ticketing URL",
             "name": "tickets_url",
             "type": "url",
-            "instructions": "",
+            "instructions": "The external ticketing link. Used by: (1) the gold \"Tickets\" button in the top-right of the site header on every page, (2) the \"Buy tickets\" CTA button in the Tickets Band section on the homepage.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -149,7 +149,7 @@
             "label": "Advance sales window",
             "name": "advance_sales",
             "type": "text",
-            "instructions": "",
+            "instructions": "Appears in the body text of the Tickets Band section on the homepage: \"Advance sales run [value]. Single-day tickets go on sale…\" Example: June 16 – December 17, 2026.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -164,7 +164,7 @@
             "label": "Single-day on-sale date",
             "name": "single_day_onsale",
             "type": "text",
-            "instructions": "",
+            "instructions": "Appears in the Tickets Band body text: \"…Single-day tickets go on sale [value] — the six-day pass is the only way to guarantee every session.\" Example: September 14, 2026.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -179,7 +179,7 @@
             "label": "Ticket tiers",
             "name": "ticket_tiers",
             "type": "repeater",
-            "instructions": "",
+            "instructions": "The price rows shown in the right column of the Tickets Band on the homepage. Typically three rows: Six-day pass, Championship pass, and Student. Each row shows the tier name, a large price figure, and a short note.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -195,7 +195,7 @@
                     "label": "Name",
                     "name": "name",
                     "type": "text",
-                    "instructions": "",
+                    "instructions": "The tier label shown in bold in the price row — e.g. \"Six-day pass\", \"Championship pass\", \"Student\".",
                     "required": 1,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -209,7 +209,7 @@
                     "label": "Price",
                     "name": "price",
                     "type": "text",
-                    "instructions": "",
+                    "instructions": "Displayed as a large figure on the right side of the price row — e.g. \"$200\". Include the dollar sign.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -224,7 +224,7 @@
                     "label": "On sale",
                     "name": "on_sale",
                     "type": "text",
-                    "instructions": "",
+                    "instructions": "Small caption shown below the tier name indicating when that tier goes on sale — e.g. \"June 6, 2026\". Leave blank if already on sale.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -239,7 +239,7 @@
                     "label": "Note",
                     "name": "note",
                     "type": "text",
-                    "instructions": "",
+                    "instructions": "Short descriptive line below the tier name — e.g. \"All sessions, Dec 18–23\" or \"Championship weekend only\". Shown in muted text beneath the tier label.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -269,7 +269,7 @@
             "label": "Prospect watch list",
             "name": "watch_list_prospects",
             "type": "repeater",
-            "instructions": "Up to 6 rows. Published by the tournament in November. Leave a row's Name blank (or don't add the row at all) to keep showing that slot's \"Name pending\" placeholder on the homepage — nothing invents a name.",
+            "instructions": "Up to 6 rows. Populates the \"Who to watch\" section on the preseason homepage — six portrait cards showing the top recruits attending the tournament. Published by the tournament in November. Leave a row's Name blank (or don't add the row at all) to keep showing that slot's \"Name pending\" placeholder — nothing invents a name.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -287,7 +287,7 @@
                     "label": "Headshot",
                     "name": "headshot",
                     "type": "image",
-                    "instructions": "900×1200 portrait, if available.",
+                    "instructions": "Fills the portrait card photo slot in the Who to Watch section. 900×1200 portrait (3:4 ratio), cropped to fill. If omitted the slot shows a grey placeholder.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -303,7 +303,7 @@
                     "label": "Name",
                     "name": "name",
                     "type": "text",
-                    "instructions": "Leave blank to keep this slot as \"Name pending.\"",
+                    "instructions": "Shown as the prospect's display name on the watch card. Leave blank to keep this slot as \"Name pending\" until the tournament releases the list.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -317,7 +317,7 @@
                     "label": "Position",
                     "name": "position",
                     "type": "text",
-                    "instructions": "",
+                    "instructions": "Shown in the card sub-line as \"[Position] · [Class] · [School]\" — e.g. \"PG\".",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -332,7 +332,7 @@
                     "label": "Class",
                     "name": "class_year",
                     "type": "text",
-                    "instructions": "",
+                    "instructions": "Shown in the card sub-line as \"[Position] · [Class] · [School]\" — e.g. \"2027\".",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -347,7 +347,7 @@
                     "label": "School",
                     "name": "school",
                     "type": "text",
-                    "instructions": "",
+                    "instructions": "Shown in the card sub-line as \"[Position] · [Class] · [School]\" — e.g. \"Montverde Academy\".",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
