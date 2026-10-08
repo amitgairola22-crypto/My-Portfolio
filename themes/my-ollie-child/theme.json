@@ -313,7 +313,12 @@
 	},
 	"customTemplates": [
 		{ "name": "page-no-title", "title": "Page (Full Width, No Title)", "postTypes": ["page", "ollie_pattern", "post"] },
-		{ "name": "page-with-sidebar", "title": "Page (With Sidebar)", "postTypes": ["post", "page"] }
+		{ "name": "page-with-sidebar", "title": "Page (With Sidebar)", "postTypes": ["post", "page"] },
+		{ "name": "page-bracket", "title": "Bracket", "postTypes": ["page"] },
+		{ "name": "page-scores", "title": "Scores", "postTypes": ["page"] },
+		{ "name": "page-tickets", "title": "Tickets", "postTypes": ["page"] },
+		{ "name": "page-about", "title": "About", "postTypes": ["page"] },
+		{ "name": "page-alumni", "title": "Alumni & Legacy", "postTypes": ["page"] }
 	],
 	"templateParts": [
 		{ "name": "header", "title": "Header", "area": "header" },
