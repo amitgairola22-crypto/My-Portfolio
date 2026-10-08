@@ -33,4 +33,6 @@ defined( 'ABSPATH' ) || exit;
 
 <!-- wp:cop/tickets-band /-->
 
+<!-- wp:cop/presenting-band /-->
+
 <!-- wp:cop/sponsor-wall /-->

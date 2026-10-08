@@ -990,3 +990,43 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
+
+/* ===== PresentingBand ===== */
+
+.cop-presenting-band {
+	background: var(--grad-chyron);
+	border-bottom: 1px solid rgba(255,255,255,.11);
+}
+.cop-presenting-band__inner {
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 22px var(--gutter-desktop);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 14px 28px;
+}
+.cop-presenting-band__label {
+	font-family: var(--font-body);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .2em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+.cop-presenting-band__logo {
+	height: 58px;
+	width: auto;
+}
+.cop-presenting-band__pitch {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	font-size: 15px;
+	color: var(--text-secondary);
+}
+.cop-presenting-band__pitch svg {
+	color: var(--gold-400);
+	flex-shrink: 0;
+}
