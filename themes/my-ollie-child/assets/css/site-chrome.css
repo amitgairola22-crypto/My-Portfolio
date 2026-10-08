@@ -6,6 +6,87 @@
    (31px wordmark, 11.5px subline, 28px bar gap, 22px nav gap…) don't line up
    with the preset spacing/font-size scale. */
 
+/* ===== Score Strip (sitewide ticker) ===== */
+
+.cop-score-strip {
+	display: flex;
+	gap: 0;
+	overflow-x: auto;
+	scrollbar-width: none;
+	-webkit-overflow-scrolling: touch;
+	background: var(--grad-chyron);
+	border-top: 1px solid var(--border-subtle);
+	border-bottom: 1px solid var(--border-subtle);
+}
+.cop-score-strip::-webkit-scrollbar { display: none; }
+
+.cop-score-tile {
+	flex: 0 0 auto;
+	min-width: 132px;
+	padding: 6px var(--sp-2, 16px) 6px var(--sp-1, 8px);
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	align-items: stretch;
+	background: none;
+	border: none;
+	border-right: 1px solid var(--border-subtle);
+	cursor: pointer;
+	text-align: left;
+	text-decoration: none;
+	color: inherit;
+	transition: background .12s;
+}
+.cop-score-tile:hover { background: rgba(255,255,255,.04); }
+.cop-score-tile--live { border-left: 2px solid var(--accent-500); }
+
+.cop-score-tile__status {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	font-family: var(--font-body);
+	font-size: 9px;
+	font-weight: 700;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+	white-space: nowrap;
+}
+.cop-score-tile__status--live { color: var(--accent-500); }
+.cop-score-tile__status--live svg { animation: cop-live-pulse 1.2s ease-in-out infinite; }
+
+.cop-score-tile__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+.cop-score-tile__name {
+	font-family: var(--font-display);
+	font-size: 13px;
+	line-height: 15px;
+	font-weight: 500;
+	color: var(--text-primary);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	max-width: 82px;
+}
+.cop-score-tile__name--winner { font-weight: 700; }
+.cop-score-tile__name[data-dim="1"] { color: var(--text-muted); }
+
+.cop-score-tile__score {
+	font-family: var(--font-display);
+	font-size: 14px;
+	line-height: 16px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums lining-nums;
+	color: var(--text-primary);
+	white-space: nowrap;
+}
+.cop-score-tile__score--winner { font-weight: 900; }
+.cop-score-tile__score[data-dim="1"] { color: var(--text-muted); }
+
 /* ===== Header ===== */
 
 .cop-header {

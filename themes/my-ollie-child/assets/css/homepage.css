@@ -1282,6 +1282,20 @@
 	font-style: italic;
 }
 
+/* ===== Tournament — featured game section ===== */
+
+.cop-tournament-featured {
+	background: var(--surface-page, var(--n-950));
+	padding: 32px var(--gutter-desktop) 0;
+}
+.cop-tournament-featured__inner {
+	max-width: var(--container-max);
+	margin: 0 auto;
+}
+.cop-tournament-featured .cop-game-card {
+	margin-top: 16px;
+}
+
 /* ===== ScheduleTable ===== */
 
 .cop-schedule-table {

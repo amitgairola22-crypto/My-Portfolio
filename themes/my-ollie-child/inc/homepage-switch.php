@@ -49,7 +49,7 @@ function cop_current_phase() {
 function cop_home_pattern_slug() {
 	$map = array(
 		'preseason'     => 'cop/home-preseason',
-		'in_tournament' => 'cop/home-preseason',
+		'in_tournament' => 'cop/home-tournament',
 		'recap'         => 'cop/home-preseason',
 	);
 	$phase = cop_current_phase();
@@ -57,10 +57,23 @@ function cop_home_pattern_slug() {
 }
 
 add_filter( 'body_class', function ( $classes ) {
-	if ( is_front_page() ) {
-		$classes[] = 'cop-phase-' . cop_current_phase();
-	}
+	$phase = cop_current_phase();
+	$classes[] = 'cop-phase-' . $phase;
 	return $classes;
+} );
+
+/**
+ * Inject the score-strip above the header on every page during the
+ * tournament phase. wp_body_open fires immediately after <body> — before
+ * any template output, so the strip sits above the sticky header.
+ */
+add_action( 'wp_body_open', function () {
+	if ( cop_current_phase() !== 'in_tournament' ) return;
+	echo render_block( array(
+		'blockName'  => 'cop/score-strip',
+		'attrs'      => array( 'limit' => 12 ),
+		'attributes' => array( 'limit' => 12 ),
+	) );
 } );
 
 /**
