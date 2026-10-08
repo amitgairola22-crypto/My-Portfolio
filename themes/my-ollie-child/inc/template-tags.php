@@ -8,6 +8,124 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/* ── GameCard helpers (used by blocks/game-card/render.php) ── */
+
+/**
+ * Generate a 2-letter monogram from a school name, filtering common words.
+ * Matches the prototype's monogram() function in GameCard.jsx.
+ */
+function cop_gc_monogram( $name ) {
+	$drop  = '/^(hs|high|school|academy|charter|catholic|prep|the|of|at|christian)$/i';
+	$name  = preg_replace( '/\(.*?\)/', '', (string) $name );
+	$name  = preg_replace( '/[.,]/', '', $name );
+	$words = array_values( array_filter( preg_split( '/\s+/', trim( $name ) ), function ( $w ) use ( $drop ) {
+		return $w !== '' && ! preg_match( $drop, $w );
+	} ) );
+	if ( ! $words ) return '—';
+	return implode( '', array_map( function ( $w ) {
+		return mb_strtoupper( mb_substr( $w, 0, 1 ) );
+	}, array_slice( $words, 0, 2 ) ) );
+}
+
+/**
+ * Extract ACF fields from a cop_team post as an array.
+ */
+function cop_gc_team_data( $post_id ) {
+	if ( ! $post_id ) return array();
+	return array(
+		'name'       => get_the_title( $post_id ),
+		'short_name' => get_field( 'short_name', $post_id ),
+		'city'       => get_field( 'city',       $post_id ),
+		'record'     => get_field( 'record',     $post_id ),
+		'seed'       => get_field( 'seed',       $post_id ),
+		'logo'       => get_field( 'logo',       $post_id ),
+		'is_local'   => get_field( 'is_local',   $post_id ),
+		'permalink'  => get_permalink( $post_id ),
+	);
+}
+
+/**
+ * Render the logo slot for a game-card team row.
+ * Shows the team logo image, or a monogram tile as fallback.
+ */
+function cop_gc_logo_slot( $team, $size_key ) {
+	$box = array( 'hero' => 56, 'list' => 40, 'compact' => 20 );
+	$px  = $box[ $size_key ] ?? 40;
+	$src = '';
+	$logo = $team['logo'] ?? null;
+	if ( $logo ) {
+		$src = is_array( $logo ) ? ( $logo['url'] ?? '' ) : (string) $logo;
+	}
+	if ( $src ) {
+		printf(
+			'<div class="cop-game-card__logo" style="width:%1$dpx;height:%1$dpx"><img src="%2$s" alt="%3$s" loading="lazy" decoding="async" style="width:100%%;height:100%%;object-fit:contain"></div>',
+			$px, esc_url( $src ), esc_attr( $team['name'] ?? '' )
+		);
+	} else {
+		$mono = cop_gc_monogram( $team['name'] ?? '' );
+		printf(
+			'<div class="cop-game-card__logo cop-game-card__logo--mono" style="width:%1$dpx;height:%1$dpx;font-size:%2$dpx">%3$s</div>',
+			$px, max( 8, (int) round( $px * 0.36 ) ), esc_html( $mono )
+		);
+	}
+}
+
+/**
+ * Render a score span for a game-card team row.
+ */
+function cop_gc_score( $score, $status, $emphasis, $size_key ) {
+	if ( $status === 'scheduled' || $score === null || $score === '' ) return;
+	$sz = array( 'hero' => 48, 'list' => 30, 'compact' => 14 );
+	$px = $sz[ $size_key ] ?? 30;
+	printf(
+		'<span class="cop-game-card__score cop-game-card__score--%s" style="font-size:%dpx">%s</span>',
+		esc_attr( $emphasis ), $px, esc_html( $score )
+	);
+}
+
+/**
+ * Render a full team row inside a game card.
+ */
+function cop_gc_team_row( $team, $score, $size_key, $emphasis, $status ) {
+	if ( ! $team ) { ?>
+		<div class="cop-game-card__team cop-game-card__team--empty">
+			<span class="cop-game-card__name cop-game-card__name--pending">TBD</span>
+		</div>
+		<?php return;
+	}
+	$dim       = $status === 'final' && $emphasis === 'none';
+	$show_meta = $size_key !== 'compact';
+	$name      = $size_key === 'compact'
+		? mb_strtoupper( $team['short_name'] ?: $team['name'] )
+		: $team['name'];
+
+	$state = '';
+	if ( preg_match( '/^(.*?)\s*(\([^()]*\))\s*$/', $team['name'] ?? '', $m ) ) {
+		$state = $m[2];
+	}
+	$meta_parts = array();
+	if ( $show_meta && $size_key === 'hero' && $state ) $meta_parts[] = $state;
+	if ( $team['record'] ) $meta_parts[] = $team['record'];
+	if ( $show_meta && $size_key !== 'hero' && $team['city'] ) $meta_parts[] = $team['city'];
+	$meta = implode( ' · ', array_filter( $meta_parts ) );
+	?>
+	<div class="cop-game-card__team cop-game-card__team--<?php echo esc_attr( $emphasis ); ?>"
+	     style="opacity:<?php echo $dim ? '0.6' : '1'; ?>">
+		<?php cop_gc_logo_slot( $team, $size_key ); ?>
+		<?php if ( ( $team['seed'] ?? null ) && $size_key !== 'compact' ) : ?>
+			<span class="cop-game-card__seed"><?php echo esc_html( $team['seed'] ); ?></span>
+		<?php endif; ?>
+		<div class="cop-game-card__name-wrap">
+			<span class="cop-game-card__name"><?php echo esc_html( $name ); ?></span>
+			<?php if ( $show_meta && $meta ) : ?>
+				<span class="cop-game-card__meta"><?php echo esc_html( $meta ); ?></span>
+			<?php endif; ?>
+		</div>
+		<?php cop_gc_score( $score, $status, $emphasis, $size_key ); ?>
+	</div>
+	<?php
+}
+
 /**
  * Inline an icon SVG from assets/icons/ by name. Icons are Lucide (ISC);
  * see assets/icons/LICENSE.txt. Cached per-request so repeated calls for

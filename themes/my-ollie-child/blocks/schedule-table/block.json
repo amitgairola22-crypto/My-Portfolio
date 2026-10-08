@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cop/schedule-table",
+	"title": "Schedule Table",
+	"category": "widgets",
+	"description": "Day-filtered game grid — DayStrip tabs + 2-column list of GameCards. Renders all games server-side; JS switches day panels client-side.",
+	"textdomain": "my-ollie-child",
+	"attributes": {
+		"series_slug": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false },
+	"render":     "file:./render.php",
+	"viewScript": "file:./view.js"
+}
