@@ -170,6 +170,7 @@
 	font-size: clamp(10px, calc(10px + 1.5 * (100vw - 360px) / 840), 11.5px);
 	font-weight: 600;
 	letter-spacing: 0.14em;
+	text-transform: uppercase;
 	color: var(--text-muted);
 	margin-top: 6px;
 	white-space: nowrap;
