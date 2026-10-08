@@ -494,6 +494,122 @@
 	color: #fff;
 }
 
+/* ===== Inner pages — .site-main ===== */
+
+.site-main {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--container-max);
+	margin-inline: auto;
+	min-height: 60vh;
+	padding: var(--sp-8) var(--gutter-desktop) var(--sp-10);
+}
+
+.cop-page__title {
+	font-family: var(--font-display);
+	font-size: var(--fs-display-lg);
+	font-weight: 800;
+	letter-spacing: -0.01em;
+	text-transform: uppercase;
+	color: var(--text-primary);
+	margin: 0 0 var(--sp-6);
+}
+
+/* Full-bleed pages (bracket, scores) don't need inline padding */
+.cop-page--bracket,
+.cop-page--scores {
+	padding-inline: 0;
+}
+
+/* 404 / search content cap */
+.cop-page--404,
+.cop-page--search {
+	max-width: var(--container-reading);
+}
+
+@media (max-width: 782px) {
+	.site-main {
+		padding-top: var(--sp-6);
+		padding-bottom: var(--sp-8);
+		padding-inline: var(--gutter-mobile);
+	}
+}
+
+/* ===== Team detail (single-cop_team) ===== */
+
+.cop-team-detail__header {
+	margin-bottom: var(--sp-6);
+}
+.cop-team-detail__meta {
+	display: flex;
+	align-items: center;
+	gap: var(--sp-2);
+	margin-bottom: var(--sp-3);
+}
+.cop-team-detail__sub {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--sp-2);
+	font-family: var(--font-mono);
+	font-size: var(--fs-body-sm);
+	color: var(--text-secondary);
+	margin-top: var(--sp-2);
+}
+.cop-team-detail__sub span::after {
+	content: '·';
+	margin-left: var(--sp-2);
+	opacity: 0.4;
+}
+.cop-team-detail__sub span:last-child::after {
+	display: none;
+}
+.cop-team-detail__accolade,
+.cop-team-detail__coach {
+	font-size: var(--fs-body-sm);
+	color: var(--text-secondary);
+	margin: var(--sp-2) 0 0;
+}
+.cop-team-detail__bio {
+	max-width: var(--container-reading);
+	color: var(--text-primary);
+	line-height: var(--lh-body);
+	margin-bottom: var(--sp-6);
+}
+.cop-team-detail__players-title {
+	font-family: var(--font-display);
+	font-size: var(--fs-display-sm);
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	margin: 0 0 var(--sp-3);
+}
+.cop-team-detail__players-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--sp-2);
+}
+.cop-team-detail__player {
+	display: flex;
+	gap: var(--sp-3);
+	font-size: var(--fs-body-sm);
+	border-bottom: 1px solid var(--border-subtle);
+	padding-bottom: var(--sp-2);
+}
+.cop-team-detail__player-name {
+	font-weight: 600;
+	color: var(--text-primary);
+	min-width: 180px;
+}
+.cop-team-detail__player-pos,
+.cop-team-detail__player-year {
+	color: var(--text-secondary);
+	font-family: var(--font-mono);
+	font-size: var(--fs-caption);
+}
+
 /* ===== Responsive ===== */
 
 @media (max-width: 782px) {

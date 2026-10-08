@@ -7,6 +7,7 @@ require_once get_stylesheet_directory() . '/inc/block-styles.php';
 require_once get_stylesheet_directory() . '/inc/template-tags.php';
 require_once get_stylesheet_directory() . '/inc/blocks.php';
 require_once get_stylesheet_directory() . '/inc/homepage-switch.php';
+
 add_action( 'wp_enqueue_scripts', 'cop_enqueue_tokens', 5 );
 function cop_enqueue_tokens() {
 	wp_enqueue_style(
@@ -23,14 +24,12 @@ function cop_enqueue_tokens() {
 		filemtime( get_stylesheet_directory() . '/assets/css/site-chrome.css' )
 	);
 
-	if ( is_front_page() ) {
-		wp_enqueue_style(
-			'cop-homepage',
-			get_stylesheet_directory_uri() . '/assets/css/homepage.css',
-			array( 'cop-tokens' ),
-			filemtime( get_stylesheet_directory() . '/assets/css/homepage.css' )
-		);
-	}
+	wp_enqueue_style(
+		'cop-homepage',
+		get_stylesheet_directory_uri() . '/assets/css/homepage.css',
+		array( 'cop-tokens' ),
+		filemtime( get_stylesheet_directory() . '/assets/css/homepage.css' )
+	);
 }
 
 add_action( 'after_setup_theme', 'cop_add_editor_tokens' );
