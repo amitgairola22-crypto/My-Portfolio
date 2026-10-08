@@ -7,8 +7,7 @@ require_once get_stylesheet_directory() . '/inc/block-styles.php';
 require_once get_stylesheet_directory() . '/inc/template-tags.php';
 require_once get_stylesheet_directory() . '/inc/blocks.php';
 require_once get_stylesheet_directory() . '/inc/homepage-switch.php';
-require_once get_stylesheet_directory() . '/inc/fix-columbus-nickname.php';
-
+require_once get_stylesheet_directory() . '/inc/diag-games.php';
 add_action( 'wp_enqueue_scripts', 'cop_enqueue_tokens', 5 );
 function cop_enqueue_tokens() {
 	wp_enqueue_style(
