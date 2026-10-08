@@ -10,19 +10,18 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$id         = get_the_ID();
-$short_name = get_field( 'short_name', $id )  ?: get_the_title();
-$city       = get_field( 'city', $id );
-$nickname   = get_field( 'nickname', $id );
-$record     = get_field( 'record', $id );
-$accolade   = get_field( 'accolade', $id );
-$coach      = get_field( 'coach_name', $id );
-$bio        = get_field( 'bio', $id );
-$is_local   = get_field( 'is_local', $id );
+$id          = get_the_ID() ?: get_queried_object_id();
+$city        = get_field( 'city',       $id );
+$nickname    = get_field( 'nickname',   $id );
+$record      = get_field( 'record',     $id );
+$note        = get_field( 'note',       $id );
+$coach       = get_field( 'coach_name', $id );
+$long_bio    = get_field( 'long_bio',   $id );
+$is_local    = get_field( 'is_local',   $id );
 $top_players = get_field( 'top_players', $id );
 
 $series_terms = wp_get_object_terms( $id, 'cop_series', array( 'fields' => 'all' ) );
-$series_name  = $series_terms && ! is_wp_error( $series_terms ) ? $series_terms[0]->name : '';
+$series_name  = ( $series_terms && ! is_wp_error( $series_terms ) ) ? $series_terms[0]->name : '';
 ?>
 <div class="cop-team-detail">
 
@@ -35,7 +34,7 @@ $series_name  = $series_terms && ! is_wp_error( $series_terms ) ? $series_terms[
 				<span class="cop-tag cop-tag--accent">Local</span>
 			<?php endif; ?>
 		</div>
-		<h1 class="cop-page__title"><?php echo esc_html( get_the_title() ); ?></h1>
+		<h1 class="cop-page__title"><?php the_title(); ?></h1>
 		<div class="cop-team-detail__sub">
 			<?php if ( $city ) : ?>
 				<span class="cop-team-detail__city"><?php echo esc_html( $city ); ?></span>
@@ -47,17 +46,17 @@ $series_name  = $series_terms && ! is_wp_error( $series_terms ) ? $series_terms[
 				<span class="cop-team-detail__record"><?php echo esc_html( $record ); ?></span>
 			<?php endif; ?>
 		</div>
-		<?php if ( $accolade ) : ?>
-			<p class="cop-team-detail__accolade"><?php echo esc_html( $accolade ); ?></p>
+		<?php if ( $note ) : ?>
+			<p class="cop-team-detail__accolade"><?php echo esc_html( $note ); ?></p>
 		<?php endif; ?>
 		<?php if ( $coach ) : ?>
 			<p class="cop-team-detail__coach">Coach: <?php echo esc_html( $coach ); ?></p>
 		<?php endif; ?>
 	</header>
 
-	<?php if ( $bio ) : ?>
+	<?php if ( $long_bio ) : ?>
 		<div class="cop-team-detail__bio">
-			<?php echo wp_kses_post( wpautop( $bio ) ); ?>
+			<?php echo wp_kses_post( $long_bio ); ?>
 		</div>
 	<?php endif; ?>
 
@@ -68,11 +67,11 @@ $series_name  = $series_terms && ! is_wp_error( $series_terms ) ? $series_terms[
 				<?php foreach ( $top_players as $p ) : ?>
 					<li class="cop-team-detail__player">
 						<span class="cop-team-detail__player-name"><?php echo esc_html( $p['player_name'] ?? '' ); ?></span>
-						<?php if ( ! empty( $p['position'] ) ) : ?>
-							<span class="cop-team-detail__player-pos"><?php echo esc_html( $p['position'] ); ?></span>
+						<?php if ( ! empty( $p['player_meta'] ) ) : ?>
+							<span class="cop-team-detail__player-pos"><?php echo esc_html( $p['player_meta'] ); ?></span>
 						<?php endif; ?>
-						<?php if ( ! empty( $p['class_year'] ) ) : ?>
-							<span class="cop-team-detail__player-year"><?php echo esc_html( $p['class_year'] ); ?></span>
+						<?php if ( ! empty( $p['player_note'] ) ) : ?>
+							<span class="cop-team-detail__player-year"><?php echo esc_html( $p['player_note'] ); ?></span>
 						<?php endif; ?>
 					</li>
 				<?php endforeach; ?>
