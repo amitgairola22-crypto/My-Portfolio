@@ -91,7 +91,7 @@
             "label": "Date label",
             "name": "date_label",
             "type": "text",
-            "instructions": "Appears in: (1) the site header tagline after the milestone (e.g. \"50 Years · Dec. 18–23, 2026 · Fort Myers\"), (2) the footer tag on the TheField team grid, (3) the footer tag on the Five-Series overview, (4) the hero countdown. Use an en dash (–), not a hyphen.",
+            "instructions": "Appears in: (1) the site header tagline after the milestone (e.g. \"53rd Annual · Dec. 18–23, 2026 · Fort Myers\"), (2) the footer tag on the TheField team grid, (3) the footer tag on the Five-Series overview, (4) the hero countdown. Use an en dash (–), not a hyphen.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -106,7 +106,7 @@
             "label": "Milestone",
             "name": "milestone",
             "type": "text",
-            "instructions": "Appears in the site header tagline as the first segment, combined with the Date label and venue — e.g. \"50 Years · Dec. 18–23, 2026 · Fort Myers\". Update each year (51 Years, 52 Years…).",
+            "instructions": "Appears in the site header tagline as the first segment, combined with the Date label and venue — e.g. \"53rd Annual · Dec. 18–23, 2026 · Fort Myers\". Update each year (54th Annual, 55th Annual…).",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -114,7 +114,7 @@
                 "class": "",
                 "id": ""
             },
-            "placeholder": "50 Years"
+            "placeholder": "53rd Annual"
         },
         {
             "key": "field_set_tab_tickets",

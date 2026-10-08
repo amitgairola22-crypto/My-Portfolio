@@ -31,7 +31,7 @@ foreach ( $cop_team_posts as $p ) {
 	}
 }
 
-$cop_milestone  = get_field( 'milestone', 'option' ) ?: '50 Years';
+$cop_milestone  = get_field( 'milestone', 'option' ) ?: '53rd Annual';
 $cop_date_label = get_field( 'date_label', 'option' ) ?: 'Dec. 18–23, 2026';
 $cop_tickets_url = get_field( 'tickets_url', 'option' ) ?: '#';
 ?>

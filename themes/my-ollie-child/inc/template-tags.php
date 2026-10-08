@@ -35,7 +35,12 @@ function cop_icon( $name, $size = 16, $class = '' ) {
 	$svg = preg_replace( '/width="24"/', 'width="' . (int) $size . '"', $svg, 1 );
 	$svg = preg_replace( '/height="24"/', 'height="' . (int) $size . '"', $svg, 1 );
 	if ( $class ) {
-		$svg = preg_replace( '/<svg /', '<svg class="' . esc_attr( $class ) . '" ', $svg, 1 );
+		// Append to the lucide-static source's own `class="lucide lucide-x"`
+		// rather than inserting a second `class` attribute — the source's
+		// `<svg\n  class="..."` (attributes on their own lines, not
+		// `<svg class=`) meant an earlier version of this that matched
+		// `<svg ` literally never actually matched anything.
+		$svg = preg_replace( '/class="([^"]*)"/', 'class="$1 ' . esc_attr( $class ) . '"', $svg, 1 );
 	}
 	return $svg;
 }

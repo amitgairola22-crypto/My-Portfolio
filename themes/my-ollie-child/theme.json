@@ -200,7 +200,7 @@
 				"border": { "radius": "var(--radius-sm)", "width": "0px" },
 				"color": { "background": "var:preset|color|tertiary", "text": "var:preset|color|main" },
 				"spacing": { "padding": { "top": "var:preset|spacing|medium", "right": "var:preset|spacing|medium", "bottom": "var:preset|spacing|medium", "left": "var:preset|spacing|medium" } },
-				"typography": { "fontFamily": "var:preset|font-family|monospace)", "fontSize": "var:preset|font-size|small" }
+				"typography": { "fontFamily": "var:preset|font-family|monospace", "fontSize": "var:preset|font-size|small" }
 			},
 			"core/comment-author-name": {
 				"typography": { "lineHeight": "var:custom|line-height|body", "fontWeight": "600" },
@@ -239,7 +239,7 @@
 				"border": { "radius": "var(--radius-sm)" },
 				"color": { "background": "var:preset|color|tertiary", "text": "var:preset|color|main" },
 				"spacing": { "padding": { "top": "var:preset|spacing|medium", "right": "var:preset|spacing|medium", "bottom": "var:preset|spacing|medium", "left": "var:preset|spacing|medium" } },
-				"typography": { "fontFamily": "var:preset|font-family|monospace)", "fontSize": "var:preset|font-size|small" }
+				"typography": { "fontFamily": "var:preset|font-family|monospace", "fontSize": "var:preset|font-size|small" }
 			},
 			"core/pullquote": {
 				"elements": { "cite": { "typography": { "fontSize": "var:preset|font-size|small" }, "color": { "text": "var:preset|color|secondary" } } },
