@@ -1,0 +1,11 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cop/team-detail",
+	"title": "Team Detail",
+	"category": "widgets",
+	"description": "Full team profile page — city, record, nickname, coach, bio, key players. Used in single-cop_team.html.",
+	"textdomain": "my-ollie-child",
+	"supports": { "html": false },
+	"render": "file:./render.php"
+}
