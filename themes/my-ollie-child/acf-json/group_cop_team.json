@@ -109,6 +109,23 @@
             "mime_types": "svg,png"
         },
         {
+            "key": "field_team_hero_image",
+            "label": "Hero photo",
+            "name": "hero_image",
+            "type": "image",
+            "instructions": "Wide action or team portrait shown behind the team page title, with a dark gradient overlay. Optional — the page falls back to a plain brand-gradient band when empty. Leave blank rather than using a stock photo.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "preview_size": "medium",
+            "mime_types": "jpg,jpeg,png,webp"
+        },
+        {
             "key": "field_team_color",
             "label": "Primary color",
             "name": "primary_color",
@@ -318,5 +335,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 1,
-    "modified": 1791196698
+    "modified": 1791536748
 }

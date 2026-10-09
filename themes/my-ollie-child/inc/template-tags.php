@@ -285,6 +285,48 @@ function cop_matchup_label( $game_id ) {
 }
 
 /**
+ * All published cop_game IDs this team plays in, current tournament year,
+ * sorted by game_number. Resolves derived (feed-based) games too — not just
+ * games with a direct home_team/away_team relationship — by running every
+ * game through cop_get_teams() and matching on team ID. Cheap at this scale
+ * (one tournament year is ~38 games).
+ */
+function cop_team_games( $team_id ) {
+	static $cache = array();
+	$team_id = (int) $team_id;
+	if ( isset( $cache[ $team_id ] ) ) return $cache[ $team_id ];
+
+	$year_option = get_field( 'current_year', 'option' );
+	$tax_q = array();
+	if ( $year_option ) {
+		$tax_q[] = array(
+			'taxonomy' => 'cop_year',
+			'field'    => 'term_id',
+			'terms'    => (int) $year_option,
+		);
+	}
+	$all_games = get_posts( array(
+		'post_type'      => 'cop_game',
+		'posts_per_page' => -1,
+		'post_status'    => 'publish',
+		'orderby'        => 'meta_value_num',
+		'meta_key'       => 'game_number',
+		'order'          => 'ASC',
+		'tax_query'      => $tax_q ?: array(),
+	) );
+
+	$matches = array();
+	foreach ( $all_games as $game ) {
+		$teams = cop_get_teams( $game->ID );
+		if ( (int) ( $teams['home'] ?? 0 ) === $team_id || (int) ( $teams['away'] ?? 0 ) === $team_id ) {
+			$matches[] = $game->ID;
+		}
+	}
+	$cache[ $team_id ] = $matches;
+	return $matches;
+}
+
+/**
  * Small rounded-pill tag, e.g. "28 programs · 5 series" in the hero.
  */
 function cop_tag( $label, $icon = '', $tone = 'neutral' ) {

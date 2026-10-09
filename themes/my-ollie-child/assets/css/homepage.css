@@ -373,6 +373,15 @@
 	}
 }
 
+/* ===== PremiereSchedule (blocks/premiere-schedule) ===== */
+
+.cop-premiere-schedule__list {
+	display: grid;
+	gap: 12px;
+	margin-top: 20px;
+}
+.cop-premiere-schedule .cop-field__footer { margin-top: 24px; padding-bottom: 52px; }
+
 /* ===== TheField (blocks/team-grid) ===== */
 
 .cop-field {
@@ -1045,22 +1054,15 @@
 	min-width: 0;
 	overflow: hidden;
 }
-.cop-game-card__series-tag {
-	display: inline-flex;
-	align-items: center;
-	background: rgba(224,167,44,.14);
-	color: var(--gold-400);
-	font-family: var(--font-display);
-	font-size: 10px;
-	font-weight: 700;
-	letter-spacing: .08em;
-	text-transform: uppercase;
-	padding: 2px 6px;
-	border-radius: var(--radius-xs);
-	white-space: nowrap;
+/* Series/broadcast tags reuse the shared .cop-tag / .cop-tag--gold /
+   .cop-tag--broadcast pill styling (defined above) so they match the
+   design system's Tag.jsx exactly instead of a bespoke chip. */
+.cop-game-card__header-left .cop-tag {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	max-width: 160px;
+	flex-shrink: 1;
+	min-width: 0;
 }
 .cop-game-card__game-num {
 	font-family: var(--font-body);
@@ -1069,21 +1071,6 @@
 	letter-spacing: .1em;
 	text-transform: uppercase;
 	color: var(--text-muted);
-	white-space: nowrap;
-}
-.cop-game-card__broadcast-tag {
-	display: inline-flex;
-	align-items: center;
-	gap: 4px;
-	background: rgba(255,255,255,.08);
-	color: var(--text-secondary);
-	font-family: var(--font-body);
-	font-size: 10px;
-	font-weight: 600;
-	letter-spacing: .06em;
-	text-transform: uppercase;
-	padding: 2px 6px;
-	border-radius: var(--radius-xs);
 	white-space: nowrap;
 }
 .cop-game-card__state {
@@ -1126,6 +1113,64 @@
 .cop-game-card--hero .cop-game-card__teams { padding: var(--sp-3); }
 .cop-game-card--compact .cop-game-card__teams { padding: 0; flex: 1 1 auto; justify-content: center; }
 
+/* Venue/date row — hero size only, between header and teams */
+.cop-game-card__venue-row {
+	padding: var(--sp-1) var(--sp-3);
+	border-bottom: 1px solid var(--border-subtle);
+	display: flex;
+	gap: var(--sp-2);
+	flex-wrap: wrap;
+	font-family: var(--font-body);
+	font-size: 12px;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+.cop-game-card__venue-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	min-width: 0;
+}
+
+/* Teams row + scheduled big-time column */
+.cop-game-card__teams-row {
+	display: flex;
+	align-items: stretch;
+	gap: var(--sp-2);
+}
+.cop-game-card__teams-row > .cop-game-card__teams { flex: 1 1 auto; min-width: 0; }
+.cop-game-card__time-col {
+	flex: 0 0 auto;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	justify-content: center;
+	padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-1);
+	border-left: 1px solid var(--border-subtle);
+}
+.cop-game-card--hero .cop-game-card__time-col { padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-1); }
+.cop-game-card__time-big {
+	font-family: var(--font-display);
+	font-size: 26px;
+	line-height: 1;
+	font-weight: var(--fw-bold);
+	font-variant-numeric: tabular-nums lining-nums;
+	color: var(--text-primary);
+	white-space: nowrap;
+}
+.cop-game-card--hero .cop-game-card__time-big { font-size: 40px; }
+.cop-game-card__time-suffix {
+	font-family: var(--font-body);
+	font-size: 11px;
+	font-weight: var(--fw-semibold);
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+	margin-top: 4px;
+	white-space: nowrap;
+}
+
 .cop-game-card__team {
 	display: flex;
 	align-items: center;
@@ -1152,18 +1197,25 @@
 	letter-spacing: .02em;
 }
 
-/* Seed badge */
+/* Seed badge — matches Badge.jsx variant="seed" size="sm" */
 .cop-game-card__seed {
 	flex: 0 0 auto;
-	font-family: var(--font-mono);
-	font-size: 10px;
-	font-weight: 700;
-	color: var(--text-muted);
-	background: var(--n-800);
-	border-radius: 2px;
-	padding: 1px 4px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
 	min-width: 18px;
-	text-align: center;
+	height: 18px;
+	padding: 0 5px;
+	font-family: var(--font-display);
+	font-weight: var(--fw-bold);
+	font-size: 12px;
+	line-height: 1;
+	font-variant-numeric: tabular-nums lining-nums;
+	border-radius: var(--radius-xs);
+	background: var(--surface-chip);
+	color: var(--text-secondary);
+	border: 1px solid var(--border-subtle);
+	white-space: nowrap;
 }
 
 /* Name + meta */
@@ -1259,19 +1311,37 @@
 	border-top: 1px solid var(--border-subtle);
 }
 .cop-game-card--hero .cop-game-card__footer { padding: 8px var(--sp-3) 10px; }
+.cop-game-card__footer-left {
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	overflow: hidden;
+}
 .cop-game-card__footer-lead {
 	font-family: var(--font-body);
 	font-size: 11px;
 	letter-spacing: .06em;
 	text-transform: uppercase;
-	color: var(--text-muted);
+	color: var(--text-secondary);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
-.cop-game-card__footer-venue {
+.cop-game-card__action {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
 	font-family: var(--font-body);
-	font-size: 12px;
-	color: var(--text-muted);
-	text-align: right;
+	font-size: 11px;
+	font-weight: var(--fw-semibold);
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--text-link);
+	white-space: nowrap;
 }
+.cop-game-card--hero .cop-game-card__action { font-size: 13px; }
+.cop-game-card--live .cop-game-card__action { color: var(--accent-400); }
 
 /* Matchup label (derived games pre-resolution) */
 .cop-game-card__matchup-label {

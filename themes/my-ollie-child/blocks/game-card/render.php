@@ -33,6 +33,8 @@ if ( ! $game_id && ! empty( $attributes['game_number'] ) ) {
 if ( ! $game_id ) $game_id = get_the_ID();
 if ( ! $game_id ) return;
 
+$is_premiere = get_post_type( $game_id ) === 'cop_premiere_game';
+
 /* ── ACF fields ── */
 $game_number = get_field( 'game_number', $game_id );
 $acf_status  = get_field( 'status',      $game_id ) ?: 'scheduled';
@@ -41,7 +43,8 @@ $away_score  = get_field( 'away_score',  $game_id );
 $tipoff_raw  = get_field( 'tipoff',      $game_id );
 $period      = get_field( 'period',      $game_id );
 $clock       = get_field( 'clock',       $game_id );
-$broadcast   = get_field( 'broadcast',   $game_id );
+$is_televised = get_field( 'is_televised', $game_id );
+$court       = get_field( 'court',       $game_id );
 
 // Map ACF status → display status
 $status = $acf_status;
@@ -65,10 +68,17 @@ if ( $status === 'final' && $home_score !== null && $away_score !== null ) {
 	$away_winner = (int) $away_score > (int) $home_score;
 }
 
-/* ── Series / round ── */
-$series_terms = wp_get_object_terms( $game_id, 'cop_series', array( 'fields' => 'all' ) );
-$series_name  = ( $series_terms && ! is_wp_error( $series_terms ) ) ? $series_terms[0]->name : '';
-$series_short = ( $series_terms && ! is_wp_error( $series_terms ) ) ? $series_terms[0]->slug : '';
+/* ── Series / round — cop_series/cop_round aren't registered for
+   cop_premiere_game (it's a separate one-day event, not a Classic-week
+   series), so Premiere games get a static label instead of a taxonomy
+   lookup. ── */
+if ( $is_premiere ) {
+	$series_name = $series_short = 'Premiere';
+} else {
+	$series_terms = wp_get_object_terms( $game_id, 'cop_series', array( 'fields' => 'all' ) );
+	$series_name  = ( $series_terms && ! is_wp_error( $series_terms ) ) ? $series_terms[0]->name : '';
+	$series_short = ( $series_terms && ! is_wp_error( $series_terms ) ) ? $series_terms[0]->slug : '';
+}
 $series_label = $size === 'hero' ? $series_name : ( $series_short ?: $series_name );
 
 $round_terms = wp_get_object_terms( $game_id, 'cop_round', array( 'fields' => 'all' ) );
@@ -92,6 +102,31 @@ $footer_parts = array();
 if ( $size !== 'hero' && $game_number ) $footer_parts[] = 'Game ' . $game_number;
 if ( $round_name ) $footer_parts[] = $round_name;
 $footer_lead = implode( ' · ', $footer_parts );
+
+/* ── Footer action label (matches GameCard.jsx's ACTION map) ── */
+$action_label = array(
+	'scheduled' => 'Preview',
+	'live'      => 'Follow',
+	'final'     => 'Box Score',
+)[ $status ] ?? 'Preview';
+
+/* ── Big tipoff-time split for scheduled list/hero cards ── */
+$time_big    = '';
+$time_suffix = '';
+if ( $tipoff_display ) {
+	$time_big = trim( preg_replace( '/\s*(AM|PM).*$/i', '', $tipoff_display ) );
+	$time_suffix = preg_match( '/(AM|PM)\s*\w*/i', $tipoff_display, $m ) ? $m[0] : 'ET';
+}
+
+/* ── Venue line (hero only) — the Premiere is a separate one-day event at
+   a different venue than Classic week (Bishop Verot HS vs. Suncoast
+   Arena), per the literal premiere schedule PDF — see
+   [[project_build_status]]. Neither venue is a per-game field value;
+   both are the single fixed venue for their respective event. ── */
+$venue_line = $is_premiere
+	? 'Bishop Verot High School · Fort Myers, Fla.'
+	: 'Suncoast Credit Union Arena · Fort Myers, Fla.';
+if ( $court ) $venue_line .= ' · Court ' . $court;
 
 /* ── CSS classes ── */
 $cls = implode( ' ', array_filter( array(
@@ -135,13 +170,13 @@ $away_emph = $away_winner ? 'winner' : ( $home_winner ? 'none' : 'neutral' );
 		<div class="cop-game-card__header">
 			<div class="cop-game-card__header-left">
 				<?php if ( $series_label ) : ?>
-					<span class="cop-game-card__series-tag"><?php echo esc_html( $series_label ); ?></span>
+					<span class="cop-tag cop-tag--gold"><?php echo esc_html( $series_label ); ?></span>
 				<?php endif; ?>
 				<?php if ( $game_number && $size === 'hero' ) : ?>
 					<span class="cop-game-card__game-num">Game <?php echo esc_html( $game_number ); ?></span>
 				<?php endif; ?>
-				<?php if ( $broadcast ) : ?>
-					<span class="cop-game-card__broadcast-tag"><?php echo esc_html( $broadcast ); ?></span>
+				<?php if ( $is_televised ) : ?>
+					<span class="cop-tag cop-tag--broadcast"><?php echo cop_icon( 'tv', 11 ); // phpcs:ignore ?>TV</span>
 				<?php endif; ?>
 			</div>
 			<div class="cop-game-card__state">
@@ -166,25 +201,51 @@ $away_emph = $away_winner ? 'winner' : ( $home_winner ? 'none' : 'neutral' );
 			</div>
 		</div>
 
-		<div class="cop-game-card__teams">
-			<?php if ( ! $away && ! $home && $matchup ) : ?>
-				<div class="cop-game-card__matchup-label"><?php echo esc_html( $matchup ); ?></div>
-			<?php else : ?>
-				<?php cop_gc_team_row( $away ?: null, $away_score, $size, $away_emph, $status ); ?>
-				<?php cop_gc_team_row( $home ?: null, $home_score, $size, $home_emph, $status ); ?>
+		<?php $has_teams = $away || $home || ! $matchup; ?>
+
+		<?php if ( $size === 'hero' && ( $date_display || $venue_line ) ) : ?>
+			<div class="cop-game-card__venue-row">
+				<?php if ( $date_display ) : ?>
+					<span class="cop-game-card__venue-item">
+						<?php echo cop_icon( 'calendar-days', 12 ); // phpcs:ignore ?>
+						<?php echo esc_html( $date_display ); ?><?php if ( $tipoff_display ) echo ' · ' . esc_html( $tipoff_display ); ?>
+					</span>
+				<?php endif; ?>
+				<span class="cop-game-card__venue-item">
+					<?php echo cop_icon( 'map-pin', 12 ); // phpcs:ignore ?>
+					<?php echo esc_html( $venue_line ); ?>
+				</span>
+			</div>
+		<?php endif; ?>
+
+		<div class="cop-game-card__teams-row">
+			<div class="cop-game-card__teams">
+				<?php if ( ! $away && ! $home && $matchup ) : ?>
+					<div class="cop-game-card__matchup-label"><?php echo esc_html( $matchup ); ?></div>
+				<?php else : ?>
+					<?php cop_gc_team_row( $away ?: null, $away_score, $size, $away_emph, $status ); ?>
+					<?php cop_gc_team_row( $home ?: null, $home_score, $size, $home_emph, $status ); ?>
+				<?php endif; ?>
+			</div>
+			<?php if ( $status === 'scheduled' && $has_teams && $time_big ) : ?>
+				<div class="cop-game-card__time-col">
+					<span class="cop-game-card__time-big"><?php echo esc_html( $time_big ); ?></span>
+					<span class="cop-game-card__time-suffix"><?php echo esc_html( $time_suffix ); ?></span>
+				</div>
 			<?php endif; ?>
 		</div>
 
-		<?php if ( $footer_lead || ( $size === 'hero' ) ) : ?>
-			<div class="cop-game-card__footer">
+		<div class="cop-game-card__footer">
+			<span class="cop-game-card__footer-left">
 				<?php if ( $footer_lead ) : ?>
 					<span class="cop-game-card__footer-lead"><?php echo esc_html( $footer_lead ); ?></span>
 				<?php endif; ?>
-				<?php if ( $size === 'hero' && $date_display ) : ?>
-					<span class="cop-game-card__footer-venue">Suncoast Credit Union Arena · Fort Myers, Fla.</span>
-				<?php endif; ?>
-			</div>
-		<?php endif; ?>
+			</span>
+			<span class="cop-game-card__action">
+				<?php echo esc_html( $action_label ); ?>
+				<?php echo cop_icon( 'chevron-right', $size === 'hero' ? 15 : 13 ); // phpcs:ignore ?>
+			</span>
+		</div>
 
 	<?php endif; ?>
 </a>

@@ -619,78 +619,199 @@
 }
 
 /* ===== Team detail (single-cop_team) ===== */
+/* Transcribed from ui_kits/site-desktop/TeamDetail.jsx — see render.php's
+   header comment for what was intentionally left out (no real data). */
 
-.cop-team-detail__header {
-	margin-bottom: var(--sp-6);
+.cop-team-detail__hero {
+	position: relative;
+	isolation: isolate;
+	border-bottom: 1px solid var(--border-subtle);
+	background: var(--grad-chyron);
+	background-size: cover;
+	background-position: center;
 }
-.cop-team-detail__meta {
+.cop-team-detail__hero--photo {
+	background-size: cover;
+	background-position: center;
+}
+.cop-team-detail__hero-overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	background: linear-gradient(100deg, rgba(23,20,16,.9) 0%, rgba(23,20,16,.8) 42%, rgba(23,20,16,.34) 76%, rgba(23,20,16,.16) 100%);
+}
+.cop-team-detail__hero--photo .cop-team-detail__hero-overlay { opacity: 1; }
+.cop-team-detail__hero:not(.cop-team-detail__hero--photo) .cop-team-detail__hero-overlay { opacity: .35; }
+.cop-team-detail__hero-inner {
+	position: relative;
+	z-index: 2;
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 28px var(--gutter-desktop) 44px;
+}
+.cop-team-detail__back {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-bottom: 20px;
+	font-family: var(--font-body);
+	font-size: 13px;
+	font-weight: var(--fw-semibold);
+	letter-spacing: .04em;
+	color: var(--text-secondary);
+	text-decoration: none;
+}
+.cop-team-detail__back:hover { color: var(--text-primary); }
+.cop-team-detail__hero-row {
+	display: flex;
+	align-items: flex-end;
+	gap: var(--sp-3);
+	flex-wrap: wrap;
+}
+.cop-team-detail__badge {
+	flex: 0 0 auto;
+	width: 84px;
+	height: 84px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--surface-inset);
+	border: 1px solid var(--border-default);
+	font-family: var(--font-display);
+	font-size: 30px;
+	font-weight: 800;
+	color: var(--text-secondary);
+	letter-spacing: .02em;
+}
+.cop-team-detail__badge--logo {
+	object-fit: contain;
+	padding: 10px;
+	background: var(--surface-inset);
+}
+.cop-team-detail__hero-text {
+	flex: 1 1 420px;
+	min-width: 0;
+}
+.cop-team-detail__chips {
 	display: flex;
 	align-items: center;
-	gap: var(--sp-2);
-	margin-bottom: var(--sp-3);
-}
-.cop-team-detail__sub {
-	display: flex;
+	gap: 8px;
 	flex-wrap: wrap;
-	gap: var(--sp-2);
-	font-family: var(--font-mono);
-	font-size: var(--fs-body-sm);
+	margin-bottom: 10px;
+}
+.cop-team-detail__title {
+	font-family: var(--font-display);
+	font-weight: 700;
+	text-transform: uppercase;
+	font-size: clamp(34px, 3.6vw, 54px);
+	line-height: .94;
+	margin: 0 0 10px;
+	color: var(--text-primary);
+}
+.cop-team-detail__meta-line {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+	font-family: var(--font-body);
+	font-size: 14px;
 	color: var(--text-secondary);
-	margin-top: var(--sp-2);
 }
-.cop-team-detail__sub span::after {
-	content: '·';
-	margin-left: var(--sp-2);
-	opacity: 0.4;
+.cop-team-detail__meta-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
 }
-.cop-team-detail__sub span:last-child::after {
-	display: none;
+.cop-team-detail__meta-item svg { color: var(--text-muted); }
+.cop-team-detail__meta-sep { color: var(--border-strong); }
+.cop-team-detail__note {
+	margin: 12px 0 0;
+	font-size: 15px;
+	color: var(--text-body, var(--text-primary));
+	max-width: 56ch;
 }
-.cop-team-detail__accolade,
-.cop-team-detail__coach {
-	font-size: var(--fs-body-sm);
-	color: var(--text-secondary);
-	margin: var(--sp-2) 0 0;
+
+.cop-team-detail__body {
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 40px var(--gutter-desktop) 56px;
 }
 .cop-team-detail__bio {
 	max-width: var(--container-reading);
 	color: var(--text-primary);
 	line-height: var(--lh-body);
-	margin-bottom: var(--sp-6);
+	margin-top: 18px;
 }
-.cop-team-detail__players-title {
-	font-family: var(--font-display);
-	font-size: var(--fs-display-sm);
-	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: 0.02em;
-	margin: 0 0 var(--sp-3);
+.cop-team-detail__bio + .cop-section-header { margin-top: 40px; }
+
+.cop-team-detail__players {
+	margin-top: 18px;
+	border-top: 1px solid var(--border-subtle);
 }
-.cop-team-detail__players-list {
-	list-style: none;
-	margin: 0;
-	padding: 0;
+.cop-team-detail__player-row {
 	display: flex;
-	flex-direction: column;
-	gap: var(--sp-2);
-}
-.cop-team-detail__player {
-	display: flex;
+	align-items: baseline;
 	gap: var(--sp-3);
-	font-size: var(--fs-body-sm);
+	padding: 14px 0;
 	border-bottom: 1px solid var(--border-subtle);
-	padding-bottom: var(--sp-2);
 }
 .cop-team-detail__player-name {
-	font-weight: 600;
+	flex: 0 0 auto;
+	min-width: 200px;
+	font-family: var(--font-display);
+	font-size: 17px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: .01em;
 	color: var(--text-primary);
-	min-width: 180px;
 }
-.cop-team-detail__player-pos,
-.cop-team-detail__player-year {
+.cop-team-detail__player-meta {
+	font-family: var(--font-body);
+	font-size: 12px;
+	letter-spacing: .06em;
+	text-transform: uppercase;
 	color: var(--text-secondary);
-	font-family: var(--font-mono);
-	font-size: var(--fs-caption);
+}
+
+.cop-team-detail__games {
+	display: grid;
+	gap: 12px;
+	margin-top: 18px;
+}
+.cop-team-detail__empty {
+	margin-top: 18px;
+	font-size: 14px;
+	color: var(--text-secondary);
+}
+
+.cop-team-detail__pending {
+	margin-top: 40px;
+	padding: var(--sp-4);
+	display: grid;
+	gap: 10px;
+	max-width: 620px;
+	background: var(--surface-card);
+	border: 1px solid var(--border-subtle);
+}
+.cop-team-detail__pending-title {
+	font-family: var(--font-display);
+	font-size: 24px;
+	font-weight: 700;
+	text-transform: uppercase;
+	color: var(--text-primary);
+}
+.cop-team-detail__pending p {
+	margin: 0;
+	font-size: 14.5px;
+	line-height: 1.55;
+	color: var(--text-secondary);
+}
+
+@media (max-width: 782px) {
+	.cop-team-detail__badge { width: 64px; height: 64px; font-size: 22px; }
+	.cop-team-detail__player-name { min-width: 0; }
+	.cop-team-detail__player-row { flex-direction: column; gap: 4px; }
 }
 
 /* ===== Responsive ===== */
