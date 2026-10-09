@@ -1190,6 +1190,7 @@
 }
 .cop-game-card__logo--mono {
 	background: var(--n-800);
+	border: 1px solid var(--border-subtle);
 	border-radius: var(--radius-xs);
 	font-family: var(--font-display);
 	font-weight: 700;
