@@ -157,30 +157,48 @@
 	z-index: 1;
 	pointer-events: none;
 	background: linear-gradient(
-		180deg,
-		rgba(23, 20, 16, 0.62) 0%,
-		rgba(23, 20, 16, 0.74) 45%,
-		rgba(23, 20, 16, 0.95) 100%
+		100deg,
+		rgba(23, 20, 16, 0.86) 0%,
+		rgba(23, 20, 16, 0.74) 38%,
+		rgba(23, 20, 16, 0.32) 72%,
+		rgba(23, 20, 16, 0.14) 100%
 	);
 }
-.cop-hero__container {
+.cop-hero__bottom-fade {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 140px;
+	z-index: 1;
+	pointer-events: none;
+	background: linear-gradient(to bottom, rgba(23, 20, 16, 0), var(--surface-page));
+}
+.cop-hero__inner {
 	position: relative;
 	z-index: 2;
 	max-width: var(--container-max);
 	margin: 0 auto;
-	padding: 64px var(--gutter-desktop) 0;
-	text-align: center;
+	padding: 72px var(--gutter-desktop) 64px;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 360px;
+	gap: 48px;
+	align-items: center;
+}
+.cop-hero__main {
+	min-width: 0;
 }
 .cop-hero__kicker {
-	display: inline-flex;
+	display: flex;
 	align-items: center;
 	gap: 10px;
-	margin-bottom: 16px;
+	margin-bottom: 18px;
 }
 .cop-hero__kicker-line {
 	height: 1px;
 	width: 28px;
 	background: var(--gold-400);
+	flex: 0 0 auto;
 }
 .cop-hero__kicker span:not(.cop-hero__kicker-line) {
 	font-family: var(--font-body);
@@ -194,28 +212,27 @@
 	font-family: var(--font-display);
 	font-weight: 700;
 	text-transform: uppercase;
-	font-size: clamp(48px, 6.2vw, 92px);
-	line-height: 0.88;
+	font-size: clamp(46px, 5.6vw, 84px);
+	line-height: 0.9;
 	letter-spacing: 0.005em;
-	margin: 0 0 18px;
+	margin: 0 0 22px;
 	color: var(--text-primary);
 }
 .cop-hero__title span {
 	color: var(--gold-400);
 }
 .cop-hero__lede {
-	max-width: 52ch;
-	margin: 0 auto 34px;
-	font-size: 18px;
+	max-width: 46ch;
+	margin: 0 0 28px;
+	font-size: 17px;
 	line-height: 1.5;
 	color: var(--text-secondary);
 }
 .cop-hero__actions {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: center;
 	gap: 12px;
-	margin: 30px 0 34px;
+	margin: 0 0 30px;
 }
 .cop-btn-ghost--lg {
 	height: 44px;
@@ -226,9 +243,74 @@
 .cop-hero__tags {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: center;
+	align-items: center;
 	gap: 8px;
-	padding-bottom: 30px;
+}
+
+/* Defending-champion result panel */
+.cop-hero__panel {
+	min-width: 0;
+	background: rgba(51, 46, 37, 0.82);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+	border: 1px solid var(--border-default);
+	border-top: 3px solid var(--gold-400);
+}
+.cop-hero__panel-eyebrow {
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--border-subtle);
+	font-family: var(--font-body);
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--gold-400);
+}
+.cop-hero__panel-body {
+	padding: 16px 16px 14px;
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+}
+.cop-hero__panel-body svg {
+	flex: 0 0 auto;
+	color: var(--gold-400);
+}
+.cop-hero__panel-text {
+	min-width: 0;
+}
+.cop-hero__panel-team {
+	display: block;
+	font-family: var(--font-display);
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.05;
+	text-transform: uppercase;
+	color: var(--text-primary);
+}
+.cop-hero__panel-note {
+	display: block;
+	font-size: 13px;
+	color: var(--text-secondary);
+	margin-top: 5px;
+}
+.cop-hero__panel-actions {
+	padding: 12px 16px;
+	border-top: 1px solid var(--border-subtle);
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.cop-hero__panel-actions .cop-btn-gold,
+.cop-hero__panel-actions .cop-btn-secondary {
+	width: 100%;
+	justify-content: center;
+}
+
+@media (max-width: 900px) {
+	.cop-hero__inner {
+		grid-template-columns: 1fr;
+	}
 }
 
 /* ===== Countdown (blocks/countdown) ===== */
@@ -1357,11 +1439,12 @@
 
 .cop-tournament-featured {
 	background: var(--surface-page, var(--n-950));
-	padding: 32px var(--gutter-desktop) 0;
 }
 .cop-tournament-featured__inner {
 	max-width: var(--container-max);
 	margin: 0 auto;
+	padding: 32px var(--gutter-desktop) 0;
+	box-sizing: border-box;
 }
 .cop-tournament-featured .cop-game-card {
 	margin-top: 16px;
@@ -1371,6 +1454,10 @@
 
 .cop-schedule-table {
 	width: 100%;
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 32px var(--gutter-desktop) var(--sp-6);
+	box-sizing: border-box;
 }
 .cop-schedule-empty {
 	color: var(--text-muted);
