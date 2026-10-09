@@ -1,18 +1,33 @@
 <?php
 /**
- * Homepage hero — decompiled from ui_kits/site-desktop/HomeHero.jsx
- * (entry 645fd72d in the 06-standalone Desktop Site bundle; confirmed
- * live by serving handoff/06-standalone/ and opening
- * "01 Desktop Site.html" directly — HomeHero isn't called from within
- * HomeScreen.jsx's own source, so it wasn't obvious from source alone
- * that it's the real composed homepage's lead section). Two-column
- * layout: brand copy + CTAs + tags on the left, a "Defending champion"
- * result panel on the right. Used on both home-preseason.php and
- * home-tournament.php.
+ * Homepage hero — two different designs selected by tournament phase,
+ * both decompiled from the 06-standalone bundle (confirmed by serving
+ * handoff/06-standalone/ and opening each standalone page directly, not
+ * just reading source):
  *
- * Countdown tiles (a later addition, not in HomeHero.jsx) only make
- * sense pre-tournament — skipped outside the preseason phase rather
- * than showing a frozen/zeroed countdown once tournament_start passes.
+ * - Preseason: CountdownHero from ui_kits/site-desktop/HomeAlt.jsx —
+ *   confirmed as "03 Homepage - Preseason.html"'s actual lead section
+ *   (HomePreseason.jsx composes CountdownHero → FieldFormat →
+ *   SponsorRibbon → PresentingBand → SponsorWall). Single-column,
+ *   centered, countdown tiles, "Future NBA on display" title, merged
+ *   "28 programs · 5 series" + "Defending champion" tags inline.
+ * - In-tournament / recap: HomeHero.jsx — confirmed as "01 Desktop
+ *   Site.html"'s composed default homepage lead section. Two-column,
+ *   left-aligned, "City of Palms / Classic" title, no countdown, a
+ *   separate "Defending champion" result panel on the right.
+ *
+ * Countdown tiles only render in the preseason phase — once
+ * tournament_start passes they'd freeze at 00:00:00:00 and the caption
+ * would still say "counting down", which is nonsensical mid-tournament.
+ *
+ * "Defending champion: Paul VI Catholic (Va.), beat Stepinac 57–53" is
+ * the prototype's own literal text in both designs. Per user instruction
+ * (2026-10-09) kept as-is pending client confirmation — neither the
+ * client's real site's Past Winners page nor Client Assets/Donnie
+ * Information/cop 2025 how they finished.pdf confirms this specific
+ * result (both schools ARE real 2025 Traditional Bracket participants
+ * per that PDF, just not the confirmed champion/score). See
+ * [[reference_real_site]].
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -31,68 +46,109 @@ $cop_team_posts = get_posts( array(
 ) );
 
 $cop_program_count = 0;
+$cop_series_seen   = array();
 foreach ( $cop_team_posts as $p ) {
 	$slugs = wp_get_object_terms( $p->ID, 'cop_series', array( 'fields' => 'slugs' ) );
 	if ( $slugs ) {
 		$cop_program_count++;
+		$cop_series_seen[ $slugs[0] ] = true;
 	}
 }
 
-$cop_milestone    = get_field( 'milestone', 'option' ) ?: '53rd Annual';
-$cop_date_label   = get_field( 'date_label', 'option' ) ?: 'Dec. 18–23, 2026';
-$cop_tickets_url  = get_field( 'tickets_url', 'option' ) ?: '#';
+$cop_milestone   = get_field( 'milestone', 'option' ) ?: '53rd Annual';
+$cop_date_label  = get_field( 'date_label', 'option' ) ?: 'Dec. 18–23, 2026';
+$cop_tickets_url = get_field( 'tickets_url', 'option' ) ?: '#';
+$cop_phase       = cop_current_phase();
+
+// "53rd Annual" (the kicker's ordinal form) -> "53 years" (the preseason
+// lede's cardinal form, matching HomeAlt.jsx's "Fifty years of..."
+// structure with the real figure substituted for its hardcoded "Fifty").
+$cop_milestone_years = preg_match( '/\d+/', $cop_milestone, $m ) ? $m[0] . ' years' : $cop_milestone;
 ?>
-<section class="cop-hero">
+<section class="cop-hero<?php echo $cop_phase === 'preseason' ? '' : ' cop-hero--split'; ?>">
 	<div class="cop-hero__bg">
 		<img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/hero-preseason.webp' ); ?>" alt="" />
 	</div>
 	<div class="cop-hero__scrim" aria-hidden="true"></div>
-	<div class="cop-hero__bottom-fade" aria-hidden="true"></div>
-	<div class="cop-hero__inner">
-		<div class="cop-hero__main">
+
+	<?php if ( $cop_phase === 'preseason' ) : ?>
+
+		<div class="cop-hero__container">
 			<div class="cop-hero__kicker">
 				<span class="cop-hero__kicker-line"></span>
-				<span><?php echo esc_html( $cop_milestone . ' · ' . $cop_date_label ); ?></span>
+				<span><?php echo esc_html( $cop_milestone . ' · ' . $cop_date_label . ' · Fort Myers' ); ?></span>
+				<span class="cop-hero__kicker-line"></span>
 			</div>
 
-			<h1 class="cop-hero__title">City of Palms<br /><span>Classic</span></h1>
+			<h1 class="cop-hero__title">Future <span>NBA</span><br />on display</h1>
 
-			<p class="cop-hero__lede">Twenty-eight of the nation's best high school programs meet in Fort Myers for six days of basketball at Suncoast Credit Union Arena.</p>
+			<p class="cop-hero__lede"><?php echo esc_html( ucfirst( $cop_milestone_years ) ); ?> of the nation's #1 high school basketball tournament. Twenty-eight programs return to Suncoast Credit Union Arena December 18–23 — six days, five series, one championship.</p>
 
-			<?php if ( cop_current_phase() === 'preseason' ) : ?>
-				<?php echo do_blocks( '<!-- wp:cop/countdown /-->' ); // phpcs:ignore ?>
-			<?php endif; ?>
+			<?php echo do_blocks( '<!-- wp:cop/countdown /-->' ); // phpcs:ignore ?>
 
 			<div class="cop-hero__actions">
 				<a class="cop-btn-gold" href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo cop_icon( 'ticket', 16 ); ?> Get tickets</a>
-				<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/scores/' ) ); ?>">Full schedule <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
+				<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/year/2025/' ) ); ?>">2025 results <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
 				<a class="cop-btn-ghost cop-btn-ghost--lg" href="<?php echo esc_url( home_url( '/watch/' ) ); ?>"><?php echo cop_icon( 'tv', 16 ); ?> How to watch</a>
 			</div>
 
 			<div class="cop-hero__tags">
 				<?php
-				cop_tag( $cop_date_label, 'calendar' );
-				cop_tag( $cop_program_count . ' programs', 'users' );
-				cop_tag( 'Fort Myers, Fla.', 'map-pin' );
+				cop_tag( $cop_program_count . ' programs · ' . count( $cop_series_seen ) . ' series', 'users' );
+				cop_tag( 'Defending champion: Paul VI Catholic (Va.)', 'trophy' );
+				cop_tag( 'Suncoast Credit Union Arena', 'map-pin' );
 				cop_tag( 'ESPN2', 'tv', 'broadcast' );
 				cop_tag( 'NBA TV', 'tv', 'broadcast' );
 				?>
 			</div>
 		</div>
 
-		<aside class="cop-hero__panel">
-			<div class="cop-hero__panel-eyebrow">Defending champion · 2025</div>
-			<div class="cop-hero__panel-body">
-				<?php echo cop_icon( 'trophy', 30 ); // phpcs:ignore ?>
-				<div class="cop-hero__panel-text">
-					<span class="cop-hero__panel-team">Paul VI Catholic HS (Va.)</span>
-					<span class="cop-hero__panel-note">Beat Stepinac 57–53 in the final</span>
+	<?php else : ?>
+
+		<div class="cop-hero__bottom-fade" aria-hidden="true"></div>
+		<div class="cop-hero__inner">
+			<div class="cop-hero__main">
+				<div class="cop-hero__kicker">
+					<span class="cop-hero__kicker-line"></span>
+					<span><?php echo esc_html( $cop_milestone . ' · ' . $cop_date_label ); ?></span>
+				</div>
+
+				<h1 class="cop-hero__title">City of Palms<br /><span>Classic</span></h1>
+
+				<p class="cop-hero__lede">Twenty-eight of the nation's best high school programs meet in Fort Myers for six days of basketball at Suncoast Credit Union Arena.</p>
+
+				<div class="cop-hero__actions">
+					<a class="cop-btn-gold" href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo cop_icon( 'ticket', 16 ); ?> Get tickets</a>
+					<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/scores/' ) ); ?>">Full schedule <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
+					<a class="cop-btn-ghost cop-btn-ghost--lg" href="<?php echo esc_url( home_url( '/watch/' ) ); ?>"><?php echo cop_icon( 'tv', 16 ); ?> How to watch</a>
+				</div>
+
+				<div class="cop-hero__tags">
+					<?php
+					cop_tag( $cop_date_label, 'calendar' );
+					cop_tag( $cop_program_count . ' programs', 'users' );
+					cop_tag( 'Fort Myers, Fla.', 'map-pin' );
+					cop_tag( 'ESPN2', 'tv', 'broadcast' );
+					cop_tag( 'NBA TV', 'tv', 'broadcast' );
+					?>
 				</div>
 			</div>
-			<div class="cop-hero__panel-actions">
-				<a class="cop-btn-gold" href="<?php echo esc_url( home_url( '/year/2025/' ) ); ?>">Championship box score</a>
-				<a class="cop-btn-secondary" href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer">Tickets for 2026</a>
-			</div>
-		</aside>
-	</div>
+
+			<aside class="cop-hero__panel">
+				<div class="cop-hero__panel-eyebrow">Defending champion · 2025</div>
+				<div class="cop-hero__panel-body">
+					<?php echo cop_icon( 'trophy', 30 ); // phpcs:ignore ?>
+					<div class="cop-hero__panel-text">
+						<span class="cop-hero__panel-team">Paul VI Catholic HS (Va.)</span>
+						<span class="cop-hero__panel-note">Beat Stepinac 57–53 in the final</span>
+					</div>
+				</div>
+				<div class="cop-hero__panel-actions">
+					<a class="cop-btn-gold" href="<?php echo esc_url( home_url( '/year/2025/' ) ); ?>">Championship box score</a>
+					<a class="cop-btn-secondary" href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer">Tickets for 2026</a>
+				</div>
+			</aside>
+		</div>
+
+	<?php endif; ?>
 </section>
