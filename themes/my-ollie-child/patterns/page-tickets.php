@@ -241,13 +241,18 @@ $cop_bags = array(
 				<span class="cop-tix-email__title">Stay informed</span>
 				<p>Single-day pricing, on-sale reminders and the bracket draw, sent when they're announced.</p>
 			</div>
-			<form class="cop-tix-email__form" onsubmit="event.preventDefault()">
-				<label class="cop-tix-email__field">
-					<span class="cop-tix-label">Email</span>
-					<input type="email" placeholder="you@example.com" />
-				</label>
-				<button type="submit" class="cop-btn-gold">Join</button>
-			</form>
+			<div class="cop-tix-email__form">
+				<?php
+				// Real signup form (Gravity Forms, installed on production — not present
+				// on local XAMPP, hence the existence guard). Replaces the earlier
+				// static, non-functional email input that had nowhere to actually submit.
+				if ( shortcode_exists( 'gravityform' ) ) {
+					echo do_shortcode( '[gravityform id="1" title="true"]' );
+				} else {
+					echo '<p class="cop-tix-email__pending">Sign-up form loads once Gravity Forms is active on this environment.</p>';
+				}
+				?>
+			</div>
 		</div>
 
 	</div>
