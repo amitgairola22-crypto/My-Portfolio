@@ -598,10 +598,29 @@
 	margin: 0 0 var(--sp-6);
 }
 
-/* Full-bleed pages (bracket, scores) don't need inline padding */
+/* Pages whose content is a complete, self-contained section (a hero band,
+   or a .cop-field-style full-bleed block) that manages its own padding AND
+   its own horizontal gutter end to end. The generic .site-main padding
+   above would double up with that: for team-detail it actually breaks the
+   hero band's edge-to-edge bleed (it gets a second, unwanted gutter inset
+   on top of its own), and for all of them it stacks an extra 80px/128px
+   of dead space right after the header and before the footer. Zero it out
+   entirely (not just inline) for these. */
 .cop-page--bracket,
-.cop-page--scores {
-	padding-inline: 0;
+.cop-page--scores,
+.cop-page--tickets,
+.cop-page--about,
+.cop-page--team-detail,
+.cop-page--premiere {
+	padding: 0 !important;
+}
+
+/* Single game/premiere-game pages: the hero game-card is a bordered card,
+   not a full-bleed section — it still needs the normal horizontal gutter,
+   just not the generic 80px/128px vertical padding meant for plain
+   post-content pages (the card supplies its own internal breathing room). */
+.cop-page--game-detail {
+	padding-block: var(--sp-5) !important;
 }
 
 /* 404 / search content cap */

@@ -247,7 +247,7 @@ $cop_bags = array(
 				// on local XAMPP, hence the existence guard). Replaces the earlier
 				// static, non-functional email input that had nowhere to actually submit.
 				if ( shortcode_exists( 'gravityform' ) ) {
-					echo do_shortcode( '[gravityform id="1" title="true"]' );
+					echo do_shortcode( '[gravityform id="1" title="false" description="false"]' );
 				} else {
 					echo '<p class="cop-tix-email__pending">Sign-up form loads once Gravity Forms is active on this environment.</p>';
 				}
