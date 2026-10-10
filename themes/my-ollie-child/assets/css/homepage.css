@@ -156,6 +156,16 @@
 	inset: 0;
 	z-index: 1;
 	pointer-events: none;
+	/* Preseason default — CountdownHero's vertical scrim (HomeAlt.jsx dark variant).
+	   .cop-hero--split overrides this with HomeHero.jsx's horizontal scrim below. */
+	background: linear-gradient(
+		180deg,
+		rgba(23, 20, 16, 0.62) 0%,
+		rgba(23, 20, 16, 0.74) 45%,
+		rgba(23, 20, 16, 0.95) 100%
+	);
+}
+.cop-hero--split .cop-hero__scrim {
 	background: linear-gradient(
 		100deg,
 		rgba(23, 20, 16, 0.86) 0%,
