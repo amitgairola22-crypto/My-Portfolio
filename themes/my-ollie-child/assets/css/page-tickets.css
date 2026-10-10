@@ -512,8 +512,7 @@ a.cop-tix-help__row:hover {
 	padding: 0;
 }
 .cop-tix-email__form .gform_button {
-	display: flex;
-	width: 100%;
+	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	gap: 8px;
