@@ -1,0 +1,229 @@
+<?php
+/**
+ * Title: Page — Tickets
+ * Slug: cop/page-tickets
+ * Description: The /tickets/ page body, decompiled from ui_kits/site-desktop/TicketsScreen.jsx. Every price, date, phone number and policy here is that component's own literal content — its own comment says it is transcribed from the published cityofpalmsclassic.com/tickets page, nothing invented. Purchase itself happens off-site at the FSW Arena box office (evenue), so this page's job is picking a pass and handing off cleanly, same as the source.
+ * Categories:
+ * Viewport Width: 1200
+ * Post Types: wp_template
+ * Inserter: false
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+$cop_tickets_url    = get_field( 'tickets_url', 'option' ) ?: '#';
+$cop_milestone       = get_field( 'milestone', 'option' ) ?: '53rd Annual';
+$cop_date_label      = get_field( 'date_label', 'option' ) ?: 'Dec. 18–23, 2026';
+$cop_prohibited_url  = 'https://www.fswarena.com/prohibited-items/';
+
+$cop_passes = array(
+	array(
+		'name'     => '6-Day Pass',
+		'price'    => '$200',
+		'unit'     => 'any seat',
+		'featured' => true,
+		'includes' => array( 'All six days of the tournament', 'Any seat in the arena', 'Best value per game' ),
+		'note'     => 'On sale June 6',
+		'cta'      => 'Buy 6-day pass',
+	),
+	array(
+		'name'     => '3-Day Championship Pass',
+		'price'    => '$105',
+		'unit'     => 'per pass',
+		'featured' => false,
+		'includes' => array( 'December 21–23', 'Semifinals', 'Championship game' ),
+		'note'     => 'On sale June 6',
+		'cta'      => 'Buy championship pass',
+	),
+	array(
+		'name'     => 'Student Ticket',
+		'price'    => '$15',
+		'unit'     => 'advance',
+		'featured' => false,
+		'includes' => array( 'Valid student ID required', '$10 day of game at the arena box office', 'Box office purchase only' ),
+		'note'     => 'Box office only — not sold online',
+		'cta'      => null,
+	),
+	array(
+		'name'     => 'Single Day Tickets',
+		'price'    => 'TBA',
+		'unit'     => '',
+		'featured' => false,
+		'includes' => array( 'On sale September 14, 2026', 'Pricing announced at on-sale' ),
+		'note'     => 'On sale Sept 14',
+		'cta'      => null,
+	),
+);
+
+$cop_ways = array(
+	array(
+		'icon'   => 'globe',
+		'title'  => 'Online',
+		'body'   => 'Through the <a href="' . esc_url( $cop_tickets_url ) . '" target="_blank" rel="noopener noreferrer">FSW Arena ticket office</a>. Advance tickets are available June 16 through December 17.',
+		'action' => 'Buy online',
+	),
+	array(
+		'icon'   => 'phone',
+		'title'  => 'By phone',
+		'body'   => 'Box office at 239-481-4849 or 1-800-440-7469.',
+		'action' => null,
+	),
+	array(
+		'icon'   => 'building',
+		'title'  => 'In person',
+		'body'   => 'Suncoast Credit Union Arena box office starting November 1, or the Barbara B Mann box office.',
+		'action' => null,
+	),
+	array(
+		'icon'   => 'graduation-cap',
+		'title'  => 'Students, day of game',
+		'body'   => '$10 student tickets at the arena box office on game day with valid ID. Price does not include box office processing fee.',
+		'action' => null,
+	),
+);
+
+$cop_bags = array(
+	'Clear plastic, vinyl or PVC bags no larger than 12″ × 6″ × 12″',
+	'One-gallon clear plastic freezer bag (Ziploc or similar)',
+	'Small clutch bags about the size of a hand, up to 4.5″ × 6.5″, with or without a strap — allowed alongside one clear bag',
+	'Medically necessary items, after inspection',
+);
+?>
+<section class="cop-tix">
+	<div class="cop-tix__container">
+
+		<div class="cop-tix-head-wrap">
+			<div class="cop-hero__kicker">
+				<span class="cop-hero__kicker-line"></span>
+				<span><?php echo esc_html( $cop_milestone . ' · ' . $cop_date_label ); ?></span>
+			</div>
+			<div class="cop-tix-head">
+				<div class="cop-tix-head__copy">
+					<h1 class="cop-tix-head__title">Tickets</h1>
+					<p class="cop-tix-head__lede">December 18–23, 2026 at Suncoast Credit Union Arena in Fort Myers. Passes cover all six days or the championship weekend of December 21–23; single-day tickets go on sale September 14.</p>
+				</div>
+				<div class="cop-tix-card cop-tix-card--inset cop-tix-onsale">
+					<span class="cop-tix-label">On sale</span>
+					<div class="cop-tix-onsale__row"><?php echo cop_icon( 'calendar', 14, 'cop-tix-onsale__icon' ); ?><span><strong>June 6</strong> — 6-day and championship passes</span></div>
+					<div class="cop-tix-onsale__row"><?php echo cop_icon( 'globe', 14, 'cop-tix-onsale__icon' ); ?><span><strong>June 16</strong> — <a href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer">online sales open</a></span></div>
+					<div class="cop-tix-onsale__row"><?php echo cop_icon( 'ticket', 14, 'cop-tix-onsale__icon' ); ?><span><strong>Sept 14</strong> — single-day tickets</span></div>
+					<div class="cop-tix-onsale__row"><?php echo cop_icon( 'clock', 14, 'cop-tix-onsale__icon' ); ?><span><strong>Dec 17</strong> — last day for advance tickets</span></div>
+				</div>
+			</div>
+		</div>
+
+		<?php cop_section_header( array( 'eyebrow' => 'Choose a pass', 'title' => 'Passes & pricing' ) ); ?>
+
+		<div class="cop-tix-passes">
+			<?php foreach ( $cop_passes as $p ) : ?>
+				<div class="cop-tix-card cop-tix-pass<?php echo $p['featured'] ? ' cop-tix-pass--featured' : ''; ?>">
+					<div class="cop-tix-pass__head">
+						<div class="cop-tix-pass__name-row">
+							<span class="cop-tix-pass__name"><?php echo esc_html( $p['name'] ); ?></span>
+							<?php if ( $p['featured'] ) : ?><?php cop_tag( 'Best value', '', 'gold' ); ?><?php endif; ?>
+						</div>
+						<div class="cop-tix-pass__price-row">
+							<span class="cop-tix-pass__price<?php echo $p['price'] === 'TBA' ? ' cop-tix-pass__price--tba' : ''; ?>"><?php echo esc_html( $p['price'] ); ?></span>
+							<?php if ( $p['unit'] ) : ?><span class="cop-tix-label"><?php echo esc_html( $p['unit'] ); ?></span><?php endif; ?>
+						</div>
+					</div>
+					<div class="cop-tix-pass__includes">
+						<?php foreach ( $p['includes'] as $i ) : ?>
+							<div class="cop-tix-pass__item"><?php echo cop_icon( 'check', 13, 'cop-tix-pass__check' ); ?><span><?php echo esc_html( $i ); ?></span></div>
+						<?php endforeach; ?>
+					</div>
+					<div class="cop-tix-pass__foot">
+						<?php if ( $p['cta'] ) : ?>
+							<a class="cop-btn-gold cop-tix-pass__cta" href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $p['cta'] ); ?> <?php echo cop_icon( 'arrow-up-right', 14 ); ?></a>
+						<?php endif; ?>
+						<span class="cop-tix-label"><?php echo esc_html( $p['note'] ); ?></span>
+					</div>
+				</div>
+			<?php endforeach; ?>
+		</div>
+
+		<div class="cop-tix-card cop-tix-parking">
+			<?php echo cop_icon( 'car', 20, 'cop-tix-parking__icon' ); ?>
+			<div class="cop-tix-parking__text">
+				<span class="cop-tix-parking__title">Parking pass</span>
+				<span class="cop-tix-parking__note">$60 plus a $6 service charge. Sold separately unless noted with your pass.</span>
+			</div>
+			<a class="cop-btn-secondary cop-tix-parking__cta" href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer">Add parking <?php echo cop_icon( 'arrow-up-right', 13 ); ?></a>
+		</div>
+
+		<div class="cop-tix-ways-panel" data-theme="light">
+			<?php cop_section_header( array( 'eyebrow' => 'Four ways to buy', 'title' => 'How to get tickets' ) ); ?>
+			<div class="cop-tix-ways">
+				<?php foreach ( $cop_ways as $i => $w ) : ?>
+					<div class="cop-tix-card cop-tix-way">
+						<span class="cop-tix-way__icon"><?php echo cop_icon( $w['icon'], 18 ); ?></span>
+						<div class="cop-tix-way__body">
+							<div class="cop-tix-way__head"><span class="cop-tix-label">Step <?php echo (int) $i + 1; ?></span><span class="cop-tix-way__title"><?php echo esc_html( $w['title'] ); ?></span></div>
+							<p class="cop-tix-way__text"><?php echo wp_kses_post( $w['body'] ); ?></p>
+							<?php if ( $w['action'] ) : ?>
+								<a class="cop-btn-ghost cop-tix-way__action" href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $w['action'] ); ?> <?php echo cop_icon( 'arrow-up-right', 14 ); ?></a>
+							<?php endif; ?>
+						</div>
+					</div>
+				<?php endforeach; ?>
+			</div>
+			<div class="cop-tix-card cop-tix-hours">
+				<?php echo cop_icon( 'clock', 18 ); ?>
+				<span><strong>Box office hours</strong> <span class="cop-tix-hours__sep">|</span> Tuesday to Friday, 10 a.m. to 5 p.m. — and one hour before the first game each day.</span>
+			</div>
+		</div>
+
+		<?php cop_section_header( array( 'eyebrow' => 'Suncoast Credit Union Arena', 'title' => "Where you'll sit" ) ); ?>
+		<div class="cop-tix-seating">
+			<div class="cop-tix-card cop-tix-seating__chart">
+				<span class="cop-tix-seating__placeholder">Arena seating chart<br />coming when the tournament office provides one</span>
+			</div>
+			<div class="cop-tix-seating__side">
+				<div class="cop-tix-card cop-tix-arena">
+					<span class="cop-tix-label">The arena</span>
+					<span class="cop-tix-arena__name">Suncoast Credit Union Arena</span>
+					<span class="cop-tix-arena__addr">Florida SouthWestern State College<br />Fort Myers, Florida</span>
+					<div class="cop-tix-arena__tags">
+						<?php cop_tag( 'Directions', 'map-pin' ); ?>
+						<?php cop_tag( 'Hotels', 'bed' ); ?>
+					</div>
+				</div>
+				<div class="cop-tix-card cop-tix-help">
+					<span class="cop-tix-label">Need help buying?</span>
+					<span class="cop-tix-help__text">Mary Schaack can walk you through the purchase process.</span>
+					<a class="cop-tix-help__row" href="mailto:mary@cityofpalmsclassic.com"><?php echo cop_icon( 'mail', 13, 'cop-tix-help__icon' ); ?>mary@cityofpalmsclassic.com</a>
+					<span class="cop-tix-help__row"><?php echo cop_icon( 'phone', 13, 'cop-tix-help__icon' ); ?>(815) 210-5182</span>
+				</div>
+			</div>
+		</div>
+
+		<?php cop_section_header( array( 'eyebrow' => 'Before you arrive', 'title' => 'Clear bag policy' ) ); ?>
+		<div class="cop-tix-card cop-tix-bagpolicy">
+			<div class="cop-tix-bagpolicy__warn">
+				<?php echo cop_icon( 'triangle-alert', 18, 'cop-tix-bagpolicy__warn-icon' ); ?>
+				<p>The arena enforces a clear bag policy and <strong>will not allow entry</strong> if it is not followed. Fans are strongly encouraged not to bring bags at all.</p>
+			</div>
+			<div class="cop-tix-bags">
+				<?php foreach ( $cop_bags as $b ) : ?>
+					<div class="cop-tix-bags__item"><?php echo cop_icon( 'check', 13, 'cop-tix-bags__check' ); ?><span><?php echo esc_html( $b ); ?></span></div>
+				<?php endforeach; ?>
+			</div>
+			<a class="cop-btn-ghost cop-tix-bagpolicy__link" href="<?php echo esc_url( $cop_prohibited_url ); ?>" target="_blank" rel="noopener noreferrer">Full list of prohibited items <?php echo cop_icon( 'arrow-up-right', 14 ); ?></a>
+		</div>
+
+		<div class="cop-tix-card cop-tix-email" data-theme="light">
+			<div class="cop-tix-email__copy">
+				<span class="cop-tix-email__title">Stay informed</span>
+				<p>Single-day pricing, on-sale reminders and the bracket draw, sent when they're announced.</p>
+			</div>
+			<form class="cop-tix-email__form" onsubmit="event.preventDefault()">
+				<label class="cop-tix-email__field">
+					<span class="cop-tix-label">Email</span>
+					<input type="email" placeholder="you@example.com" />
+				</label>
+				<button type="submit" class="cop-btn-gold">Join</button>
+			</form>
+		</div>
+
+	</div>
+</section>

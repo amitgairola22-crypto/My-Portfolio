@@ -1,0 +1,217 @@
+/* ===== About page (patterns/page-about.php) ===== */
+
+.cop-about-hero {
+	position: relative;
+	background: var(--grad-chyron);
+	border-bottom: 1px solid var(--border-subtle);
+	padding: 56px 0 44px;
+}
+.cop-about-hero__container {
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 0 var(--gutter-desktop);
+}
+.cop-about-hero .cop-hero__kicker {
+	justify-content: flex-start;
+	margin-bottom: 16px;
+}
+.cop-about-hero__title {
+	font-family: var(--font-display);
+	font-weight: 700;
+	text-transform: uppercase;
+	font-size: clamp(40px, 4.8vw, 76px);
+	line-height: 0.9;
+	margin: 0 0 18px;
+	color: var(--text-primary);
+}
+.cop-about-hero__title span {
+	color: var(--gold-400);
+}
+.cop-about-hero__lede {
+	max-width: 58ch;
+	font-size: 17.5px;
+	line-height: 1.5;
+	color: var(--text-secondary);
+	margin: 0;
+}
+
+.cop-about__container {
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 44px var(--gutter-desktop) 64px;
+}
+.cop-about__container .cop-section-header {
+	margin-top: 56px;
+}
+.cop-about__container .cop-section-header:first-child {
+	margin-top: 0;
+}
+
+/* By the numbers */
+.cop-about-nums {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 16px;
+	margin-top: 20px;
+}
+.cop-about-num {
+	background: var(--surface-card);
+	border: 1px solid var(--border-subtle);
+	border-top: 3px solid var(--gold-500);
+	padding: 20px 22px 22px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.cop-about-num__big {
+	font-family: var(--font-display);
+	font-size: 56px;
+	font-weight: 800;
+	line-height: 0.88;
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+	color: var(--gold-400);
+}
+.cop-about-num__label {
+	font-family: var(--font-display);
+	font-size: 16px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	line-height: 1.15;
+	color: var(--text-primary);
+}
+.cop-about-num__note {
+	font-family: var(--font-body);
+	font-size: 12.5px;
+	line-height: 1.5;
+	color: var(--text-secondary);
+}
+
+/* No. 1 overall picks */
+.cop-about-picks {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 10px;
+	margin-top: 20px;
+}
+.cop-about-pick {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 12px 14px;
+	background: var(--surface-card);
+	border: 1px solid var(--border-subtle);
+}
+.cop-about-pick__icon {
+	flex: 0 0 auto;
+	margin-top: 2px;
+	color: var(--gold-400);
+}
+.cop-about-pick__text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+.cop-about-pick__name {
+	font-family: var(--font-display);
+	font-size: 15px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.01em;
+	color: var(--text-primary);
+}
+.cop-about-pick__year {
+	font-family: var(--font-body);
+	font-weight: 600;
+	color: var(--gold-400);
+	text-transform: none;
+	letter-spacing: 0;
+}
+.cop-about-pick__school {
+	font-size: 12.5px;
+	color: var(--text-secondary);
+}
+
+/* Champions, year by year */
+.cop-about-champs {
+	margin-top: 20px;
+	column-count: 2;
+	column-gap: 24px;
+}
+.cop-about-champ {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	padding: 8px 0;
+	border-bottom: 1px solid var(--border-subtle);
+	break-inside: avoid;
+}
+.cop-about-champ__year {
+	flex: 0 0 auto;
+	width: 42px;
+	font-family: var(--font-display);
+	font-size: 15px;
+	font-weight: 800;
+	font-variant-numeric: tabular-nums;
+	color: var(--gold-400);
+}
+.cop-about-champ__team {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-size: 13.5px;
+	color: var(--text-secondary);
+}
+.cop-about-champ__record {
+	flex: 0 0 auto;
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	color: var(--text-muted);
+}
+.cop-about-champ--canceled .cop-about-champ__team {
+	font-style: italic;
+	color: var(--text-muted);
+}
+@media (max-width: 700px) {
+	.cop-about-champs {
+		column-count: 1;
+	}
+}
+
+/* Alumni & Legacy CTA */
+.cop-about-cta {
+	margin-top: 56px;
+	padding: 20px;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	flex-wrap: wrap;
+	background: var(--surface-inset);
+	border: 1px solid var(--border-subtle);
+}
+.cop-about-cta__icon {
+	flex: 0 0 auto;
+	color: var(--gold-400);
+}
+.cop-about-cta__text {
+	flex: 1 1 320px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+.cop-about-cta__title {
+	font-family: var(--font-display);
+	font-size: 17px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	color: var(--text-primary);
+}
+.cop-about-cta__note {
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--text-secondary);
+	max-width: 60ch;
+}

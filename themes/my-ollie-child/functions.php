@@ -30,6 +30,27 @@ function cop_enqueue_tokens() {
 		array( 'cop-tokens' ),
 		filemtime( get_stylesheet_directory() . '/assets/css/homepage.css' )
 	);
+
+	wp_enqueue_style(
+		'cop-page-tickets',
+		get_stylesheet_directory_uri() . '/assets/css/page-tickets.css',
+		array( 'cop-tokens' ),
+		filemtime( get_stylesheet_directory() . '/assets/css/page-tickets.css' )
+	);
+
+	wp_enqueue_style(
+		'cop-page-about',
+		get_stylesheet_directory_uri() . '/assets/css/page-about.css',
+		array( 'cop-tokens' ),
+		filemtime( get_stylesheet_directory() . '/assets/css/page-about.css' )
+	);
+
+	wp_enqueue_style(
+		'cop-page-bracket',
+		get_stylesheet_directory_uri() . '/assets/css/page-bracket.css',
+		array( 'cop-tokens', 'cop-homepage' ),
+		filemtime( get_stylesheet_directory() . '/assets/css/page-bracket.css' )
+	);
 }
 
 add_action( 'after_setup_theme', 'cop_add_editor_tokens' );

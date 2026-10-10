@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cop/bracket-tree",
+	"title": "Bracket Tree",
+	"category": "widgets",
+	"description": "The full 38-game bracket feed graph — Classic championship/consolation/fifth-place brackets, Sunshine and Signature Series brackets, and the standalone Tipoff/Thimlar Tribute games.",
+	"textdomain": "my-ollie-child",
+	"supports": {
+		"html": false
+	},
+	"render": "file:./render.php"
+}
