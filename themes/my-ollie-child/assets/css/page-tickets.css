@@ -467,12 +467,11 @@ a.cop-tix-help__row:hover {
 }
 .cop-tix-email__form form {
 	display: flex;
-	align-items: flex-end;
+	flex-direction: column;
+	align-items: stretch;
 	gap: 10px;
-	flex-wrap: wrap;
 }
 .cop-tix-email__form .gform_body {
-	flex: 1 1 auto;
 	min-width: 0;
 }
 .cop-tix-email__form .gform_fields {
@@ -511,10 +510,10 @@ a.cop-tix-help__row:hover {
 .cop-tix-email__form .gform_footer {
 	margin: 0;
 	padding: 0;
-	flex: 0 0 auto;
 }
 .cop-tix-email__form .gform_button {
-	display: inline-flex;
+	display: flex;
+	width: 100%;
 	align-items: center;
 	justify-content: center;
 	gap: 8px;
@@ -549,19 +548,6 @@ a.cop-tix-help__row:hover {
 	color: var(--accent-400);
 	margin-top: 6px;
 }
-@media (max-width: 500px) {
-	.cop-tix-email__form form {
-		flex-direction: column;
-		align-items: stretch;
-	}
-	.cop-tix-email__form .gform_footer {
-		flex: 1 1 auto;
-	}
-	.cop-tix-email__form .gform_button {
-		width: 100%;
-	}
-}
-
 .cop-tix-email__pending {
 	margin: 0;
 	font-size: 13px;
