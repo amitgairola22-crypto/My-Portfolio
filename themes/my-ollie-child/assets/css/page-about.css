@@ -3,13 +3,13 @@
 .cop-about-hero {
 	position: relative;
 	background: var(--grad-chyron);
-	border-bottom: 1px solid var(--border-subtle);
-	padding: 56px 0 44px;
+	padding-top: 56px;
 }
 .cop-about-hero__container {
 	max-width: var(--container-max);
 	margin: 0 auto;
-	padding: 0 var(--gutter-desktop);
+	padding: 0 var(--gutter-desktop) 44px;
+	border-bottom: 1px solid var(--border-subtle);
 }
 .cop-about-hero .cop-hero__kicker {
 	justify-content: flex-start;
