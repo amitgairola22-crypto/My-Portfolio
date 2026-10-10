@@ -9,10 +9,17 @@
 .cop-tix-card {
 	background: var(--surface-card);
 	border: 1px solid var(--border-subtle);
-	border-radius: var(--radius-sm);
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-card);
 }
 .cop-tix-card--inset {
 	background: var(--surface-inset);
+}
+.cop-btn--sm {
+	height: 32px;
+	padding: 0 12px;
+	font-size: 13px;
+	gap: 6px;
 }
 .cop-tix-label {
 	font-family: var(--font-body);
@@ -91,8 +98,7 @@
 	flex-direction: column;
 }
 .cop-tix-pass--featured {
-	border-top: 3px solid var(--gold-500);
-	background: rgba(224, 167, 44, 0.06);
+	border-color: var(--gold-600);
 }
 .cop-tix-pass__head {
 	padding: 16px 18px 14px;
@@ -402,7 +408,7 @@ a.cop-tix-help__row:hover {
 /* Email CTA band */
 .cop-tix-email {
 	margin: 48px 0 0;
-	padding: 32px;
+	padding: 24px;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) 360px;
 	gap: 32px;

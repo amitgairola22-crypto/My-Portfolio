@@ -50,9 +50,14 @@
 /* By the numbers */
 .cop-about-nums {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 16px;
 	margin-top: 20px;
+}
+@media (max-width: 700px) {
+	.cop-about-nums {
+		grid-template-columns: 1fr;
+	}
 }
 .cop-about-num {
 	background: var(--surface-card);
@@ -65,7 +70,7 @@
 }
 .cop-about-num__big {
 	font-family: var(--font-display);
-	font-size: 56px;
+	font-size: 64px;
 	font-weight: 800;
 	line-height: 0.88;
 	letter-spacing: -0.02em;

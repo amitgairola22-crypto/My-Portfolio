@@ -134,7 +134,7 @@ $cop_bags = array(
 					</div>
 					<div class="cop-tix-pass__foot">
 						<?php if ( $p['cta'] ) : ?>
-							<a class="cop-btn-gold cop-tix-pass__cta" href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $p['cta'] ); ?> <?php echo cop_icon( 'arrow-up-right', 14 ); ?></a>
+							<a class="<?php echo $p['featured'] ? 'cop-btn-gold' : 'cop-btn-secondary'; ?> cop-tix-pass__cta" href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $p['cta'] ); ?> <?php echo cop_icon( 'arrow-up-right', 14 ); ?></a>
 						<?php endif; ?>
 						<span class="cop-tix-label"><?php echo esc_html( $p['note'] ); ?></span>
 					</div>
@@ -148,7 +148,7 @@ $cop_bags = array(
 				<span class="cop-tix-parking__title">Parking pass</span>
 				<span class="cop-tix-parking__note">$60 plus a $6 service charge. Sold separately unless noted with your pass.</span>
 			</div>
-			<a class="cop-btn-secondary cop-tix-parking__cta" href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer">Add parking <?php echo cop_icon( 'arrow-up-right', 13 ); ?></a>
+			<a class="cop-btn-secondary cop-btn--sm cop-tix-parking__cta" href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer">Add parking <?php echo cop_icon( 'arrow-up-right', 13 ); ?></a>
 		</div>
 
 		<div class="cop-tix-ways-panel" data-theme="light">
