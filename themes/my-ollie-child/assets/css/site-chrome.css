@@ -773,6 +773,7 @@
 	text-transform: uppercase;
 	color: var(--text-secondary);
 }
+.cop-team-detail__players + .cop-section-header { margin-top: 40px; }
 
 .cop-team-detail__games {
 	display: grid;
