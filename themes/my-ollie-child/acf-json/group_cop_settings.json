@@ -251,6 +251,142 @@
             ]
         },
         {
+            "key": "field_set_passes",
+            "label": "Ticket passes (full Tickets page)",
+            "name": "ticket_passes",
+            "type": "repeater",
+            "instructions": "The \"Passes & pricing\" cards on the full /tickets/ page — separate from \"Ticket tiers\" above, which only feeds the shorter homepage Tickets Band. Typically four rows: Six-day pass, Three-day Championship pass, Student ticket, Single-day tickets.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "button_label": "Add pass",
+            "sub_fields": [
+                {
+                    "key": "field_pass_name",
+                    "label": "Name",
+                    "name": "name",
+                    "type": "text",
+                    "instructions": "e.g. \"6-Day Pass\", \"3-Day Championship Pass\".",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_pass_price",
+                    "label": "Price",
+                    "name": "price",
+                    "type": "text",
+                    "instructions": "The large price figure, e.g. \"$200\". Use \"TBA\" if pricing isn't announced yet — it renders muted instead of gold.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "placeholder": "$200"
+                },
+                {
+                    "key": "field_pass_unit",
+                    "label": "Unit caption",
+                    "name": "unit",
+                    "type": "text",
+                    "instructions": "Small caption next to the price, e.g. \"any seat\", \"per pass\", \"advance\". Leave blank for none.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_pass_featured",
+                    "label": "Featured (\"Best value\")",
+                    "name": "featured",
+                    "type": "true_false",
+                    "instructions": "Adds the gold \"Best value\" tag, a gold border, and switches the buy button to the gold/primary style. Only one pass should normally be featured.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": 0,
+                    "ui": 1
+                },
+                {
+                    "key": "field_pass_includes",
+                    "label": "Includes",
+                    "name": "includes",
+                    "type": "repeater",
+                    "instructions": "The bulleted checklist inside the card, e.g. \"All six days of the tournament\", \"Any seat in the arena\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "layout": "table",
+                    "button_label": "Add line",
+                    "sub_fields": [
+                        {
+                            "key": "field_pass_includes_line",
+                            "label": "Line",
+                            "name": "line",
+                            "type": "text",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "field_pass_note",
+                    "label": "Note",
+                    "name": "note",
+                    "type": "text",
+                    "instructions": "Small caption at the bottom of the card, e.g. \"On sale June 6\" or \"Box office only — not sold online\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_pass_cta",
+                    "label": "Button label",
+                    "name": "cta",
+                    "type": "text",
+                    "instructions": "Buy button text, e.g. \"Buy 6-day pass\". Leave blank to hide the button entirely (used for passes that aren't sold online, like the Student ticket).",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    }
+                }
+            ]
+        },
+        {
             "key": "field_set_tab_watchlist",
             "label": "Watch List",
             "name": "tab_watchlist",
@@ -377,5 +513,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 1,
-    "modified": 1791196698
+    "modified": 1791611715
 }

@@ -3,6 +3,12 @@
  * Title: Page — Tickets
  * Slug: cop/page-tickets
  * Description: The /tickets/ page body, decompiled from ui_kits/site-desktop/TicketsScreen.jsx. Every price, date, phone number and policy here is that component's own literal content — its own comment says it is transcribed from the published cityofpalmsclassic.com/tickets page, nothing invented. Purchase itself happens off-site at the FSW Arena box office (evenue), so this page's job is picking a pass and handing off cleanly, same as the source.
+ *
+ * Pass prices/pricing cards are editable via the "ticket_passes" ACF repeater
+ * on WP Admin → Site Settings → Tickets (separate from the simpler
+ * "ticket_tiers" repeater, which only feeds the homepage Tickets Band). The
+ * literal TicketsScreen.jsx values are kept here only as the fallback shown
+ * when that repeater is empty, so the page is never blank.
  * Categories:
  * Viewport Width: 1200
  * Post Types: wp_template
@@ -16,7 +22,7 @@ $cop_milestone       = get_field( 'milestone', 'option' ) ?: '53rd Annual';
 $cop_date_label      = get_field( 'date_label', 'option' ) ?: 'Dec. 18–23, 2026';
 $cop_prohibited_url  = 'https://www.fswarena.com/prohibited-items/';
 
-$cop_passes = array(
+$cop_passes_fallback = array(
 	array(
 		'name'     => '6-Day Pass',
 		'price'    => '$200',
@@ -54,6 +60,25 @@ $cop_passes = array(
 		'cta'      => null,
 	),
 );
+
+$cop_passes_acf = get_field( 'ticket_passes', 'option' );
+if ( $cop_passes_acf ) {
+	$cop_passes = array_map( function ( $row ) {
+		return array(
+			'name'     => $row['name'] ?? '',
+			'price'    => $row['price'] ?? '',
+			'unit'     => $row['unit'] ?? '',
+			'featured' => ! empty( $row['featured'] ),
+			'includes' => array_filter( array_map( function ( $line ) {
+				return $line['line'] ?? '';
+			}, $row['includes'] ?: array() ) ),
+			'note'     => $row['note'] ?? '',
+			'cta'      => $row['cta'] ?: null,
+		);
+	}, $cop_passes_acf );
+} else {
+	$cop_passes = $cop_passes_fallback;
+}
 
 $cop_ways = array(
 	array(

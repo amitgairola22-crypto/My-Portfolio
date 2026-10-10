@@ -5,6 +5,19 @@
 	margin: 0 auto;
 	padding: 0 var(--gutter-desktop) 64px;
 }
+/* Top-level section headers (Choose a pass / Where you'll sit / Clear bag
+   policy) have no built-in top margin of their own — only the first one
+   looks right because the block above it happens to carry its own bottom
+   margin. The ">" scopes this to top-level headers only, so it doesn't
+   also push down the "How to get tickets" header nested one level deeper
+   inside .cop-tix-ways-panel (which already has correct spacing from the
+   panel's own padding). */
+.cop-tix__container > .cop-section-header {
+	margin-top: 48px;
+}
+.cop-tix__container > .cop-section-header:first-of-type {
+	margin-top: 0;
+}
 
 .cop-tix-card {
 	background: var(--surface-card);
