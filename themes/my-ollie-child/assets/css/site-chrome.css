@@ -611,7 +611,10 @@
 .cop-page--tickets,
 .cop-page--about,
 .cop-page--team-detail,
-.cop-page--premiere {
+.cop-page--premiere,
+.cop-page--recruits,
+.cop-page--commitments,
+.cop-page--watch {
 	padding: 0 !important;
 }
 

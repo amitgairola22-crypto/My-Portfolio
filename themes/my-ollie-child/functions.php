@@ -51,6 +51,13 @@ function cop_enqueue_tokens() {
 		array( 'cop-tokens', 'cop-homepage' ),
 		filemtime( get_stylesheet_directory() . '/assets/css/page-bracket.css' )
 	);
+
+	wp_enqueue_style(
+		'cop-page-recruits',
+		get_stylesheet_directory_uri() . '/assets/css/page-recruits.css',
+		array( 'cop-tokens', 'cop-homepage' ),
+		filemtime( get_stylesheet_directory() . '/assets/css/page-recruits.css' )
+	);
 }
 
 add_action( 'after_setup_theme', 'cop_add_editor_tokens' );
