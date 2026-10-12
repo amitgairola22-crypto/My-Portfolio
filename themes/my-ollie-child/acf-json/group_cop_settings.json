@@ -493,6 +493,122 @@
                     }
                 }
             ]
+        },
+        {
+            "key": "field_set_tab_commitments",
+            "label": "Commitments",
+            "name": "tab_commitments",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_set_commitments",
+            "label": "Commitments & signings",
+            "name": "commitments",
+            "type": "repeater",
+            "instructions": "The /recruits/commitments/ national commitments table. Leave empty to fall back to the last real list pulled from the tournament's own site (as of Nov. 19, 2025) — see patterns/page-commitments.php.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "button_label": "Add player",
+            "sub_fields": [
+                {
+                    "key": "field_commit_height",
+                    "label": "Height",
+                    "name": "height",
+                    "type": "text",
+                    "instructions": "e.g. 6-7",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "10",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_commit_class",
+                    "label": "Class",
+                    "name": "class_year",
+                    "type": "text",
+                    "instructions": "e.g. SR",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "10",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_commit_name",
+                    "label": "Player",
+                    "name": "player_name",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_commit_school",
+                    "label": "High school",
+                    "name": "high_school",
+                    "type": "text",
+                    "instructions": "e.g. Montverde Academy (Fla.)",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_commit_college",
+                    "label": "College",
+                    "name": "college",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    }
+                }
+            ]
+        },
+        {
+            "key": "field_set_commitments_asof",
+            "label": "Commitments as-of date",
+            "name": "commitments_asof",
+            "type": "text",
+            "instructions": "Shown on the page as \"X Division I signings/commitments, as of [this date]\". e.g. Nov. 19, 2025.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
         }
     ],
     "location": [
