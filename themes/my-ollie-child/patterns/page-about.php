@@ -16,6 +16,7 @@ defined( 'ABSPATH' ) || exit;
 
 $cop_milestone  = get_field( 'milestone', 'option' ) ?: '53rd Annual';
 $cop_date_label = get_field( 'date_label', 'option' ) ?: 'Dec. 18–23, 2026';
+$cop_location   = get_field( 'location_label', 'option' ) ?: 'Fort Myers, Florida';
 
 $cop_number_one_picks = array(
 	array( 'name' => 'Kwame Brown', 'year' => '2001', 'school' => 'Glynn Academy (Brunswick, Ga.)' ),
@@ -89,7 +90,7 @@ $cop_champions = array(
 	<div class="cop-about-hero__container">
 		<div class="cop-hero__kicker">
 			<span class="cop-hero__kicker-line"></span>
-			<span><?php echo esc_html( $cop_milestone . ' · Fort Myers, Florida' ); ?></span>
+			<span><?php echo esc_html( $cop_milestone . ' · ' . $cop_location ); ?></span>
 		</div>
 		<h1 class="cop-about-hero__title">Five decades of<br /><span>the next ones</span></h1>
 		<p class="cop-about-hero__lede">Before the draft calls their names, they come through Fort Myers. The Classic has sent 230 players to the NBA draft since 1982 — nine of them the No. 1 overall pick.</p>

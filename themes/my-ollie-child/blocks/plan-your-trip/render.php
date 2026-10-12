@@ -9,6 +9,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+$cop_location = get_field( 'location_label', 'option' ) ?: 'Fort Myers, Florida';
+
 $cop_trip = array(
 	array(
 		'icon'  => 'plane',
@@ -32,7 +34,7 @@ $cop_trip = array(
 		'icon'  => 'map-pin',
 		'title' => 'The arena',
 		'lines' => array(
-			'Suncoast Credit Union Arena, Fort Myers, Florida.',
+			'Suncoast Credit Union Arena, ' . $cop_location . '.',
 			'On the Florida SouthWestern State College campus — on-site parking.',
 			"Doors open 60 minutes before the day's first tip.",
 		),

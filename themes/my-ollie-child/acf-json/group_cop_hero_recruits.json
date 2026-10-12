@@ -1,0 +1,72 @@
+{
+    "key": "group_cop_hero_recruits",
+    "title": "COP — Recruits Page Hero",
+    "fields": [
+        {
+            "key": "field_rhero_title1",
+            "label": "Hero title (line 1)",
+            "name": "hero_title_line1",
+            "type": "text",
+            "instructions": "Leave blank to use the default: \"Who to watch\".",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Who to watch",
+            "placeholder": "Who to watch"
+        },
+        {
+            "key": "field_rhero_title2",
+            "label": "Hero title (line 2, gold)",
+            "name": "hero_title_line2",
+            "type": "text",
+            "instructions": "Leave blank to use the default: \"in the 2026 field\". Renders on its own line in gold.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "in the 2026 field",
+            "placeholder": "in the 2026 field"
+        },
+        {
+            "key": "field_rhero_lede",
+            "label": "Hero lede override",
+            "name": "hero_lede",
+            "type": "textarea",
+            "instructions": "Leave blank to keep the automatic sentence (\"Every program's own list... — N names across N teams\", counts always live). Fill in only to replace it entirely with fixed text.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "rows": 2
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-recruits"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 1,
+    "modified": 1791700000
+}

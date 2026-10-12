@@ -117,6 +117,22 @@
             "placeholder": "53rd Annual"
         },
         {
+            "key": "field_set_location_label",
+            "label": "Location label",
+            "name": "location_label",
+            "type": "text",
+            "instructions": "The host-city line paired with Milestone in the \"[Milestone] · [Location]\" kicker shown above page titles (Recruits, Commitments, Watch, About, Tickets, footer, Plan Your Trip). Added per user request, 2026-10-12, to replace a string that was previously hardcoded in 7 separate files.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Fort Myers, Florida",
+            "placeholder": "Fort Myers, Florida"
+        },
+        {
             "key": "field_set_tab_tickets",
             "label": "Tickets",
             "name": "tab_tickets",

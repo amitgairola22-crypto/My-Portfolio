@@ -1,0 +1,105 @@
+{
+    "key": "group_cop_hero_watch",
+    "title": "COP — Watch Page Hero",
+    "fields": [
+        {
+            "key": "field_whero_title1",
+            "label": "Hero title (line 1)",
+            "name": "hero_title_line1",
+            "type": "text",
+            "instructions": "Leave blank to use the default: \"How to\".",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "How to",
+            "placeholder": "How to"
+        },
+        {
+            "key": "field_whero_title2",
+            "label": "Hero title (line 2, gold)",
+            "name": "hero_title_line2",
+            "type": "text",
+            "instructions": "Leave blank to use the default: \"watch\". Renders on its own line in gold.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "watch",
+            "placeholder": "watch"
+        },
+        {
+            "key": "field_whero_lede",
+            "label": "Hero lede",
+            "name": "hero_lede",
+            "type": "textarea",
+            "instructions": "Leave blank to use the default lede about attending in person / marquee games airing nationally.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "The fullest way to see the Classic is from inside Suncoast Credit Union Arena. A handful of marquee games also air nationally.",
+            "rows": 2
+        },
+        {
+            "key": "field_whero_cta_label",
+            "label": "Hero button label",
+            "name": "cta_label",
+            "type": "text",
+            "instructions": "Leave blank to use the default: \"Get tickets\". The button's link still comes from Site Settings → Tickets → Ticketing URL.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Get tickets",
+            "placeholder": "Get tickets"
+        },
+        {
+            "key": "field_whero_broadcast_note",
+            "label": "Broadcast note",
+            "name": "broadcast_note",
+            "type": "textarea",
+            "instructions": "Leave blank to use the default note (no 2026 network announced yet, ESPN2 mentioned only as past-years context). Update this once a real 2026 broadcast partner/channel is announced.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Broadcast partner and channel for 2026 will be announced closer to the event. In past editions, the Classic's nationally televised games have aired on ESPN2.",
+            "rows": 2
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "page-watch"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 1,
+    "modified": 1791700000
+}

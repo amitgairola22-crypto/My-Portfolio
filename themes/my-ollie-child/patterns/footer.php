@@ -23,6 +23,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $cop_logo_src = get_stylesheet_directory_uri() . '/assets/images/logo-50th.webp';
+$cop_location = get_field( 'location_label', 'option' ) ?: 'Fort Myers, Florida';
 
 $cop_columns = array(
 	array(
@@ -67,7 +68,11 @@ dynamic blocks in here, so unlike the header this doesn't need splitting. -->
 	<div class="cop-footer-grid">
 		<div class="cop-footer-brand">
 			<img src="<?php echo esc_url( $cop_logo_src ); ?>" alt="City of Palms Classic" height="72" />
-			<p><?php esc_html_e( 'Suncoast Credit Union Arena, Florida SouthWestern State College · Fort Myers, Florida. Presented by Classic Basketball Inc.', 'my-ollie-child' ); ?></p>
+			<p><?php echo esc_html( sprintf(
+				/* translators: %s: location label, e.g. "Fort Myers, Florida" */
+				__( 'Suncoast Credit Union Arena, Florida SouthWestern State College · %s. Presented by Classic Basketball Inc.', 'my-ollie-child' ),
+				$cop_location
+			) ); ?></p>
 		</div>
 
 		<?php foreach ( $cop_columns as $cop_col ) : ?>

@@ -20,6 +20,7 @@ defined( 'ABSPATH' ) || exit;
 $cop_tickets_url    = get_field( 'tickets_url', 'option' ) ?: '#';
 $cop_milestone       = get_field( 'milestone', 'option' ) ?: '53rd Annual';
 $cop_date_label      = get_field( 'date_label', 'option' ) ?: 'Dec. 18–23, 2026';
+$cop_location        = get_field( 'location_label', 'option' ) ?: 'Fort Myers, Florida';
 $cop_prohibited_url  = 'https://www.fswarena.com/prohibited-items/';
 
 $cop_passes_fallback = array(
@@ -207,7 +208,7 @@ $cop_bags = array(
 				<div class="cop-tix-card cop-tix-arena">
 					<span class="cop-tix-label">The arena</span>
 					<span class="cop-tix-arena__name">Suncoast Credit Union Arena</span>
-					<span class="cop-tix-arena__addr">Florida SouthWestern State College<br />Fort Myers, Florida</span>
+					<span class="cop-tix-arena__addr">Florida SouthWestern State College<br /><?php echo esc_html( $cop_location ); ?></span>
 					<div class="cop-tix-arena__tags">
 						<?php cop_tag( 'Directions', 'map-pin' ); ?>
 						<?php cop_tag( 'Hotels', 'bed' ); ?>

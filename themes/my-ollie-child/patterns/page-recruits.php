@@ -2,7 +2,7 @@
 /**
  * Title: Page — Recruits
  * Slug: cop/page-recruits
- * Description: The /recruits/ page body. No prototype design exists for this page (same situation as the Premiere pages) — follows the site's own established chrome (cop_section_header + card grid) instead of a pixel match. Content is literal, already-seeded 2026 data: each of the 28 Classic-week programs' own `top_players` repeater on cop_team (the tournament's own "TOP PLAYERS" list per team, from the client PDFs — see [[project_build_status]]), grouped by series the same way blocks/team-grid/render.php does. Per [[feedback_no_assumed_content]], deliberately does NOT use the separate cop_player CPT (no posts have been seeded there yet) and does NOT attempt a "national recruiting rankings" framing this project has no real source for — that's the adjacent /recruits/commitments/ page instead.
+ * Description: The /recruits/ page body. No prototype design exists for this page (same situation as the Premiere pages) — follows the site's own established chrome (cop_section_header + card grid) instead of a pixel match. Content is literal, already-seeded 2026 data: each of the 28 Classic-week programs' own `top_players` repeater on cop_team (the tournament's own "TOP PLAYERS" list per team, from the client PDFs — see [[project_build_status]]), grouped by series the same way blocks/team-grid/render.php does. Per [[feedback_no_assumed_content]], deliberately does NOT use the separate cop_player CPT (no posts have been seeded there yet) and does NOT attempt a "national recruiting rankings" framing this project has no real source for — that's the adjacent /recruits/commitments/ page instead. Hero title/lede are editable per-page via `acf-json/group_cop_hero_recruits.json` (Pages → Recruits → edit screen) — added per user request, 2026-10-12 — falling back to the text below (and the lede's live player/team counts) when left blank.
  * Categories:
  * Viewport Width: 1200
  * Post Types: wp_template
@@ -12,6 +12,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $cop_milestone = get_field( 'milestone', 'option' ) ?: '53rd Annual';
+$cop_location  = get_field( 'location_label', 'option' ) ?: 'Fort Myers, Florida';
 
 $cop_series_short = array(
 	'classic'   => 'Classic',
@@ -70,15 +71,31 @@ $cop_player_count = 0;
 foreach ( $cop_teams as $t ) {
 	$cop_player_count += count( $t['top_players'] );
 }
+
+// Patterns are evaluated eagerly during the 'init' hook (confirmed via
+// WP_Block_Patterns_Registry::get_all_registered(), called on every
+// request by Ollie's own woocommerce-pattern filter) — before the main
+// query runs, so get_queried_object_id()/get_the_ID() are unreliable
+// here (always 0 at that point). Look this page up by its own fixed
+// slug instead, which works regardless of request timing.
+$cop_page        = get_page_by_path( 'recruits' );
+$cop_page_id     = $cop_page ? $cop_page->ID : 0;
+$cop_hero_title1 = get_field( 'hero_title_line1', $cop_page_id ) ?: 'Who to watch';
+$cop_hero_title2 = get_field( 'hero_title_line2', $cop_page_id ) ?: 'in the 2026 field';
+$cop_hero_lede   = get_field( 'hero_lede', $cop_page_id ) ?: sprintf(
+	"Every program's own list of top players, as submitted for the 2026 Classic, Signature, Sunshine, Tipoff and Thimlar brackets — %d names across %d teams.",
+	$cop_player_count,
+	count( $cop_teams )
+);
 ?>
 <section class="cop-recruits-hero">
 	<div class="cop-recruits-hero__container">
 		<div class="cop-hero__kicker">
 			<span class="cop-hero__kicker-line"></span>
-			<span><?php echo esc_html( $cop_milestone . ' · Fort Myers, Florida' ); ?></span>
+			<span><?php echo esc_html( $cop_milestone . ' · ' . $cop_location ); ?></span>
 		</div>
-		<h1 class="cop-recruits-hero__title">Who to watch<br /><span>in the 2026 field</span></h1>
-		<p class="cop-recruits-hero__lede">Every program's own list of top players, as submitted for the 2026 Classic, Signature, Sunshine, Tipoff and Thimlar brackets — <?php echo (int) $cop_player_count; ?> names across <?php echo (int) count( $cop_teams ); ?> teams.</p>
+		<h1 class="cop-recruits-hero__title"><?php echo esc_html( $cop_hero_title1 ); ?><br /><span><?php echo esc_html( $cop_hero_title2 ); ?></span></h1>
+		<p class="cop-recruits-hero__lede"><?php echo esc_html( $cop_hero_lede ); ?></p>
 	</div>
 </section>
 
