@@ -97,7 +97,7 @@ $cop_year_label = $cop_year_term ? esc_html( $cop_year_term->name ) : '2026';
 			cop_tag( get_field( 'date_label', 'option' ) ?: 'Dec. 18–23, 2026', 'calendar' );
 			cop_tag( 'Suncoast Credit Union Arena', 'map-pin' );
 			?>
-			<span class="cop-format-footnote">First-round matchups are announced when the draw is released.</span>
+			<span class="cop-format-footnote">See every matchup in the full schedule.</span>
 		</div>
 	</div>
 </section>

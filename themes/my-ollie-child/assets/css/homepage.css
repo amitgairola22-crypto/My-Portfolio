@@ -1640,3 +1640,230 @@
 	color: var(--gold-400);
 	flex-shrink: 0;
 }
+
+/* ===== Tournament — Path to the Title (condensed Classic bracket) ===== */
+
+.cop-path-title {
+	background: var(--surface-page, var(--n-950));
+}
+.cop-path-title__container {
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 32px var(--gutter-desktop) var(--sp-6);
+	box-sizing: border-box;
+}
+.cop-path-title .cop-bracket-group__row {
+	margin-top: 20px;
+}
+.cop-path-title .cop-bracket__round-slots {
+	gap: 10px;
+}
+.cop-path-title__champion {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	text-align: center;
+	padding: 20px 12px;
+}
+.cop-path-title__champion-icon {
+	color: var(--gold-400);
+}
+.cop-path-title__champion--pending .cop-path-title__champion-icon {
+	color: var(--text-muted);
+}
+.cop-path-title__champion-name {
+	font-family: var(--font-display);
+	font-size: 16px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.01em;
+	color: var(--text-primary);
+}
+.cop-path-title__champion--pending .cop-path-title__champion-name {
+	color: var(--text-muted);
+}
+.cop-path-title__note {
+	margin: 16px 0 0;
+	font-size: 12.5px;
+	line-height: 1.5;
+	color: var(--text-muted);
+	max-width: 80ch;
+}
+
+/* ===== Tournament — Last Year's Championship + rankings sidebar ===== */
+
+.cop-last-champ {
+	background: var(--surface-page, var(--n-950));
+}
+.cop-last-champ__container {
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 32px var(--gutter-desktop) var(--sp-6);
+	box-sizing: border-box;
+}
+.cop-last-champ__layout {
+	display: flex;
+	align-items: flex-start;
+	gap: 32px;
+	margin-top: 20px;
+}
+.cop-last-champ__card {
+	flex: 1 1 auto;
+	min-width: 0;
+	background: var(--surface-card);
+	border: 1px solid var(--border-subtle);
+	padding: 20px 24px;
+}
+.cop-last-champ__tags {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+.cop-last-champ__status {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin-left: auto;
+	font-family: var(--font-body);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+.cop-last-champ__team {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 12px 0;
+	border-top: 1px solid var(--border-subtle);
+}
+.cop-last-champ__team-logo {
+	flex: 0 0 auto;
+	width: 36px;
+	height: 36px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--n-800);
+	border: 1px solid var(--border-subtle);
+	font-family: var(--font-display);
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--text-muted);
+}
+.cop-last-champ__team-info {
+	flex: 1 1 auto;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+}
+.cop-last-champ__team-name {
+	font-size: 14.5px;
+	font-weight: 600;
+	color: var(--text-secondary);
+}
+.cop-last-champ__team-city {
+	font-size: 11.5px;
+	color: var(--text-muted);
+}
+.cop-last-champ__team-score {
+	flex: 0 0 auto;
+	font-family: var(--font-display);
+	font-size: 22px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	color: var(--text-muted);
+}
+.cop-last-champ__team--winner .cop-last-champ__team-name {
+	color: var(--text-primary);
+	font-weight: 700;
+}
+.cop-last-champ__team--winner .cop-last-champ__team-score {
+	color: var(--gold-400);
+}
+.cop-last-champ__footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid var(--border-subtle);
+	font-family: var(--font-body);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+.cop-last-champ__footer a {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	color: var(--gold-400);
+	text-decoration: none;
+}
+.cop-last-champ__sidebar {
+	flex: 0 0 300px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+/* Deliberately a light "paper" card on the dark page — matches the
+   prototype's own sidebar treatment exactly (confirmed via devtools
+   against the live prototype: background rgb(244,241,235) = this
+   project's own --n-100, border rgba(11,10,8,.10), primary text
+   rgb(23,20,16) = --n-950, secondary text rgb(111,103,90) = --n-500 —
+   the project's existing light-theme token values, just applied inline
+   to this one component rather than a site-wide light-mode toggle). */
+.cop-last-champ__placeholder {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 24px;
+	background: var(--n-100);
+	border: 1px solid rgba(11, 10, 8, 0.1);
+}
+.cop-last-champ__placeholder-icon {
+	color: var(--n-500);
+	margin-bottom: 4px;
+}
+.cop-last-champ__placeholder-eyebrow {
+	font-family: var(--font-body);
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: #6b4708;
+}
+.cop-last-champ__placeholder-title {
+	font-family: var(--font-display);
+	font-size: 16px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.01em;
+	color: var(--n-950);
+}
+.cop-last-champ__placeholder-text {
+	margin: 0;
+	font-size: 12.5px;
+	line-height: 1.5;
+	color: var(--n-500);
+}
+@media (max-width: 1100px) {
+	.cop-last-champ__layout {
+		flex-wrap: wrap;
+	}
+	.cop-last-champ__sidebar {
+		flex: 1 1 100%;
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+	.cop-last-champ__placeholder {
+		flex: 1 1 260px;
+	}
+}

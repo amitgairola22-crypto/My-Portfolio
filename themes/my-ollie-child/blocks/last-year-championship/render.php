@@ -1,0 +1,98 @@
+<?php
+/**
+ * Last Year's Championship — the 2025 City of Palms Championship recap
+ * card, paired with a rankings/game-leaders sidebar. Decompiled from the
+ * prototype's real composed homepage (confirmed live in
+ * handoff/06-standalone/01 Desktop Site.html, not just HomeScreen.jsx's
+ * source) — this section sits directly above "Path to the Title" there,
+ * with the sidebar beside it, not beside the bracket (an earlier pass
+ * incorrectly paired the sidebar with blocks/path-to-title/render.php —
+ * corrected 2026-10-12 per user instruction to match the prototype).
+ *
+ * The championship result itself ("Paul VI Catholic HS (Va.) beat
+ * Archbishop Stepinac HS (N.Y.), 57–53") is the prototype's own literal
+ * content — the exact same text already used in blocks/hero/render.php's
+ * "Defending champion" panel, kept there per explicit user decision on
+ * 2026-10-09 (see [[project_build_status]] / [[reference_real_site]] for
+ * the full verification history: both schools are confirmed real 2025
+ * participants, the result itself was never independently confirmed
+ * elsewhere, and the user chose to keep the prototype's literal text
+ * rather than substitute a different verified year). This section is the
+ * same already-approved content in its full card form, not new content.
+ *
+ * There is no 2025 `cop_game` post in this project's database (only 2026
+ * is seeded), so — unlike every other game card on this site — this one
+ * is necessarily static markup, not a cop/game-card reading real data.
+ *
+ * The sidebar (national rankings + per-player game leaders) is a
+ * designed "not yet available" placeholder, not fabricated content — see
+ * blocks/path-to-title/render.php's doc comment for why neither piece is
+ * buildable with real data yet (no ranking-service source, no box-score
+ * data model). Per [[feedback_no_assumed_content]], same spirit as other
+ * honest-pending states already on this site (Tickets page seating
+ * chart, Plan Your Trip hotel-partners line).
+ */
+
+defined( 'ABSPATH' ) || exit;
+?>
+<section class="cop-last-champ">
+	<div class="cop-last-champ__container">
+		<?php cop_section_header( array(
+			'eyebrow'      => '2025 Final · Day 6, Tuesday, Dec 23',
+			'icon'         => 'trophy',
+			'title'        => "Last Year's Championship",
+			'action_label' => '2025 Results',
+			'action_href'  => home_url( '/year/2025/' ),
+		) ); ?>
+
+		<div class="cop-last-champ__layout">
+			<div class="cop-last-champ__card">
+				<div class="cop-last-champ__tags">
+					<?php
+					cop_tag( 'City of Palms Championship', '', 'gold' );
+					cop_tag( 'Game 37' );
+					cop_tag( 'ESPN2', 'tv', 'broadcast' );
+					?>
+					<span class="cop-last-champ__status"><?php echo cop_icon( 'flag', 12 ); ?> Final</span>
+				</div>
+
+				<div class="cop-last-champ__team">
+					<span class="cop-last-champ__team-logo">AS</span>
+					<span class="cop-last-champ__team-info">
+						<span class="cop-last-champ__team-name">Archbishop Stepinac HS (N.Y.)</span>
+						<span class="cop-last-champ__team-city">White Plains, N.Y.</span>
+					</span>
+					<span class="cop-last-champ__team-score">53</span>
+				</div>
+				<div class="cop-last-champ__team cop-last-champ__team--winner">
+					<span class="cop-last-champ__team-logo">PV</span>
+					<span class="cop-last-champ__team-info">
+						<span class="cop-last-champ__team-name">Paul VI Catholic HS (Va.)</span>
+						<span class="cop-last-champ__team-city">Chantilly, Va.</span>
+					</span>
+					<span class="cop-last-champ__team-score">57</span>
+				</div>
+
+				<div class="cop-last-champ__footer">
+					<span>Championship</span>
+					<a href="<?php echo esc_url( home_url( '/year/2025/' ) ); ?>">Box score <?php echo cop_icon( 'chevron-right', 13 ); ?></a>
+				</div>
+			</div>
+
+			<aside class="cop-last-champ__sidebar">
+				<div class="cop-last-champ__placeholder">
+					<?php echo cop_icon( 'star', 20, 'cop-last-champ__placeholder-icon' ); ?>
+					<span class="cop-last-champ__placeholder-eyebrow">National rankings</span>
+					<span class="cop-last-champ__placeholder-title">Not yet published</span>
+					<p class="cop-last-champ__placeholder-text">No national ranking service has published final standings for this field yet. They'll appear here once one is released.</p>
+				</div>
+				<div class="cop-last-champ__placeholder">
+					<?php echo cop_icon( 'users', 20, 'cop-last-champ__placeholder-icon' ); ?>
+					<span class="cop-last-champ__placeholder-eyebrow">Game leaders</span>
+					<span class="cop-last-champ__placeholder-title">Box scores coming soon</span>
+					<p class="cop-last-champ__placeholder-text">Player-by-player stats will appear here once the tournament begins recording box scores for each game.</p>
+				</div>
+			</aside>
+		</div>
+	</div>
+</section>

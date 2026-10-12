@@ -119,7 +119,7 @@ $cop_year_term = $cop_year_id ? get_term( $cop_year_id, 'cop_year' ) : null;
 			cop_tag( get_field( 'date_label', 'option' ) ?: 'Dec. 18–23, 2026', 'calendar' );
 			cop_tag( 'Suncoast Credit Union Arena', 'map-pin' );
 			?>
-			<span class="cop-field__footnote">Records are 2025–26. First-round matchups post when the draw is released.</span>
+			<span class="cop-field__footnote">Records are 2025–26.</span>
 		</div>
 	</div>
 </section>
