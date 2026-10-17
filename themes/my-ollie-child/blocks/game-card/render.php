@@ -7,6 +7,12 @@
  * Helpers (cop_gc_monogram, cop_gc_team_data, cop_gc_logo_slot, cop_gc_score,
  * cop_gc_team_row) live in inc/template-tags.php so they are defined once per
  * request regardless of how many game cards render on a page.
+ *
+ * Team row order (2026-10-17 fix): home renders first/top, away second/
+ * bottom — matches the client's official schedule PDF convention ("home
+ * team is team on left"). Confirmed broken on production (Game 1: Cape
+ * Coral is home but was rendering second/bottom, under Palmetto Ridge)
+ * before this fix.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -148,8 +154,8 @@ $away_emph = $away_winner ? 'winner' : ( $home_winner ? 'none' : 'neutral' );
 	<?php /* ── COMPACT layout ── */ ?>
 	<?php if ( $size === 'compact' ) : ?>
 		<div class="cop-game-card__teams">
-			<?php cop_gc_team_row( $away ?: null, $away_score, 'compact', $away_emph, $status ); ?>
 			<?php cop_gc_team_row( $home ?: null, $home_score, 'compact', $home_emph, $status ); ?>
+			<?php cop_gc_team_row( $away ?: null, $away_score, 'compact', $away_emph, $status ); ?>
 		</div>
 		<div class="cop-game-card__compact-time">
 			<?php if ( $status === 'live' ) : ?>
@@ -223,8 +229,8 @@ $away_emph = $away_winner ? 'winner' : ( $home_winner ? 'none' : 'neutral' );
 				<?php if ( ! $away && ! $home && $matchup ) : ?>
 					<div class="cop-game-card__matchup-label"><?php echo esc_html( $matchup ); ?></div>
 				<?php else : ?>
-					<?php cop_gc_team_row( $away ?: null, $away_score, $size, $away_emph, $status ); ?>
 					<?php cop_gc_team_row( $home ?: null, $home_score, $size, $home_emph, $status ); ?>
+					<?php cop_gc_team_row( $away ?: null, $away_score, $size, $away_emph, $status ); ?>
 				<?php endif; ?>
 			</div>
 			<?php if ( $status === 'scheduled' && $has_teams && $time_big ) : ?>
