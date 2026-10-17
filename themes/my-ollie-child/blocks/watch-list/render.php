@@ -65,8 +65,6 @@ foreach ( $cop_watch_program_slugs as $cop_slug ) {
 			<?php endfor; ?>
 		</div>
 
-		<p class="cop-watch__caption">The 2026 prospect watch list — top recruits, classes and commitments — publishes in November. Cards fill from the tournament's list.</p>
-
 		<div class="cop-watch__programs">
 			<?php foreach ( $cop_watch_programs as $t ) : ?>
 				<div class="cop-watch__program-card">
