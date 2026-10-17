@@ -112,9 +112,12 @@ if ( ! $games ) return;
 		$status_label = $tipoff_display ?: '—';
 	}
 
+	// Home first/top, away second/bottom — matches the client's "home
+	// team is team on left" schedule convention (same fix as
+	// blocks/game-card/render.php, 2026-10-17).
 	$tile_teams = array(
-		array( 'abbr' => $away_abbr, 'score' => $away_score, 'winner' => $away_winner ),
 		array( 'abbr' => $home_abbr, 'score' => $home_score, 'winner' => $home_winner ),
+		array( 'abbr' => $away_abbr, 'score' => $away_score, 'winner' => $away_winner ),
 	);
 ?>
 	<a class="cop-score-tile cop-score-tile--<?php echo esc_attr( $status === 'in_progress' ? 'live' : $status ); ?>"
