@@ -18,7 +18,12 @@
  * inc/template-tags.php), independently cross-checked against the client's
  * real `Client Assets/Received Files to Organize/2026 game-by-game
  * schedule.pdf` in an earlier session (see [[project_build_status]]).
- * Games 25 and 32 ("Challenge Round") are deliberately NOT part of a tree —
+ * Renumbered 2026-10-17 per a newer root-level copy of that same PDF: the
+ * client moved the second Challenge Round game from Wednesday to Tuesday,
+ * shifting games 26-32's numbers up by one (consolation/fifth-place semis
+ * and the main semis all moved); 33-38 kept their numbers but now draw
+ * from the shifted game numbers.
+ * Games 25 and 26 ("Challenge Round") are deliberately NOT part of a tree —
  * they're seeded as pending/0-2-team-TBA placeholders with no feed fields
  * at all, since "which two 0-2 teams" isn't a single-game result the feed
  * resolver can determine.
@@ -80,18 +85,18 @@ function cop_bt_group( $title, $rounds, $aside = null, $id = null ) {
 	cop_bt_group( 'Classic — Championship Bracket', array(
 		array( 'label' => 'First Round', 'games' => array( array( 3, 4 ), array( 5, 2 ), array( 11, 7 ), array( 8, 12 ) ) ),
 		array( 'label' => 'Quarterfinal', 'games' => array( 15, 16, 21, 24 ) ),
-		array( 'label' => 'Semifinal', 'games' => array( 30, 31 ) ),
+		array( 'label' => 'Semifinal', 'games' => array( 31, 32 ) ),
 		array( 'label' => 'Championship', 'games' => array( 38 ) ),
 	), array( 'label' => 'Third place', 'game' => 36 ), 'bracket-classic' );
 
 	cop_bt_group( 'Classic — Consolation Bracket', array(
 		array( 'label' => 'Round 1', 'games' => array( array( 6, 13 ), array( 14, 18 ) ) ),
-		array( 'label' => 'Semifinal', 'games' => array( 26, 27 ) ),
+		array( 'label' => 'Semifinal', 'games' => array( 27, 28 ) ),
 		array( 'label' => 'Championship', 'games' => array( 33 ) ),
 	) );
 
 	cop_bt_group( 'Classic — Fifth Place Bracket', array(
-		array( 'label' => 'Semifinal', 'games' => array( 28, 29 ) ),
+		array( 'label' => 'Semifinal', 'games' => array( 29, 30 ) ),
 		array( 'label' => 'Championship', 'games' => array( 34 ) ),
 	) );
 	?>
@@ -101,7 +106,7 @@ function cop_bt_group( $title, $rounds, $aside = null, $id = null ) {
 		<p class="cop-bracket-group__note">Fills with the two teams that finish 0–2 in pool play — not resolvable until both results are in.</p>
 		<div class="cop-bracket__round-slots cop-bracket__round-slots--inline">
 			<?php cop_bt_slot( 25 ); ?>
-			<?php cop_bt_slot( 32 ); ?>
+			<?php cop_bt_slot( 26 ); ?>
 		</div>
 	</div>
 

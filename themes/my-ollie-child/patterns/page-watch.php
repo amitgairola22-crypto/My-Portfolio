@@ -2,7 +2,7 @@
 /**
  * Title: Page — Watch
  * Slug: cop/page-watch
- * Description: The /watch/ page body (the hero's "How to watch" CTA target — see blocks/hero/render.php). No prototype design exists for this page. Per [[feedback_no_assumed_content]]: the "nationally televised" list below is real and live — it queries the already-seeded `is_televised` flag on cop_game, which [[project_build_status]] confirms matches the client's real schedule's own "/TV" notation on games 30, 31, 37 and 38. What is deliberately NOT stated as fact is a 2026 broadcast network/channel: checked the client's real live site (see [[reference_real_site]]) and found it publishes a dedicated page per televised game each year titled "Game N (ESPN2) – DAY" (confirmed real for 2025's games 36/37, e.g. /games/game-37-2025/), but no equivalent 2026 page exists yet (checked /games/game-30-2026/ through game-38-2026/, all 404) — so ESPN2 is kept here only as verified historical context ("has aired on"), never asserted as this year's channel. Hero title/lede/CTA-label/broadcast-note are editable per-page via `acf-json/group_cop_hero_watch.json` (Pages → Watch → edit screen) — added per user request, 2026-10-12 — update the broadcast note here once a real 2026 channel is announced.
+ * Description: The /watch/ page body (the hero's "How to watch" CTA target — see blocks/hero/render.php). No prototype design exists for this page. Per [[feedback_no_assumed_content]]: the "nationally televised" list below is real and live — it queries the already-seeded `is_televised` flag on cop_game, which [[project_build_status]] confirms matches the client's real schedule's own "/TV" notation on games 31, 32, 37 and 38 (renumbered 2026-10-17; was 30/31/37/38 before the client's second-Challenge-Round-game schedule update). As of the 2026-10-17 schedule PDF, games 37 (Signature Series Championship) and 38 (City of Palms Championship) are explicitly marked "/ESPN2" in the official schedule — a real, confirmed 2026 network, not historical context anymore. Games 31/32 (the semifinals) are still only marked generic "/TV" with no network named. Hero title/lede/CTA-label/broadcast-note are editable per-page via `acf-json/group_cop_hero_watch.json` (Pages → Watch → edit screen) — added per user request, 2026-10-12 — update the broadcast note here once a 2026 network is announced for the semifinals too.
  * Categories:
  * Viewport Width: 1200
  * Post Types: wp_template
@@ -26,7 +26,7 @@ $cop_hero_title1       = get_field( 'hero_title_line1', $cop_page_id ) ?: 'How t
 $cop_hero_title2       = get_field( 'hero_title_line2', $cop_page_id ) ?: 'watch';
 $cop_hero_lede         = get_field( 'hero_lede', $cop_page_id ) ?: 'The fullest way to see the Classic is from inside Suncoast Credit Union Arena. A handful of marquee games also air nationally.';
 $cop_hero_cta_label    = get_field( 'cta_label', $cop_page_id ) ?: 'Get tickets';
-$cop_hero_broadcast    = get_field( 'broadcast_note', $cop_page_id ) ?: "Broadcast partner and channel for 2026 will be announced closer to the event. In past editions, the Classic's nationally televised games have aired on ESPN2.";
+$cop_hero_broadcast    = get_field( 'broadcast_note', $cop_page_id ) ?: "The Signature Series Championship and the City of Palms Championship air nationally on ESPN2. Both semifinal games are also nationally televised; their network will be announced closer to the event.";
 
 $cop_tv_games = get_posts( array(
 	'post_type'      => 'cop_game',

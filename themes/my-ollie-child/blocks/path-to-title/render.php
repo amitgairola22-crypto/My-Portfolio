@@ -4,8 +4,10 @@
  * Championship Bracket's main title line (First Round → Quarterfinal →
  * Semifinal → Championship → Champion). Reuses the exact same real
  * game_number topology already verified in blocks/bracket-tree/render.php
- * (games 2,3,4,5,7,8,11,12 → 15,16,21,24 → 30,31 → 38) — not a second data
- * source, same 12 games.
+ * (games 2,3,4,5,7,8,11,12 → 15,16,21,24 → 31,32 → 38) — not a second data
+ * source, same 12 games. Semifinal numbers updated 2026-10-17 (31,32, was
+ * 30,31) per the client's schedule renumbering — see bracket-tree's own
+ * header comment.
  *
  * Decompiled in spirit from the prototype's "Path to the Title" section
  * (eyebrow "2025 Classic Bracket · published games only", confirmed live
@@ -77,7 +79,7 @@ if ( $cop_champion_game && get_field( 'status', $cop_champion_game->ID ) === 'fi
 				<div class="cop-bracket__round">
 					<span class="cop-bracket__round-label">Semifinal</span>
 					<div class="cop-bracket__round-slots">
-						<?php cop_ptt_slot( 30 ); cop_ptt_slot( 31 ); ?>
+						<?php cop_ptt_slot( 31 ); cop_ptt_slot( 32 ); ?>
 					</div>
 				</div>
 				<div class="cop-bracket__round">
