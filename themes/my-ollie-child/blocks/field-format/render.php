@@ -83,12 +83,12 @@ $cop_year_label = $cop_year_term ? esc_html( $cop_year_term->name ) : '2026';
 				$count = $cop_counts[ $slug ] ?? 0;
 				$gold  = ( 'classic' === $slug );
 				?>
-				<div class="cop-format-card<?php echo $gold ? ' cop-format-card--gold' : ''; ?>">
+				<a class="cop-format-card<?php echo $gold ? ' cop-format-card--gold' : ''; ?>" href="<?php echo esc_url( home_url( '/bracket/#bracket-' . $slug ) ); ?>">
 					<span class="cop-format-card__label"><?php echo $meta['day'] ? esc_html( $meta['day'] ) : 'Series'; ?></span>
 					<span class="cop-format-card__name"><?php echo esc_html( $meta['name'] ); ?></span>
 					<span class="cop-format-card__count<?php echo $gold ? ' cop-format-card__count--gold' : ''; ?>"><?php echo (int) $count; ?></span>
 					<span class="cop-format-card__blurb"><?php echo esc_html( $meta['blurb'] ); ?></span>
-				</div>
+				</a>
 			<?php endforeach; ?>
 		</div>
 

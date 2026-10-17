@@ -103,14 +103,14 @@ $cop_year_term = $cop_year_id ? get_term( $cop_year_id, 'cop_year' ) : null;
 
 		<div class="cop-field__grid">
 			<?php foreach ( $cop_teams as $t ) : ?>
-				<article class="cop-field__card" data-series="<?php echo esc_attr( $t['series'] ); ?>" data-local="<?php echo $t['is_local'] ? '1' : '0'; ?>">
+				<a class="cop-field__card" href="<?php echo esc_url( get_permalink( $t['id'] ) ); ?>" data-series="<?php echo esc_attr( $t['series'] ); ?>" data-local="<?php echo $t['is_local'] ? '1' : '0'; ?>">
 					<span class="cop-field__eyebrow"><?php echo esc_html( $cop_series_short[ $t['series'] ] ?? $t['series'] ); ?><?php echo $t['is_local'] ? ' · Local' : ''; ?></span>
 					<h3 class="cop-field__name"><?php echo esc_html( $t['short_name'] ); ?></h3>
 					<span class="cop-field__meta"><?php echo esc_html( $t['city'] ); ?> · <span class="cop-field__record"><?php echo esc_html( $t['record'] ); ?></span></span>
 					<?php if ( $t['note'] ) : ?>
 						<span class="cop-field__note"><?php echo esc_html( $t['note'] ); ?></span>
 					<?php endif; ?>
-				</article>
+				</a>
 			<?php endforeach; ?>
 		</div>
 

@@ -40,9 +40,9 @@ function cop_bt_slot( $game_number ) {
  * $rounds = array( array( 'label' => 'First Round', 'pairs' => array( array(3,4), array(5,2), ... ) ), ... )
  * A round whose entries are plain ints (not pairs) renders one slot per entry.
  */
-function cop_bt_group( $title, $rounds, $aside = null ) {
+function cop_bt_group( $title, $rounds, $aside = null, $id = null ) {
 	?>
-	<div class="cop-bracket-group">
+	<div class="cop-bracket-group"<?php echo $id ? ' id="' . esc_attr( $id ) . '"' : ''; ?>>
 		<h3 class="cop-bracket-group__title"><?php echo esc_html( $title ); ?></h3>
 		<div class="cop-bracket-group__row">
 			<div class="cop-bracket">
@@ -82,7 +82,7 @@ function cop_bt_group( $title, $rounds, $aside = null ) {
 		array( 'label' => 'Quarterfinal', 'games' => array( 15, 16, 21, 24 ) ),
 		array( 'label' => 'Semifinal', 'games' => array( 30, 31 ) ),
 		array( 'label' => 'Championship', 'games' => array( 38 ) ),
-	), array( 'label' => 'Third place', 'game' => 36 ) );
+	), array( 'label' => 'Third place', 'game' => 36 ), 'bracket-classic' );
 
 	cop_bt_group( 'Classic — Consolation Bracket', array(
 		array( 'label' => 'Round 1', 'games' => array( array( 6, 13 ), array( 14, 18 ) ) ),
@@ -109,18 +109,24 @@ function cop_bt_group( $title, $rounds, $aside = null ) {
 	cop_bt_group( 'Sunshine Series', array(
 		array( 'label' => 'Semifinal', 'games' => array( 9, 10 ) ),
 		array( 'label' => 'Championship', 'games' => array( 20 ) ),
-	), array( 'label' => 'Third place', 'game' => 19 ) );
+	), array( 'label' => 'Third place', 'game' => 19 ), 'bracket-sunshine' );
 
 	cop_bt_group( 'Signature Series', array(
 		array( 'label' => 'Semifinal', 'games' => array( 22, 23 ) ),
 		array( 'label' => 'Championship', 'games' => array( 37 ) ),
-	), array( 'label' => 'Third place', 'game' => 35 ) );
+	), array( 'label' => 'Third place', 'game' => 35 ), 'bracket-signature' );
 	?>
 
-	<div class="cop-bracket-group">
-		<h3 class="cop-bracket-group__title">Spotlight Games</h3>
+	<div class="cop-bracket-group" id="bracket-tipoff">
+		<h3 class="cop-bracket-group__title">COP Tipoff</h3>
 		<div class="cop-bracket__round-slots cop-bracket__round-slots--inline">
 			<?php cop_bt_slot( 1 ); ?>
+		</div>
+	</div>
+
+	<div class="cop-bracket-group" id="bracket-thimlar">
+		<h3 class="cop-bracket-group__title">Thimlar Tribute</h3>
+		<div class="cop-bracket__round-slots cop-bracket__round-slots--inline">
 			<?php cop_bt_slot( 17 ); ?>
 		</div>
 	</div>

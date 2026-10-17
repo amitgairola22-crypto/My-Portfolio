@@ -31,6 +31,9 @@
 	flex-direction: column;
 	gap: 48px;
 }
+.cop-bracket-group {
+	scroll-margin-top: 100px;
+}
 .cop-bracket-group__title {
 	font-family: var(--font-display);
 	font-size: 19px;
