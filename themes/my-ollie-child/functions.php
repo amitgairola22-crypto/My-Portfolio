@@ -7,6 +7,8 @@ require_once get_stylesheet_directory() . '/inc/block-styles.php';
 require_once get_stylesheet_directory() . '/inc/template-tags.php';
 require_once get_stylesheet_directory() . '/inc/blocks.php';
 require_once get_stylesheet_directory() . '/inc/homepage-switch.php';
+require_once get_stylesheet_directory() . '/inc/migrate-2026-bracket-fix.php';
+require_once get_stylesheet_directory() . '/inc/fix-2026-team-bios.php';
 
 add_action( 'wp_enqueue_scripts', 'cop_enqueue_tokens', 5 );
 function cop_enqueue_tokens() {
