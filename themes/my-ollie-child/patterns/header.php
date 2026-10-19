@@ -64,7 +64,11 @@ has no attributes to validate against, so there's nothing to "recover". -->
 			<!-- wp:navigation-submenu {"label":"Recruits","type":"custom","url":"/recruits/"} -->
 				<!-- wp:navigation-link {"label":"Commitments","type":"custom","url":"/recruits/commitments/"} /-->
 			<!-- /wp:navigation-submenu -->
-			<!-- wp:navigation-link {"label":"Visit","type":"custom","url":"/visit/"} /-->
+			<!-- wp:navigation-submenu {"label":"Visit","type":"custom","url":"/visit/"} -->
+				<!-- wp:navigation-link {"label":"Hotels","type":"custom","url":"/visit/hotels/"} /-->
+				<!-- wp:navigation-link {"label":"Directions","type":"custom","url":"/visit/directions/"} /-->
+				<!-- wp:navigation-link {"label":"Coaches & Scouts","type":"custom","url":"/visit/coaches-scouts/"} /-->
+			<!-- /wp:navigation-submenu -->
 			<!-- wp:navigation-link {"label":"News","type":"custom","url":"/news/"} /-->
 			<!-- wp:navigation-submenu {"label":"About","type":"custom","url":"/about/"} -->
 				<!-- wp:navigation-link {"label":"History","type":"custom","url":"/about/"} /-->

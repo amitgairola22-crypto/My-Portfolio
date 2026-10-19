@@ -415,6 +415,25 @@
 	color: var(--text-on-gold);
 	box-shadow: var(--shadow-gold-glow);
 }
+
+/* "Gold (CTA)" core/button style (inc/block-styles.php registers the name
+   only — WordPress doesn't generate any visual CSS for a custom block
+   style on its own, so without this a page editor's button with this
+   style applied would render unstyled). Matches .cop-btn-gold above. */
+.wp-block-button.is-style-cop-gold .wp-block-button__link {
+	background: var(--gold-500);
+	color: var(--text-on-gold);
+	border: 1px solid var(--gold-500);
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.wp-block-button.is-style-cop-gold .wp-block-button__link:hover {
+	background: var(--gold-400);
+	border-color: var(--gold-400);
+	color: var(--text-on-gold);
+	box-shadow: var(--shadow-gold-glow);
+}
 .cop-btn-gold:active {
 	background: var(--gold-600);
 	border-color: var(--gold-600);

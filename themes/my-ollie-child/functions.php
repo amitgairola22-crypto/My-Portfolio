@@ -7,8 +7,7 @@ require_once get_stylesheet_directory() . '/inc/block-styles.php';
 require_once get_stylesheet_directory() . '/inc/template-tags.php';
 require_once get_stylesheet_directory() . '/inc/blocks.php';
 require_once get_stylesheet_directory() . '/inc/homepage-switch.php';
-require_once get_stylesheet_directory() . '/inc/migrate-2026-bracket-fix.php';
-require_once get_stylesheet_directory() . '/inc/create-year-2025-page.php';
+require_once get_stylesheet_directory() . '/inc/create-visit-pages.php';
 
 add_action( 'wp_enqueue_scripts', 'cop_enqueue_tokens', 5 );
 function cop_enqueue_tokens() {
