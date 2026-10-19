@@ -6,6 +6,7 @@
  * - The "by the numbers" draft figures are the client's real `Client Assets/Donnie Information/2025 city of palms draft history.pdf` — specifically only its own printed summary sentence (230 picks since 1982, 148 first-round, 71 top-10) plus a hand-verified list of the 9 real No. 1 overall picks. The PDF's full 230-row table was deliberately NOT transcribed: its text layer has a confirmed column-misalignment bug (e.g. a blank "ceremonial"/no-name row shifts the Team column down by one for the rest of that block — caught because it put John Wall on "Detroit Pistons" and Anthony Bennett on "New Orleans Pelicans", both wrong). A full, correct alumni roster needs either a cleaned re-export of that PDF or manual row-by-row verification — real work, and it's already the dedicated, CPT-backed scope of page-alumni.html / Phase 7 ("Alumni & Legacy, three honor rolls"), not this page.
  * - The year-by-year champions list is pulled live from the client's real site, https://201a3d20-9a35-448d-a7ec-e110b5d41052.express.conves.io/history/past-winners/ (see [[reference_real_site]]) — 1973 through 2024, including the genuine 2020 cancellation and the one real tie year (1996, two champions).
  * - The prototype's narrative timeline ("Triple-overtime final", "Moves to Christmas week", etc.) was dropped entirely — none of those specific claims could be verified against a real source, so nothing was invented in their place.
+ * - "Where are they now" tab added 2026-10-19 (user request, matching a separate design mockup they'd made): a History / Where are they now tab pair, the second tab reusing the prototype's own NBA-alumni card data (window.COP_ABOUT.alumni / alsoPlayedHere, decompiled from handoff/06-standalone/01 Desktop Site.html) verbatim. Per explicit user instruction this data was used as-is despite being dated Nov. 4, 2024 and not independently re-verified against the client's real site — which, checked for comparison, turns out to have a completely different "Where Are They Now?" concept (a 127-row table of CURRENT COLLEGE rosters by conference, not NBA alumni cards). User was shown this discrepancy and explicitly chose the prototype's NBA-card version anyway. Tab switching is plain JS (assets/js/page-about.js), same hidden-attribute pattern as blocks/schedule-table/view.js's day tabs.
  * Categories:
  * Viewport Width: 1200
  * Post Types: wp_template
@@ -85,6 +86,23 @@ $cop_champions = array(
 	array( '2023', 'Montverde Academy (Fla.)', '4-0' ),
 	array( '2024', 'Miami Columbus (Fla.)', '4-0' ),
 );
+
+/* NBA alumni, verbatim from the prototype's own window.COP_ABOUT.alumni —
+ * see the file doc comment above for sourcing/accuracy caveats. */
+$cop_alumni = array(
+	array( 'name' => 'Bam Adebayo', 'school' => 'High Point Christian', 'state' => 'N.C.', 'team' => 'Miami Heat', 'conf' => 'East' ),
+	array( 'name' => 'Cole Anthony', 'school' => 'Archbishop Molloy', 'state' => 'N.Y.', 'team' => 'Orlando Magic', 'conf' => 'East' ),
+	array( 'name' => 'LaMelo Ball', 'school' => 'Chino Hills', 'state' => 'Calif.', 'team' => 'Charlotte Hornets', 'conf' => 'East', 'roy' => '2020–21' ),
+	array( 'name' => 'Lonzo Ball', 'school' => 'Chino Hills', 'state' => 'Calif.', 'team' => 'Chicago Bulls', 'conf' => 'East' ),
+	array( 'name' => 'Paolo Banchero', 'school' => "Seattle O'Dea", 'state' => 'Wash.', 'team' => 'Orlando Magic', 'conf' => 'East', 'first' => 'No. 1 pick, 2022', 'roy' => '2022–23' ),
+	array( 'name' => 'Scottie Barnes', 'school' => 'University School / Montverde', 'state' => 'Fla.', 'team' => 'Toronto Raptors', 'conf' => 'East' ),
+	array( 'name' => 'R.J. Barrett', 'school' => 'Montverde Academy', 'state' => 'Fla.', 'team' => 'Toronto Raptors', 'conf' => 'East' ),
+	array( 'name' => 'Malik Beasley', 'school' => 'Alpharetta St. Francis', 'state' => 'Ga.', 'team' => 'Detroit Pistons', 'conf' => 'East' ),
+	array( 'name' => 'Jaylen Brown', 'school' => 'Marietta Wheeler', 'state' => 'Ga.', 'team' => 'Boston Celtics', 'conf' => 'East' ),
+	array( 'name' => 'Jared Butler', 'school' => 'Riverside Academy', 'state' => 'La.', 'team' => 'Washington Wizards', 'conf' => 'East' ),
+);
+
+$cop_also_played_here = array( 'LaMarcus Aldridge', 'Cade Cunningham', 'Joel Embiid', 'Cooper Flagg', 'Shai Gilgeous-Alexander', 'Kyrie Irving', 'Joe Johnson', 'Kevin Love', 'Julius Randle', 'Jayson Tatum', 'John Wall', 'Andrew Wiggins', 'Ben Simmons', 'DeAndre Ayton', 'Kwame Brown', 'Tyreke Evans' );
 ?>
 <section class="cop-about-hero">
 	<div class="cop-about-hero__container">
@@ -99,6 +117,13 @@ $cop_champions = array(
 
 <section class="cop-about">
 	<div class="cop-about__container">
+
+		<div class="cop-about-tabs" role="tablist">
+			<button type="button" class="cop-about-tab cop-about-tab--active" data-tab="history" role="tab" aria-selected="true">History</button>
+			<button type="button" class="cop-about-tab" data-tab="alumni" role="tab" aria-selected="false">Where are they now <span class="cop-about-tab__count"><?php echo (int) count( $cop_alumni ); ?></span></button>
+		</div>
+
+		<div class="cop-about-panel" data-tab="history">
 
 		<?php cop_section_header( array( 'eyebrow' => 'The record', 'title' => 'By the numbers' ) ); ?>
 		<div class="cop-about-nums">
@@ -164,6 +189,50 @@ $cop_champions = array(
 				<span class="cop-about-cta__note">All-tournament teams, retired numbers and the complete NBA draft list are being verified for the Alumni &amp; Legacy page.</span>
 			</div>
 			<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/alumni/' ) ); ?>">Alumni &amp; Legacy <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
+		</div>
+
+		</div>
+
+		<div class="cop-about-panel" data-tab="alumni" hidden>
+
+			<?php cop_section_header( array( 'eyebrow' => 'NBA alumni', 'title' => 'Where are they now' ) ); ?>
+			<p class="cop-about-alumni-lede">As of Nov. 4, 2024, 87 former Classic players were on NBA rosters — close to one in every five players in the league. Each card shows the school that brought them to Fort Myers and where they play now.</p>
+
+			<div class="cop-alumni-search">
+				<?php echo cop_icon( 'search', 16, 'cop-alumni-search__icon' ); ?>
+				<input type="text" class="cop-alumni-search__input" placeholder="Find an alum, school or team" aria-label="Find an alum, school or team" />
+			</div>
+
+			<div class="cop-alumni-grid">
+				<?php foreach ( $cop_alumni as $a ) :
+					$search_text = esc_attr( strtolower( $a['name'] . ' ' . $a['school'] . ' ' . $a['team'] ) );
+					?>
+					<div class="cop-alumni-card" data-search="<?php echo $search_text; ?>">
+						<?php if ( ! empty( $a['first'] ) || ! empty( $a['roy'] ) ) : ?>
+							<div class="cop-alumni-card__badges">
+								<?php if ( ! empty( $a['first'] ) ) : ?><span class="cop-alumni-card__badge"><?php echo esc_html( $a['first'] ); ?></span><?php endif; ?>
+								<?php if ( ! empty( $a['roy'] ) ) : ?><span class="cop-alumni-card__badge">ROY <?php echo esc_html( $a['roy'] ); ?></span><?php endif; ?>
+							</div>
+						<?php endif; ?>
+						<span class="cop-alumni-card__name"><?php echo esc_html( $a['name'] ); ?></span>
+						<div class="cop-alumni-card__row">
+							<span class="cop-alumni-card__kicker">Then</span>
+							<span class="cop-alumni-card__value"><?php echo esc_html( $a['school'] . ' (' . $a['state'] . ')' ); ?></span>
+						</div>
+						<div class="cop-alumni-card__row">
+							<span class="cop-alumni-card__kicker">Now</span>
+							<span class="cop-alumni-card__value"><?php echo esc_html( $a['team'] . ' · ' . $a['conf'] ); ?></span>
+						</div>
+					</div>
+				<?php endforeach; ?>
+			</div>
+
+			<div class="cop-alumni-also">
+				<span class="cop-alumni-also__title">Also played here</span>
+				<p class="cop-alumni-also__note">Named by the tournament and CBS Sports as Classic alumni; current club not in our data, so they're listed without one rather than guessed.</p>
+				<p class="cop-alumni-also__list"><?php echo esc_html( implode( ' · ', $cop_also_played_here ) ); ?></p>
+			</div>
+
 		</div>
 
 	</div>
