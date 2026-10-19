@@ -3,14 +3,16 @@
 
 .cop-recruits-hero,
 .cop-commitments-hero,
-.cop-watch-hero {
+.cop-watch-hero,
+.cop-year-hero {
 	position: relative;
 	background: var(--grad-chyron);
 	padding-top: 56px;
 }
 .cop-recruits-hero__container,
 .cop-commitments-hero__container,
-.cop-watch-hero__container {
+.cop-watch-hero__container,
+.cop-year-hero__container {
 	max-width: var(--container-max);
 	margin: 0 auto;
 	padding: 0 var(--gutter-desktop) 44px;
@@ -18,13 +20,15 @@
 }
 .cop-recruits-hero .cop-hero__kicker,
 .cop-commitments-hero .cop-hero__kicker,
-.cop-watch-hero .cop-hero__kicker {
+.cop-watch-hero .cop-hero__kicker,
+.cop-year-hero .cop-hero__kicker {
 	justify-content: flex-start;
 	margin-bottom: 16px;
 }
 .cop-recruits-hero__title,
 .cop-commitments-hero__title,
-.cop-watch-hero__title {
+.cop-watch-hero__title,
+.cop-year-hero__title {
 	font-family: var(--font-display);
 	font-weight: 700;
 	text-transform: uppercase;
@@ -35,19 +39,22 @@
 }
 .cop-recruits-hero__title span,
 .cop-commitments-hero__title span,
-.cop-watch-hero__title span {
+.cop-watch-hero__title span,
+.cop-year-hero__title span {
 	color: var(--gold-400);
 }
 .cop-recruits-hero__lede,
 .cop-commitments-hero__lede,
-.cop-watch-hero__lede {
+.cop-watch-hero__lede,
+.cop-year-hero__lede {
 	max-width: 62ch;
 	font-size: 17.5px;
 	line-height: 1.5;
 	color: var(--text-secondary);
 	margin: 0;
 }
-.cop-commitments-hero__disclaimer {
+.cop-commitments-hero__disclaimer,
+.cop-year-hero__disclaimer {
 	max-width: 62ch;
 	margin: 12px 0 0;
 	font-size: 13px;
@@ -61,7 +68,8 @@
 
 .cop-recruits__container,
 .cop-commitments__container,
-.cop-watch__container {
+.cop-watch__container,
+.cop-year__container {
 	max-width: var(--container-max);
 	margin: 0 auto;
 	padding: 44px var(--gutter-desktop) 64px;
@@ -239,8 +247,59 @@
 	max-width: 70ch;
 }
 
+/* Year: bracket groups of finish cards */
+.cop-year__bracket + .cop-year__bracket {
+	margin-top: 40px;
+}
+.cop-year__teams {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 14px;
+	margin-top: 20px;
+}
+.cop-year__team {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	background: var(--surface-card);
+	border: 1px solid var(--border-subtle);
+	border-top: 3px solid var(--gold-500);
+	padding: 16px 18px 18px;
+}
+.cop-year__team-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 10px;
+}
+.cop-year__team-name {
+	font-family: var(--font-display);
+	font-size: 15.5px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.01em;
+	color: var(--text-primary);
+}
+.cop-year__team-record {
+	flex: 0 0 auto;
+	font-family: var(--font-mono);
+	font-size: 13px;
+	color: var(--gold-400);
+}
+.cop-year__team-city {
+	font-size: 12.5px;
+	color: var(--text-muted);
+}
+.cop-year__team-note {
+	margin-top: 4px;
+	font-size: 13px;
+	line-height: 1.45;
+	color: var(--text-secondary);
+}
+
 @media (max-width: 700px) {
-	.cop-recruits__teams {
+	.cop-recruits__teams,
+	.cop-year__teams {
 		grid-template-columns: 1fr;
 	}
 	.cop-commitments__table {

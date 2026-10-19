@@ -9,7 +9,13 @@ function cop_register_taxonomies() {
 		'public'       => true,
 		'show_in_rest' => true,
 		'hierarchical' => false,
-		'rewrite'      => array( 'slug' => 'year' ),
+		// Was 'year' — collided with the real /year/2025/ "Past Results" page
+		// (patterns/page-year-2025.php): WP's taxonomy rewrite rule for a
+		// term archive under that base matched first and 404'd, since no
+		// cop_year term with slug "2025" exists (this taxonomy is only ever
+		// used for internal tax_query filtering — its own archive URL isn't
+		// linked anywhere in the theme, confirmed by grep before renaming).
+		'rewrite'      => array( 'slug' => 'tournament-year' ),
 	) );
 
 	register_taxonomy( 'cop_series', array( 'cop_team', 'cop_game' ), array(
@@ -35,6 +41,18 @@ function cop_register_taxonomies() {
 		'hierarchical' => false,
 		'rewrite'      => array( 'slug' => 'sponsor-tier' ),
 	) );
+
+	// The /year/2025/ "Past Results" page (patterns/page-year-2025.php, a
+	// child of the "Year" page) needs an explicit top-priority rewrite
+	// rule: WordPress's default page routing treats a purely-numeric
+	// trailing path segment as `?page=N` pagination of the parent page,
+	// not as a literal child-page slug, and 301-redirects it away —
+	// confirmed by testing (get_page_by_path alone 301'd to /year/).
+	// Pinning it straight to this page's ID sidesteps that ambiguity.
+	$cop_year_2025_page = get_page_by_path( 'year/2025' );
+	if ( $cop_year_2025_page ) {
+		add_rewrite_rule( '^year/2025/?$', 'index.php?page_id=' . $cop_year_2025_page->ID, 'top' );
+	}
 }
 
 /**

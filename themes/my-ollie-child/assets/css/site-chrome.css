@@ -614,7 +614,8 @@
 .cop-page--premiere,
 .cop-page--recruits,
 .cop-page--commitments,
-.cop-page--watch {
+.cop-page--watch,
+.cop-page--year-2025 {
 	padding: 0 !important;
 }
 
