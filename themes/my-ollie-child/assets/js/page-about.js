@@ -2,25 +2,46 @@
 	var tabs   = document.querySelectorAll( '.cop-about-tab' );
 	var panels = document.querySelectorAll( '.cop-about-panel' );
 
+	if ( ! tabs.length ) {
+		return;
+	}
+
+	function activateTab( key ) {
+		var found = false;
+		tabs.forEach( function ( t ) {
+			if ( t.dataset.tab === key ) { found = true; }
+		} );
+		if ( ! found ) {
+			return;
+		}
+
+		tabs.forEach( function ( t ) {
+			var on = t.dataset.tab === key;
+			t.classList.toggle( 'cop-about-tab--active', on );
+			t.setAttribute( 'aria-selected', on ? 'true' : 'false' );
+		} );
+
+		panels.forEach( function ( p ) {
+			if ( p.dataset.tab === key ) {
+				p.removeAttribute( 'hidden' );
+			} else {
+				p.setAttribute( 'hidden', '' );
+			}
+		} );
+	}
+
 	tabs.forEach( function ( tab ) {
 		tab.addEventListener( 'click', function () {
-			var key = tab.dataset.tab;
-
-			tabs.forEach( function ( t ) {
-				var on = t.dataset.tab === key;
-				t.classList.toggle( 'cop-about-tab--active', on );
-				t.setAttribute( 'aria-selected', on ? 'true' : 'false' );
-			} );
-
-			panels.forEach( function ( p ) {
-				if ( p.dataset.tab === key ) {
-					p.removeAttribute( 'hidden' );
-				} else {
-					p.setAttribute( 'hidden', '' );
-				}
-			} );
+			activateTab( tab.dataset.tab );
+			history.replaceState( null, '', '#' + tab.dataset.tab );
 		} );
 	} );
+
+	// Deep-linking: /about/#alumni (the "Where are they now" nav item)
+	// lands straight on that tab instead of the History default.
+	if ( window.location.hash ) {
+		activateTab( window.location.hash.slice( 1 ) );
+	}
 
 	var search = document.querySelector( '.cop-alumni-search__input' );
 	if ( search ) {

@@ -143,7 +143,7 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Cade Cunningham', 'Joel Emb
 				<span class="cop-about-num__note">Most all-time — 2012, '13, '16, '19, '21, '23.</span>
 			</div>
 			<div class="cop-about-num">
-				<span class="cop-about-num__big"><?php echo esc_html( preg_replace( '/[^0-9A-Za-z]/', '', $cop_milestone ) ); ?></span>
+				<span class="cop-about-num__big"><?php echo esc_html( preg_replace( '/[^0-9A-Za-z ]/', '', $cop_milestone ) ); ?></span>
 				<span class="cop-about-num__label">Annual tournament in 2026</span>
 				<span class="cop-about-num__note">First played in 1973; the 2020 Classic was canceled.</span>
 			</div>
