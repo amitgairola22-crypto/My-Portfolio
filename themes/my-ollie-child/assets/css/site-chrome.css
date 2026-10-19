@@ -188,7 +188,7 @@
 .cop-header .cop-nav .wp-block-navigation__container {
 	display: flex;
 	align-items: center;
-	gap: 22px;
+	gap: 18px;
 	justify-content: flex-end;
 }
 .cop-header .cop-nav .wp-block-navigation-item {
@@ -205,9 +205,9 @@
 	border-bottom: 2px solid transparent;
 	color: var(--text-secondary);
 	font-family: var(--font-body);
-	font-size: 15px;
+	font-size: 14px;
 	font-weight: 600;
-	letter-spacing: 0.06em;
+	letter-spacing: 0.05em;
 	text-transform: uppercase;
 	text-decoration: none;
 	transition: var(--transition-control);
@@ -264,7 +264,7 @@
 	border-bottom: none;
 	border-radius: var(--radius-xs);
 	color: var(--text-secondary);
-	font-size: 13.5px;
+	font-size: 14px;
 	text-decoration: none;
 	white-space: nowrap;
 }
