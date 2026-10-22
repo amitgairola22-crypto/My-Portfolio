@@ -859,6 +859,19 @@
 	.cop-team-detail__player-row { flex-direction: column; gap: 4px; }
 }
 
+/* ===== Google Maps embed (Visit > Directions page) ===== */
+
+.cop-map-embed {
+	max-width: 100%;
+	margin-top: 24px;
+}
+.cop-map-embed iframe {
+	width: 100%;
+	max-width: 600px;
+	height: 450px;
+	border: 0;
+}
+
 /* ===== Responsive ===== */
 
 @media (max-width: 782px) {

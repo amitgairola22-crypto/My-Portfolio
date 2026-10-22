@@ -7,7 +7,6 @@ require_once get_stylesheet_directory() . '/inc/block-styles.php';
 require_once get_stylesheet_directory() . '/inc/template-tags.php';
 require_once get_stylesheet_directory() . '/inc/blocks.php';
 require_once get_stylesheet_directory() . '/inc/homepage-switch.php';
-require_once get_stylesheet_directory() . '/inc/migrate-2026-fix-news-titles.php';
 
 // The imported 2015-2021 News archive (122 real posts from the client's
 // old blog) has old social-media/video links scattered through it — any
