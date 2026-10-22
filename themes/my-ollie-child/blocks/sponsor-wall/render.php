@@ -23,7 +23,7 @@ $cop_supporting = get_posts( array(
 	) ),
 ) );
 ?>
-<section class="cop-wall">
+<section class="cop-wall" id="sponsors">
 	<div class="cop-wall__container">
 		<?php
 		cop_section_header( array(

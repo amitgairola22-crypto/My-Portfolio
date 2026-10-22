@@ -47,6 +47,18 @@
 	margin-top: 0;
 }
 
+.cop-about-contact__container {
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 0 var(--gutter-desktop) 64px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+.cop-about-contact__container .cop-about-cta {
+	margin-top: 0;
+}
+
 /* By the numbers */
 .cop-about-nums {
 	display: grid;

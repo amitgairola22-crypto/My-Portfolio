@@ -237,3 +237,18 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Cade Cunningham', 'Joel Emb
 
 	</div>
 </section>
+
+<section class="cop-about-contact">
+	<div class="cop-about-contact__container">
+
+		<div class="cop-about-cta" id="media">
+			<?php echo cop_icon( 'mail', 20, 'cop-about-cta__icon' ); ?>
+			<div class="cop-about-cta__text">
+				<span class="cop-about-cta__title">Media inquiries</span>
+				<span class="cop-about-cta__note">For press credentials, interviews and media requests, contact Donnie.</span>
+			</div>
+			<a class="cop-btn-secondary" href="mailto:donnie@cityofpalmsclassic.com">donnie@cityofpalmsclassic.com</a>
+		</div>
+
+	</div>
+</section>

@@ -17,7 +17,10 @@
  * a screenshot. The prototype's own footer links are all href="#" (it's a
  * single-bundle demo); below they point at the real destinations this build
  * already has — that's the one deliberate deviation, visual markup is exact.
- * Social icons are Lucide (ISC); see assets/icons/LICENSE.txt.
+ * Social icons are Lucide (ISC); see assets/icons/LICENSE.txt. Social URLs
+ * (2026-10-22) are the real profiles, fetched directly from the client's
+ * live site footer (cityofpalmsclassic.com/news/) — previously href="#"
+ * placeholders since no real URLs existed anywhere in the handoff docs.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -41,21 +44,26 @@ $cop_columns = array(
 			array( 'label' => __( '2026 teams', 'my-ollie-child' ), 'href' => '/teams/' ),
 			array( 'label' => __( 'Commitments', 'my-ollie-child' ), 'href' => '/recruits/commitments/' ),
 			array( 'label' => __( 'Rosters', 'my-ollie-child' ), 'href' => '/teams/' ),
-			array( 'label' => __( 'Records', 'my-ollie-child' ), 'href' => '/alumni/' ),
+			array( 'label' => __( 'Records', 'my-ollie-child' ), 'href' => '/about/#alumni' ),
 		),
 	),
 	array(
 		'heading' => __( 'About', 'my-ollie-child' ),
 		'links'   => array(
 			array( 'label' => __( 'History', 'my-ollie-child' ), 'href' => '/about/' ),
-			array( 'label' => __( 'Sponsors', 'my-ollie-child' ), 'href' => '/about/#sponsors' ),
+			array( 'label' => __( 'Sponsors', 'my-ollie-child' ), 'href' => '/#sponsors' ),
 			array( 'label' => __( 'Media inquiries', 'my-ollie-child' ), 'href' => '/about/#media' ),
 			array( 'label' => __( 'Volunteer', 'my-ollie-child' ), 'href' => '/about/#volunteer' ),
 		),
 	),
 );
 
-$cop_social = array( 'facebook', 'instagram', 'twitter', 'youtube' );
+$cop_social = array(
+	'facebook'  => 'https://www.facebook.com/cityofpalmsclassicbasketballtournament',
+	'instagram' => 'https://www.instagram.com/cityofpalmsclassic/',
+	'twitter'   => 'https://twitter.com/CityOfPalmsBKB',
+	'youtube'   => 'https://www.youtube.com/user/cityofpalmsbkb/videos',
+);
 ?>
 <!-- Plain wp:html, not wp:group — see patterns/header.php for why (this
 markup can't round-trip through a Group block's attributes, so a wp:group
@@ -91,7 +99,7 @@ dynamic blocks in here, so unlike the header this doesn't need splitting. -->
 		<div class="cop-footer-legal">
 			<span class="cop-footer-copyright"><?php echo esc_html( sprintf( __( '© %s City of Palms Classic. All rights reserved.', 'my-ollie-child' ), gmdate( 'Y' ) ) ); ?></span>
 			<span class="cop-footer-social">
-				<?php foreach ( $cop_social as $cop_service ) :
+				<?php foreach ( $cop_social as $cop_service => $cop_social_url ) :
 					$cop_icon_file = get_stylesheet_directory() . '/assets/icons/' . $cop_service . '.svg';
 					if ( ! file_exists( $cop_icon_file ) ) {
 						continue;
@@ -101,7 +109,7 @@ dynamic blocks in here, so unlike the header this doesn't need splitting. -->
 					$cop_svg = preg_replace( '/width="24"/', 'width="16"', $cop_svg, 1 );
 					$cop_svg = preg_replace( '/height="24"/', 'height="16"', $cop_svg, 1 );
 					?>
-					<a href="#" aria-label="<?php echo esc_attr( ucfirst( $cop_service ) ); ?>" target="_blank" rel="noopener noreferrer"><?php echo $cop_svg; // phpcs:ignore -- static trusted SVG ?></a>
+					<a href="<?php echo esc_url( $cop_social_url ); ?>" aria-label="<?php echo esc_attr( ucfirst( $cop_service ) ); ?>" target="_blank" rel="noopener noreferrer"><?php echo $cop_svg; // phpcs:ignore -- static trusted SVG ?></a>
 				<?php endforeach; ?>
 			</span>
 		</div>
