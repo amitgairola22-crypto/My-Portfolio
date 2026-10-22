@@ -188,7 +188,7 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Cade Cunningham', 'Joel Emb
 				<span class="cop-about-cta__title">The full alumni archive</span>
 				<span class="cop-about-cta__note">All-tournament teams, retired numbers and the complete NBA draft list are being verified for the Alumni &amp; Legacy page.</span>
 			</div>
-			<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/alumni/' ) ); ?>">Alumni &amp; Legacy <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
+			<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/about/#alumni' ) ); ?>">Alumni &amp; Legacy <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
 		</div>
 
 		</div>
