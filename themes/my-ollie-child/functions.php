@@ -7,6 +7,19 @@ require_once get_stylesheet_directory() . '/inc/block-styles.php';
 require_once get_stylesheet_directory() . '/inc/template-tags.php';
 require_once get_stylesheet_directory() . '/inc/blocks.php';
 require_once get_stylesheet_directory() . '/inc/homepage-switch.php';
+require_once get_stylesheet_directory() . '/inc/migrate-2026-bracket-fix.php';
+
+// The imported 2015-2021 News archive (122 real posts from the client's
+// old blog) has old social-media/video links scattered through it — any
+// that are now dead or slow would otherwise let WordPress's oEmbed
+// discovery hang the whole page render up to PHP's max_execution_time
+// (confirmed: hit exactly this, a 120s fatal error, loading one such
+// post locally on 2026-10-19). Capping the HTTP timeout here makes a
+// dead embed fail fast instead.
+add_filter( 'oembed_remote_get_args', function ( $args ) {
+	$args['timeout'] = 5;
+	return $args;
+} );
 
 add_action( 'wp_enqueue_scripts', 'cop_enqueue_tokens', 5 );
 function cop_enqueue_tokens() {
@@ -57,6 +70,13 @@ function cop_enqueue_tokens() {
 		get_stylesheet_directory_uri() . '/assets/css/page-recruits.css',
 		array( 'cop-tokens', 'cop-homepage' ),
 		filemtime( get_stylesheet_directory() . '/assets/css/page-recruits.css' )
+	);
+
+	wp_enqueue_style(
+		'cop-page-news',
+		get_stylesheet_directory_uri() . '/assets/css/page-news.css',
+		array( 'cop-tokens' ),
+		filemtime( get_stylesheet_directory() . '/assets/css/page-news.css' )
 	);
 
 	wp_enqueue_script(

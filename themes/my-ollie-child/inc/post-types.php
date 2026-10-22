@@ -101,4 +101,18 @@ function cop_register_post_types() {
 		'supports'     => array( 'title', 'thumbnail' ),
 		'menu_icon'    => 'dashicons-awards',
 	) );
+
+	// /news/ (patterns-free: a plain page using templates/page-news.html +
+	// blocks/news-index, NOT WordPress's native "posts page" mechanism —
+	// that requires show_on_front='page' + a real page_on_front, and this
+	// project's actual homepage is a virtual front-page.html template with
+	// no corresponding Page row, so there's no valid page_on_front to set.
+	// Pagination therefore needs its own explicit rule, same technique as
+	// the /year/2025/ fix in inc/taxonomies.php: pin straight to the News
+	// page's ID rather than relying on WP to infer it.
+	$cop_news_page = get_page_by_path( 'news' );
+	if ( $cop_news_page ) {
+		add_rewrite_rule( '^news/page/([0-9]+)/?$', 'index.php?page_id=' . $cop_news_page->ID . '&paged=$matches[1]', 'top' );
+		add_rewrite_rule( '^news/?$', 'index.php?page_id=' . $cop_news_page->ID, 'top' );
+	}
 }

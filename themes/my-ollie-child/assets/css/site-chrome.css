@@ -634,7 +634,9 @@
 .cop-page--recruits,
 .cop-page--commitments,
 .cop-page--watch,
-.cop-page--year-2025 {
+.cop-page--year-2025,
+.cop-page--news,
+.cop-page--news-single {
 	padding: 0 !important;
 }
 
