@@ -68,10 +68,9 @@
 	transform: scale(1.03);
 }
 .cop-news-card__image--fallback {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	color: var(--border-default);
+	object-fit: contain;
+	padding: 16%;
+	background: var(--surface-inset);
 }
 .cop-news-card__body {
 	display: flex;
