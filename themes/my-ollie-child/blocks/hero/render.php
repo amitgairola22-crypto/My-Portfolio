@@ -28,6 +28,16 @@
  * result (both schools ARE real 2025 Traditional Bracket participants
  * per that PDF, just not the confirmed champion/score). See
  * [[reference_real_site]].
+ *
+ * Panel content now reads from cop_2025_championship() (inc/template-tags.php),
+ * 2026-10-24 — same result, same fallback text, but editable in wp-admin
+ * instead of hardcoded here. Fields live on Site Settings → Last Year tab
+ * (not the `/year/2025/` page — tried that first, but moved per user
+ * decision since this data never actually renders on that page itself,
+ * only here and on the homepage's Last Year's Championship card; Site
+ * Settings is also where that card's own rankings/leaders sidebar fields
+ * already live, so one screen covers the whole section now). See
+ * blocks/last-year-championship/render.php, which reads the same fields.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -140,13 +150,14 @@ $cop_milestone_years = preg_match( '/\d+/', $cop_milestone, $m ) ? $m[0] . ' yea
 				</div>
 			</div>
 
+			<?php $cop_y25 = cop_2025_championship(); ?>
 			<aside class="cop-hero__panel">
 				<div class="cop-hero__panel-eyebrow">Defending champion · 2025</div>
 				<div class="cop-hero__panel-body">
 					<?php echo cop_icon( 'trophy', 30 ); // phpcs:ignore ?>
 					<div class="cop-hero__panel-text">
-						<span class="cop-hero__panel-team">Paul VI Catholic HS (Va.)</span>
-						<span class="cop-hero__panel-note">Beat Stepinac 57–53 in the final</span>
+						<span class="cop-hero__panel-team"><?php echo esc_html( $cop_y25['y25_champion_name'] ); ?></span>
+						<span class="cop-hero__panel-note">Beat <?php echo esc_html( $cop_y25['y25_runner_up_short_name'] ); ?> <?php echo esc_html( $cop_y25['y25_champion_score'] ); ?>&ndash;<?php echo esc_html( $cop_y25['y25_runner_up_score'] ); ?> in the final</span>
 					</div>
 				</div>
 				<div class="cop-hero__panel-actions">

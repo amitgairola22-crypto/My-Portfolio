@@ -1,6 +1,37 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Keep the "2025" child-of-"Year" page's slug literally "2025" forever,
+ * not just at creation. Found and fixed 2026-10-24: WordPress's
+ * uniqueness check (`wp_unique_post_slug()`) runs on *every* save through
+ * wp-admin, not only when a post is first created — and it always
+ * auto-suffixes a purely-numeric page slug (to '2025-2') to avoid
+ * ambiguity with `?page_id=N`/`?p=N` query vars, regardless of whether
+ * the "conflict" is the post itself being re-saved. The original
+ * migration script (now deleted, see [[project_build_status]]) only
+ * forced the slug once via a direct $wpdb update right after insert —
+ * that held until the very first time anyone edited the page in the
+ * block editor and clicked Save, which silently reverted it to '2025-2'.
+ * That broke every `get_page_by_path('year/2025')` lookup in the theme
+ * (this file's own custom rewrite-rule registration below, plus
+ * cop_2025_championship() in inc/template-tags.php) — the page kept
+ * rendering fine regardless, only because of the *already-cached*
+ * rewrite rule routing directly by page_id, which doesn't care about the
+ * current slug at all. Identified by parent+slug rather than a hardcoded
+ * post ID, so this works the same on production (a different ID there)
+ * without edits.
+ */
+add_filter( 'wp_unique_post_slug', function ( $slug, $post_ID, $post_status, $post_type, $post_parent, $original_slug ) {
+	if ( 'page' === $post_type && '2025' === $original_slug ) {
+		$parent_slug = $post_parent ? get_post_field( 'post_name', $post_parent ) : '';
+		if ( 'year' === $parent_slug ) {
+			return '2025';
+		}
+	}
+	return $slug;
+}, 10, 6 );
+
 add_action( 'init', 'cop_register_taxonomies' );
 function cop_register_taxonomies() {
 

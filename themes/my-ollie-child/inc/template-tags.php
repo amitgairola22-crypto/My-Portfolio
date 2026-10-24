@@ -346,3 +346,56 @@ function cop_tag( $label, $icon = '', $tone = 'neutral' ) {
 	</span>
 	<?php
 }
+
+/**
+ * The 2025 City of Palms Championship result — one place both
+ * blocks/hero/render.php's "Defending champion" panel and
+ * blocks/last-year-championship/render.php's championship card read from,
+ * instead of each hardcoding the same text separately (which is how this
+ * started: the exact same "Paul VI Catholic HS (Va.) beat Archbishop
+ * Stepinac HS (N.Y.), 57–53" text lived duplicated in both files with no
+ * edit path at all).
+ *
+ * Fields live on Site Settings → Last Year tab (group_cop_settings.json,
+ * `y25_*` field names), alongside the rankings/leaders fields for the
+ * same homepage section. Originally put on the `/year/2025/` page's own
+ * edit screen instead — moved here 2026-10-24 per user decision: this
+ * data only ever renders on the homepage, never on that page itself, so
+ * Site Settings is both more consistent (same screen as its sidebar
+ * neighbors) and more discoverable than a page that doesn't actually show
+ * it. (That page-level version also inadvertently exposed a real bug,
+ * since fixed and left in place as a safeguard — see
+ * [[project_build_status]]: wp_unique_post_slug() breaks the `/year/2025/`
+ * page's slug on every wp-admin save, not just at creation.)
+ *
+ * Request-scoped cache — this gets called from two different blocks on
+ * the same homepage render.
+ */
+function cop_2025_championship() {
+	static $result = null;
+	if ( null !== $result ) {
+		return $result;
+	}
+
+	$defaults = array(
+		'y25_game_number'          => 37,
+		'y25_game_date_label'      => 'Day 6, Tuesday, Dec 23',
+		'y25_broadcast'            => 'ESPN2',
+		'y25_champion_name'        => 'Paul VI Catholic HS (Va.)',
+		'y25_champion_monogram'    => 'PV',
+		'y25_champion_city'        => 'Chantilly, Va.',
+		'y25_champion_score'       => 57,
+		'y25_runner_up_name'       => 'Archbishop Stepinac HS (N.Y.)',
+		'y25_runner_up_monogram'   => 'AS',
+		'y25_runner_up_city'       => 'White Plains, N.Y.',
+		'y25_runner_up_score'      => 53,
+		'y25_runner_up_short_name' => 'Stepinac',
+	);
+
+	$result = array();
+	foreach ( $defaults as $key => $fallback ) {
+		$value = get_field( $key, 'option' );
+		$result[ $key ] = ( $value !== null && $value !== '' ) ? $value : $fallback;
+	}
+	return $result;
+}

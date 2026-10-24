@@ -22,7 +22,18 @@
  *
  * There is no 2025 `cop_game` post in this project's database (only 2026
  * is seeded), so — unlike every other game card on this site — this one
- * is necessarily static markup, not a cop/game-card reading real data.
+ * is necessarily hand-built markup, not a cop/game-card reading a real
+ * post. It's no longer hardcoded text, though: as of 2026-10-24 it reads
+ * `cop_2025_championship()` (inc/template-tags.php), which pulls from ACF
+ * fields (`y25_*`) on Site Settings → Last Year tab — same fields
+ * blocks/hero/render.php's "Defending champion" panel now reads too, so
+ * there's one edit location instead of two duplicated hardcoded copies.
+ * (Briefly lived on the `/year/2025/` page's own edit screen instead —
+ * moved here same day, since this data never actually renders on that
+ * page, only on the homepage, same as this section's own rankings/leaders
+ * sidebar fields below.) The literal text is unchanged (it's the ACF
+ * fields' default/fallback value), so nothing visibly changed — only
+ * where it's editable did.
  *
  * The sidebar's first two cards (national rankings + per-player game
  * leaders) are a designed "not yet available" placeholder, not fabricated
@@ -155,11 +166,12 @@ if ( ! $cop_ly_leaders ) {
 		array( 'player' => 'Jeremiah Hammond', 'pts' => 11, 'reb' => 2 ),
 	);
 }
+$cop_y25 = cop_2025_championship();
 ?>
 <section class="cop-last-champ">
 	<div class="cop-last-champ__container">
 		<?php cop_section_header( array(
-			'eyebrow'      => '2025 Final · Day 6, Tuesday, Dec 23',
+			'eyebrow'      => '2025 Final · ' . $cop_y25['y25_game_date_label'],
 			'icon'         => 'trophy',
 			'title'        => "Last Year's Championship",
 			'action_label' => '2025 Results',
@@ -172,27 +184,27 @@ if ( ! $cop_ly_leaders ) {
 				<div class="cop-last-champ__tags">
 					<?php
 					cop_tag( 'City of Palms Championship', '', 'gold' );
-					cop_tag( 'Game 37' );
-					cop_tag( 'ESPN2', 'tv', 'broadcast' );
+					cop_tag( 'Game ' . $cop_y25['y25_game_number'] );
+					cop_tag( $cop_y25['y25_broadcast'], 'tv', 'broadcast' );
 					?>
 					<span class="cop-last-champ__status"><?php echo cop_icon( 'flag', 12 ); ?> Final</span>
 				</div>
 
 				<div class="cop-last-champ__team">
-					<span class="cop-last-champ__team-logo">AS</span>
+					<span class="cop-last-champ__team-logo"><?php echo esc_html( $cop_y25['y25_runner_up_monogram'] ); ?></span>
 					<span class="cop-last-champ__team-info">
-						<span class="cop-last-champ__team-name">Archbishop Stepinac HS (N.Y.)</span>
-						<span class="cop-last-champ__team-city">White Plains, N.Y.</span>
+						<span class="cop-last-champ__team-name"><?php echo esc_html( $cop_y25['y25_runner_up_name'] ); ?></span>
+						<span class="cop-last-champ__team-city"><?php echo esc_html( $cop_y25['y25_runner_up_city'] ); ?></span>
 					</span>
-					<span class="cop-last-champ__team-score">53</span>
+					<span class="cop-last-champ__team-score"><?php echo esc_html( $cop_y25['y25_runner_up_score'] ); ?></span>
 				</div>
 				<div class="cop-last-champ__team cop-last-champ__team--winner">
-					<span class="cop-last-champ__team-logo">PV</span>
+					<span class="cop-last-champ__team-logo"><?php echo esc_html( $cop_y25['y25_champion_monogram'] ); ?></span>
 					<span class="cop-last-champ__team-info">
-						<span class="cop-last-champ__team-name">Paul VI Catholic HS (Va.)</span>
-						<span class="cop-last-champ__team-city">Chantilly, Va.</span>
+						<span class="cop-last-champ__team-name"><?php echo esc_html( $cop_y25['y25_champion_name'] ); ?></span>
+						<span class="cop-last-champ__team-city"><?php echo esc_html( $cop_y25['y25_champion_city'] ); ?></span>
 					</span>
-					<span class="cop-last-champ__team-score">57</span>
+					<span class="cop-last-champ__team-score"><?php echo esc_html( $cop_y25['y25_champion_score'] ); ?></span>
 				</div>
 
 				<div class="cop-last-champ__footer">

@@ -643,6 +643,203 @@
             "endpoint": 0
         },
         {
+            "key": "field_y25_intro",
+            "label": "",
+            "name": "",
+            "type": "message",
+            "message": "Feeds BOTH the homepage hero's \"Defending champion\" panel and the in-tournament homepage's \"Last Year's Championship\" card — one place to edit this result instead of two. Lives here (not on the /year/2025/ page) because neither place it's actually used is that page itself — it only renders on the homepage, same as the rankings/leaders fields below.",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            }
+        },
+        {
+            "key": "field_y25_game_number",
+            "label": "Championship — game number",
+            "name": "y25_game_number",
+            "type": "number",
+            "instructions": "The City of Palms Classic's own game number for the championship.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 37
+        },
+        {
+            "key": "field_y25_date_label",
+            "label": "Championship — date label",
+            "name": "y25_game_date_label",
+            "type": "text",
+            "instructions": "e.g. \"Day 6, Tuesday, Dec 23\".",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Day 6, Tuesday, Dec 23"
+        },
+        {
+            "key": "field_y25_broadcast",
+            "label": "Championship — broadcast",
+            "name": "y25_broadcast",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "35",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "ESPN2"
+        },
+        {
+            "key": "field_y25_champion_name",
+            "label": "Champion — full name",
+            "name": "y25_champion_name",
+            "type": "text",
+            "instructions": "e.g. \"Paul VI Catholic HS (Va.)\".",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Paul VI Catholic HS (Va.)"
+        },
+        {
+            "key": "field_y25_champion_monogram",
+            "label": "Champion — monogram",
+            "name": "y25_champion_monogram",
+            "type": "text",
+            "instructions": "2-letter logo-tile initials.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "20",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "PV",
+            "maxlength": 3
+        },
+        {
+            "key": "field_y25_champion_city",
+            "label": "Champion — city",
+            "name": "y25_champion_city",
+            "type": "text",
+            "instructions": "e.g. \"Chantilly, Va.\".",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Chantilly, Va."
+        },
+        {
+            "key": "field_y25_champion_score",
+            "label": "Champion — score",
+            "name": "y25_champion_score",
+            "type": "number",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "15",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 57
+        },
+        {
+            "key": "field_y25_runnerup_name",
+            "label": "Runner-up — full name",
+            "name": "y25_runner_up_name",
+            "type": "text",
+            "instructions": "e.g. \"Archbishop Stepinac HS (N.Y.)\".",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "40",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Archbishop Stepinac HS (N.Y.)"
+        },
+        {
+            "key": "field_y25_runnerup_monogram",
+            "label": "Runner-up — monogram",
+            "name": "y25_runner_up_monogram",
+            "type": "text",
+            "instructions": "2-letter logo-tile initials.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "20",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "AS",
+            "maxlength": 3
+        },
+        {
+            "key": "field_y25_runnerup_city",
+            "label": "Runner-up — city",
+            "name": "y25_runner_up_city",
+            "type": "text",
+            "instructions": "e.g. \"White Plains, N.Y.\".",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "White Plains, N.Y."
+        },
+        {
+            "key": "field_y25_runnerup_score",
+            "label": "Runner-up — score",
+            "name": "y25_runner_up_score",
+            "type": "number",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "15",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 53
+        },
+        {
+            "key": "field_y25_runnerup_short",
+            "label": "Runner-up — short name",
+            "name": "y25_runner_up_short_name",
+            "type": "text",
+            "instructions": "Used in the hero panel's one-line summary (\"Beat [this] 57–53 in the final\"). e.g. \"Stepinac\".",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Stepinac"
+        },
+        {
             "key": "field_last_year_rankings",
             "label": "Final rankings (homepage sidebar)",
             "name": "last_year_rankings",
