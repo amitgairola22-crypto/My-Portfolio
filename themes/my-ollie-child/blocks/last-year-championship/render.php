@@ -223,6 +223,7 @@ if ( ! $cop_ly_leaders ) {
 						'level'        => 3,
 						'action_label' => 'All teams',
 						'action_href'  => home_url( '/year/2025/' ),
+						'action_icon'  => '', // matches the prototype's own "All teams" call, which passes no iconRight — saves real width on this narrow sidebar, see cop_section_header()'s doc comment.
 					) ); ?>
 					<div class="cop-last-champ__box">
 						<?php foreach ( $cop_ly_rankings as $cop_rank ) : ?>

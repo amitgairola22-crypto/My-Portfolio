@@ -166,6 +166,15 @@ function cop_icon( $name, $size = 16, $class = '' ) {
 /**
  * The chyron section header used by every homepage section: eyebrow (with
  * optional icon), title, and an optional action link on the right.
+ *
+ * Pass `action_icon => ''` to render the action link as plain text with no
+ * trailing chevron — matches the decompiled SectionHeader.jsx call sites
+ * that pass no `iconRight` at all (e.g. HomeScreen.jsx's "All teams"
+ * action, vs. "2025 results" which does have one). Not just cosmetic: in
+ * a narrow container the icon (14px + 6px gap) is real width taken from
+ * the title/eyebrow's available space on the same flex row, which is what
+ * caused the sidebar's "2025 Final rankings" / "Last Year's Ranked Teams"
+ * to wrap more than the prototype (2026-10-24 fix).
  */
 function cop_section_header( $args ) {
 	$args = wp_parse_args( $args, array(
@@ -193,7 +202,7 @@ function cop_section_header( $args ) {
 		<?php if ( $args['action_label'] && $args['action_href'] ) : ?>
 			<a class="cop-btn-ghost cop-section-header__action" href="<?php echo esc_url( $args['action_href'] ); ?>">
 				<?php echo esc_html( $args['action_label'] ); ?>
-				<?php echo cop_icon( $args['action_icon'], 14 ); // phpcs:ignore ?>
+				<?php if ( $args['action_icon'] ) echo cop_icon( $args['action_icon'], 14 ); // phpcs:ignore ?>
 			</a>
 		<?php endif; ?>
 	</div>
