@@ -14,8 +14,23 @@
  * (HomeHero → ScoreTicker → FieldFormat → results content — confirmed by
  * opening handoff/06-standalone/01 Desktop Site.html directly, not just
  * reading HomeScreen.jsx's own source, which doesn't include HomeHero):
- * Hero, ScoreStrip, FieldFormat, FeaturedGame, ScheduleTable,
- * LastYearChampionship, PathToTitle.
+ * Hero, ScoreStrip, FieldFormat, LastYearChampionship, FeaturedGame,
+ * ScheduleTable, PathToTitle.
+ *
+ * Order corrected 2026-10-24 — user caught that the sidebar (paired with
+ * LastYearChampionship) was sitting two sections lower than the
+ * prototype's real position. HomeScreen.jsx's actual composed order is
+ * ScoreTicker → FieldFormat → [championship card + sidebar] → Path to the
+ * Title — nothing sits between FieldFormat and the sidebar section there.
+ * FeaturedGame and ScheduleTable are both real-data additions this build
+ * has that the prototype doesn't (per the 2026-10-24 AskUserQuestion:
+ * kept as separate sections / full-width rather than merged into the
+ * prototype's single demo card or squeezed into its narrow nested
+ * layout) — previously placed directly after FieldFormat, which is what
+ * pushed the sidebar down to the build's 5th section instead of the
+ * prototype's 3rd. Moved LastYearChampionship immediately after
+ * FieldFormat to match that adjacency; FeaturedGame and ScheduleTable now
+ * follow it instead of preceding it.
  *
  * ScoreStrip placement corrected 2026-10-24: an earlier session (2026-10-09)
  * had it rendered globally, above the header on every page, via a
@@ -54,10 +69,10 @@ defined( 'ABSPATH' ) || exit;
 
 <!-- wp:cop/field-format /-->
 
+<!-- wp:cop/last-year-championship /-->
+
 <!-- wp:cop/featured-game /-->
 
 <!-- wp:cop/schedule-table /-->
-
-<!-- wp:cop/last-year-championship /-->
 
 <!-- wp:cop/path-to-title /-->
