@@ -47,6 +47,16 @@
 	line-height: var(--lh-display-lg);
 	margin: 0;
 	overflow-wrap: anywhere;
+	/* Explicit, not inherited — added 2026-10-24. Headings otherwise
+	   inherit `color` from theme.json's top-level `styles.color.text`
+	   (a WP preset var, not one of this project's own `--text-*` tokens),
+	   set once on <body> and never theme-aware. That's invisible in the
+	   normal dark page (the preset happens to match --text-primary's dark
+	   value) but broke silently white-on-cream when this title started
+	   being used inside a data-theme="light" context (the sidebar boxes
+	   below) — found via this user's pixel-match report, confirmed via
+	   getComputedStyle showing color:white on a light card. */
+	color: var(--text-primary);
 }
 .cop-section-header__action {
 	flex: 0 0 auto;
@@ -1853,93 +1863,150 @@
 	color: var(--gold-400);
 	text-decoration: none;
 }
-/* Sticky, added 2026-10-24 — matches the decompiled aside's own
-   `position: "sticky", top: 128` (tournament-645fd72d.js). Also tightens
-   the visual gap the user flagged after FeaturedGame was removed from
-   between this section and ScheduleTable: the left column here is just
-   one championship card (short) while this sidebar is 3 cards (tall), so
-   without sticky the row's height — and the blank space under the short
-   column — was dictated entirely by the sidebar. top:96px clears this
-   theme's actual sticky header height, not copied from the prototype's
-   own (different) header height. Turned back to position:static below
-   1100px, where the sidebar drops to a full-width row under the card and
-   sticky no longer makes sense. */
+/* Sidebar rebuilt 2026-10-24 to match the prototype's real measured DOM
+   (getComputedStyle against the live handoff/06-standalone prototype, not
+   just the decompiled inline-style source — theme.json/global CSS still
+   cascades on top of those). The aside itself gets `data-theme="light"`
+   — literally what the prototype's own aside has — so every token this
+   section's children already use (`--surface-card`, `--border-subtle`,
+   `--text-primary`, `--text-accent`, etc., all already defined per-theme
+   in tokens.css) resolves to the correct light-on-dark values
+   automatically. No bespoke color values needed here anymore. */
 .cop-last-champ__sidebar {
-	flex: 0 0 300px;
+	flex: 0 0 340px;
 	display: flex;
 	flex-direction: column;
-	gap: 16px;
+	gap: 28px;
 	position: sticky;
 	top: 96px;
 	align-self: flex-start;
-}
-/* Deliberately a light "paper" card on the dark page — matches the
-   prototype's own sidebar treatment exactly (confirmed via devtools
-   against the live prototype: background rgb(244,241,235) = this
-   project's own --n-100, border rgba(11,10,8,.10), primary text
-   rgb(23,20,16) = --n-950, secondary text rgb(111,103,90) = --n-500 —
-   the project's existing light-theme token values, just applied inline
-   to this one component rather than a site-wide light-mode toggle). */
-.cop-last-champ__placeholder {
-	display: flex;
-	flex-direction: column;
-	gap: 6px;
-	padding: 24px;
 	background: var(--n-100);
 	border: 1px solid rgba(11, 10, 8, 0.1);
+	padding: 24px;
+	box-sizing: border-box;
 }
-.cop-last-champ__placeholder-icon {
-	color: var(--n-500);
-	margin-bottom: 4px;
+.cop-last-champ__group .cop-section-header {
+	margin-bottom: 16px;
 }
-.cop-last-champ__placeholder-eyebrow {
-	font-family: var(--font-body);
-	font-size: 10px;
-	font-weight: 700;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
-	color: #6b4708;
+/* The white "Card" box each SectionHeader sits above — background/
+   border/radius/shadow are the exact same tokens the site's dark cards
+   already use (`.cop-last-champ__card` above, `.cop-game-card`, etc.);
+   under this aside's `data-theme="light"` they resolve to the measured
+   white/#fff + rgba(11,10,8,.1) + 6px + the measured --shadow-card value
+   instead of their dark-theme equivalents. */
+.cop-last-champ__box {
+	background: var(--surface-card);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-card);
 }
-.cop-last-champ__placeholder-title {
+.cop-last-champ__box--md {
+	padding: var(--sp-2);
+}
+.cop-last-champ__box--sm {
+	padding: var(--sp-1);
+}
+.cop-last-champ__box-text {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--text-muted);
+}
+
+/* Rankings list — a simplified RankRow (rank/team/location only; the
+   prototype's full RankRow also carries position/height/class-year/commit
+   chips, which don't apply to team rankings and aren't in this content
+   model anyway). Sizes transcribed from the decompiled RankRow.jsx. */
+.cop-last-champ__rankrow {
+	display: flex;
+	align-items: center;
+	gap: var(--sp-2);
+	min-height: 56px;
+	padding: var(--sp-1) var(--sp-2);
+	border-bottom: 1px solid var(--divider-table);
+}
+.cop-last-champ__rankrow:last-child {
+	border-bottom: none;
+}
+.cop-last-champ__rank-num {
+	flex: 0 0 auto;
+	width: 28px;
+	text-align: center;
+	font-family: var(--font-display);
+	font-size: 22px;
+	font-weight: var(--fw-black);
+	font-variant-numeric: tabular-nums lining-nums;
+	color: var(--text-accent);
+}
+.cop-last-champ__rank-info {
+	flex: 1 1 auto;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+}
+.cop-last-champ__rank-team {
 	font-family: var(--font-display);
 	font-size: 16px;
-	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: 0.01em;
-	color: var(--n-950);
+	font-weight: var(--fw-bold);
+	color: var(--text-primary);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
-.cop-last-champ__placeholder-text {
-	margin: 0;
-	font-size: 12.5px;
-	line-height: 1.5;
-	color: var(--n-500);
+.cop-last-champ__rank-loc {
+	font-size: var(--fs-caption);
+	color: var(--text-muted);
+}
+
+/* Game leaders table — transcribed from DataTable.jsx's dense=true mode. */
+.cop-last-champ__table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	font-family: var(--font-body);
+}
+.cop-last-champ__table th {
+	height: 32px;
+	padding: 0 var(--sp-1);
+	text-align: left;
+	background: var(--surface-table-head);
+	color: var(--text-secondary);
+	font-size: var(--fs-eyebrow);
+	font-weight: var(--fw-semibold);
+	letter-spacing: var(--ls-eyebrow);
+	text-transform: uppercase;
+	border-bottom: 1px solid var(--divider-table);
+	white-space: nowrap;
+}
+.cop-last-champ__table td {
+	height: var(--row-height-compact);
+	padding: 0 var(--sp-1);
+	font-size: var(--fs-body-sm);
+	color: var(--text-body);
+	font-variant-numeric: tabular-nums lining-nums;
+	border-bottom: 1px solid var(--divider-table);
+	white-space: nowrap;
+}
+.cop-last-champ__table td:first-child {
+	color: var(--text-primary);
+	font-weight: var(--fw-semibold);
+}
+.cop-last-champ__table-num {
+	text-align: right;
+}
+.cop-last-champ__table-row--highlight td {
+	background: var(--surface-row-highlight);
 }
 .cop-last-champ__watch-tags {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
-	margin-top: 2px;
+	margin-bottom: 10px;
 }
 .cop-last-champ__watch-btn {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	height: 40px;
-	margin-top: 4px;
-	font-family: var(--font-body);
-	font-size: 12.5px;
-	font-weight: 700;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-	color: var(--n-950);
-	background: transparent;
-	border: 1px solid rgba(11, 10, 8, 0.18);
-	text-decoration: none !important;
-	transition: var(--transition-control);
-}
-.cop-last-champ__watch-btn:hover {
-	background: rgba(11, 10, 8, 0.06);
-	border-color: rgba(11, 10, 8, 0.34);
+	width: 100%;
+	margin-top: 10px;
 }
 @media (max-width: 1100px) {
 	.cop-last-champ__layout {
@@ -1951,7 +2018,7 @@
 		flex-wrap: wrap;
 		position: static;
 	}
-	.cop-last-champ__placeholder {
+	.cop-last-champ__group {
 		flex: 1 1 260px;
 	}
 }

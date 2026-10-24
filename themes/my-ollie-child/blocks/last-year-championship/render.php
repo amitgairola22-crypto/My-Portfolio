@@ -71,9 +71,90 @@
  * Labeled "Schedule" rather than the prototype's literal "Results" —
  * these are our real, mostly-unplayed 2026 games, not a past tournament's
  * final results, so "Results" would misdescribe them.
+ *
+ * Sidebar rebuilt to match the prototype's real markup, 2026-10-24 — user
+ * flagged font sizes and missing "inner boxes" after the gap/order fixes
+ * above. First pass had crammed icon+eyebrow+title+paragraph into one
+ * bordered `--n-100` box per card; measured the live prototype's actual
+ * DOM/computed styles directly (devtools-equivalent via
+ * getComputedStyle(), not guessed from the decompiled inline styles alone
+ * — those are only the base; theme.json/global CSS still cascades on top)
+ * and found a materially different structure:
+ * - The sidebar titles ("Last year's ranked teams" etc.) are h3 at
+ *   `var(--fs-display-lg)` = **30px**, bold, uppercase, Saira Condensed —
+ *   same size as every other section title on the page (SectionHeader's
+ *   font-size doesn't change with `level`, only the semantic tag does).
+ *   The old build used a bespoke 16px span — roughly half scale.
+ * - Each item is actually TWO separate pieces: a SectionHeader (eyebrow +
+ *   title + bottom border, no box of its own — exactly
+ *   `cop_section_header()`, already used everywhere else on this site)
+ *   sitting directly on the aside's own cream background, followed by a
+ *   separate white **Card** box below it (`background:#fff`,
+ *   `border:1px solid rgba(11,10,8,.1)`, `border-radius:6px`, a real drop
+ *   shadow) holding the actual content. The old build had neither the
+ *   SectionHeader split nor the white inner card — just one flat cream
+ *   box per item, which is what read as "no inner boxes."
+ * - The aside itself measures 340px wide (not 300), with 24px padding and
+ *   28px gap between the three groups (not 16).
+ * - The "ALL TEAMS" / "Full broadcast schedule" buttons' computed styles
+ *   matched this theme's own existing `.cop-btn-ghost` / `.cop-btn-secondary`
+ *   classes exactly, confirming these are the same primitives used
+ *   site-wide — just rendered inside a light-theme context.
+ * Fixed by giving the aside `data-theme="light"` (literally what the
+ * prototype's own aside has) and reusing `cop_section_header()` +
+ * `.cop-btn-secondary` + the existing `.cop-tag` classes as-is — all of
+ * them already read `var(--surface-card)`, `var(--border-subtle)`,
+ * `var(--text-primary)`, etc., which tokens.css's `[data-theme="light"]`
+ * block already redefines to the exact measured values (confirmed:
+ * `--surface-card` → `#fff`, `--border-subtle` → `rgba(11,10,8,.1)`,
+ * `--radius-md` → `6px`, `--shadow-card` → the exact measured box-shadow)
+ * — no new hardcoded color values needed, just the right cascade context.
+ * Only new CSS is the generic `.cop-last-champ__box` wrapper (the white
+ * card shell) and its padding-size modifiers.
+ *
+ * National Rankings / Game Leaders filled with the prototype's literal
+ * demo content, 2026-10-24, per direct user request ("copy the exact
+ * headings and demo data"). Unlike every other place this project uses
+ * prototype content, this is NOT a verified-real substitute — no national
+ * ranking service has published standings for this field, and this
+ * project doesn't record box scores, so "Wheeler HS #1" and "Caleb
+ * Gaskins 23/11" are the prototype's own fictional demo numbers
+ * (D.teamRanks / D.boxHome in tournament-645fd72d.js), presented here as
+ * placeholder content, not a real 2025 result. Per the user's explicit
+ * ask for an editable path, both now read from new ACF repeaters
+ * (`last_year_rankings`, `last_year_leaders` + `last_year_leaders_team`,
+ * Site Settings → Last Year tab) seeded with this literal demo data as
+ * the fallback — same ACF-with-literal-fallback pattern as
+ * `ticket_passes`/`commitments` elsewhere in this project. Replacing the
+ * demo rows with real data (or clearing the repeater back to empty)
+ * reverts each card to its honest "not yet published"/"coming soon"
+ * message — the fallback only fires when the field is genuinely empty.
  */
 
 defined( 'ABSPATH' ) || exit;
+
+/* ── Last Year's Championship sidebar: rankings + game leaders ──
+   ACF-editable with the prototype's literal demo data as fallback. */
+$cop_ly_rankings = get_field( 'last_year_rankings', 'option' );
+if ( ! $cop_ly_rankings ) {
+	$cop_ly_rankings = array(
+		array( 'rank' => 1, 'team' => 'Wheeler HS (Ga.)', 'location' => 'Marietta, Ga.' ),
+		array( 'rank' => 2, 'team' => 'Paul VI Catholic HS (Va.)', 'location' => 'Chantilly, Va.' ),
+		array( 'rank' => 3, 'team' => 'Petersburg HS (Va.)', 'location' => 'Petersburg, Va.' ),
+		array( 'rank' => 4, 'team' => 'Columbus HS (Fla.)', 'location' => 'Miami, Fla.' ),
+	);
+}
+
+$cop_ly_leaders_team = get_field( 'last_year_leaders_team', 'option' ) ?: 'Columbus HS';
+$cop_ly_leaders       = get_field( 'last_year_leaders', 'option' );
+if ( ! $cop_ly_leaders ) {
+	$cop_ly_leaders = array(
+		array( 'player' => 'Caleb Gaskins', 'pts' => 23, 'reb' => 11 ),
+		array( 'player' => 'Marcellous "Cello" Jackson', 'pts' => 16, 'reb' => 4 ),
+		array( 'player' => 'Felipe Quinones', 'pts' => 12, 'reb' => 3 ),
+		array( 'player' => 'Jeremiah Hammond', 'pts' => 11, 'reb' => 2 ),
+	);
+}
 ?>
 <section class="cop-last-champ">
 	<div class="cop-last-champ__container">
@@ -133,32 +214,78 @@ defined( 'ABSPATH' ) || exit;
 			</div>
 			</div>
 
-			<aside class="cop-last-champ__sidebar">
-				<div class="cop-last-champ__placeholder">
-					<?php echo cop_icon( 'star', 20, 'cop-last-champ__placeholder-icon' ); ?>
-					<span class="cop-last-champ__placeholder-eyebrow">National rankings</span>
-					<span class="cop-last-champ__placeholder-title">Not yet published</span>
-					<p class="cop-last-champ__placeholder-text">No national ranking service has published final standings for this field yet. They'll appear here once one is released.</p>
-				</div>
-				<div class="cop-last-champ__placeholder">
-					<?php echo cop_icon( 'users', 20, 'cop-last-champ__placeholder-icon' ); ?>
-					<span class="cop-last-champ__placeholder-eyebrow">Game leaders</span>
-					<span class="cop-last-champ__placeholder-title">Box scores coming soon</span>
-					<p class="cop-last-champ__placeholder-text">Player-by-player stats will appear here once the tournament begins recording box scores for each game.</p>
-				</div>
-				<div class="cop-last-champ__placeholder">
-					<?php echo cop_icon( 'tv', 20, 'cop-last-champ__placeholder-icon' ); ?>
-					<span class="cop-last-champ__placeholder-eyebrow">Watch</span>
-					<span class="cop-last-champ__placeholder-title">Broadcast</span>
-					<div class="cop-last-champ__watch-tags">
-						<?php
-						cop_tag( 'ESPN2', 'tv', 'broadcast' );
-						cop_tag( 'NBATV', 'tv', 'broadcast' );
-						cop_tag( 'YouTube @NBA', 'youtube', 'broadcast' );
-						?>
+			<aside class="cop-last-champ__sidebar" data-theme="light">
+				<div class="cop-last-champ__group">
+					<?php cop_section_header( array(
+						'eyebrow'      => '2025 Final rankings',
+						'icon'         => 'star',
+						'title'        => "Last Year's Ranked Teams",
+						'level'        => 3,
+						'action_label' => 'All teams',
+						'action_href'  => home_url( '/year/2025/' ),
+					) ); ?>
+					<div class="cop-last-champ__box">
+						<?php foreach ( $cop_ly_rankings as $cop_rank ) : ?>
+							<div class="cop-last-champ__rankrow">
+								<span class="cop-last-champ__rank-num"><?php echo esc_html( $cop_rank['rank'] ); ?></span>
+								<span class="cop-last-champ__rank-info">
+									<span class="cop-last-champ__rank-team"><?php echo esc_html( $cop_rank['team'] ); ?></span>
+									<?php if ( ! empty( $cop_rank['location'] ) ) : ?>
+										<span class="cop-last-champ__rank-loc"><?php echo esc_html( $cop_rank['location'] ); ?></span>
+									<?php endif; ?>
+								</span>
+							</div>
+						<?php endforeach; ?>
 					</div>
-					<p class="cop-last-champ__placeholder-text">Broadcast partners for 2026 are confirmed closer to tip-off.</p>
-					<a class="cop-last-champ__watch-btn" href="<?php echo esc_url( home_url( '/watch/' ) ); ?>">Full broadcast schedule</a>
+				</div>
+
+				<div class="cop-last-champ__group">
+					<?php cop_section_header( array(
+						'eyebrow' => 'Game 26 leaders',
+						'icon'    => 'users',
+						'title'   => $cop_ly_leaders_team,
+						'level'   => 3,
+					) ); ?>
+					<div class="cop-last-champ__box cop-last-champ__box--sm">
+						<table class="cop-last-champ__table">
+							<thead>
+								<tr>
+									<th>Player</th>
+									<th class="cop-last-champ__table-num">PTS</th>
+									<th class="cop-last-champ__table-num">REB</th>
+								</tr>
+							</thead>
+							<tbody>
+								<?php foreach ( $cop_ly_leaders as $cop_i => $cop_leader ) : ?>
+									<tr<?php echo 0 === $cop_i ? ' class="cop-last-champ__table-row--highlight"' : ''; ?>>
+										<td><?php echo esc_html( $cop_leader['player'] ); ?></td>
+										<td class="cop-last-champ__table-num"><?php echo esc_html( $cop_leader['pts'] ); ?></td>
+										<td class="cop-last-champ__table-num"><?php echo esc_html( $cop_leader['reb'] ); ?></td>
+									</tr>
+								<?php endforeach; ?>
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+				<div class="cop-last-champ__group">
+					<?php cop_section_header( array(
+						'eyebrow' => 'Watch',
+						'icon'    => 'tv',
+						'title'   => 'Broadcast',
+						'level'   => 3,
+					) ); ?>
+					<div class="cop-last-champ__box cop-last-champ__box--md">
+						<div class="cop-last-champ__watch-tags">
+							<?php
+							cop_tag( 'ESPN2', 'tv', 'broadcast' );
+							cop_tag( 'NBATV', 'tv', 'broadcast' );
+							cop_tag( 'YouTube @NBA', 'youtube', 'broadcast' );
+							?>
+						</div>
+						<p class="cop-last-champ__box-text">Broadcast partners for 2026 are confirmed closer to tip-off.</p>
+						<a class="cop-btn-secondary cop-last-champ__watch-btn" href="<?php echo esc_url( home_url( '/watch/' ) ); ?>">Full broadcast schedule</a>
+					</div>
 				</div>
 			</aside>
 		</div>
