@@ -2,7 +2,7 @@
 /**
  * Title: Homepage — In Tournament
  * Slug: cop/home-tournament
- * Description: The in-tournament homepage — score strip, Five Series field, day schedule, sponsors.
+ * Description: The in-tournament homepage — score strip, Five Series field, last year's championship, path to the title.
  * Categories:
  * Viewport Width: 1500
  * Post Types: wp_template
@@ -14,8 +14,18 @@
  * (HomeHero → ScoreTicker → FieldFormat → results content — confirmed by
  * opening handoff/06-standalone/01 Desktop Site.html directly, not just
  * reading HomeScreen.jsx's own source, which doesn't include HomeHero):
- * Hero, ScoreStrip, FieldFormat, LastYearChampionship, ScheduleTable,
- * PathToTitle.
+ * Hero, ScoreStrip, FieldFormat, LastYearChampionship, PathToTitle.
+ *
+ * Standalone ScheduleTable section removed 2026-10-24, same session as
+ * the gap-tightening fix below — user asked to remove "the bottom
+ * schedule widget" once the nested compact schedule (inside
+ * LastYearChampionship, see blocks/last-year-championship/render.php) was
+ * already showing real day-by-day games there. `cop/schedule-table`
+ * itself is untouched and still used elsewhere (that nested instance, and
+ * `templates/page-scores.html`'s `/scores/` page) — only this page's
+ * second, full, unlimited copy of it is gone. The in-tournament homepage
+ * no longer has a full all-games schedule section at all; `/scores/` via
+ * the nav is the real "see everything" destination now.
  *
  * Order corrected 2026-10-24 — user caught that the sidebar (paired with
  * LastYearChampionship) was sitting two sections lower than the
@@ -73,7 +83,5 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:cop/field-format /-->
 
 <!-- wp:cop/last-year-championship /-->
-
-<!-- wp:cop/schedule-table /-->
 
 <!-- wp:cop/path-to-title /-->

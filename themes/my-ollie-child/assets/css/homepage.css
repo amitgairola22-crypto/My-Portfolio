@@ -1742,12 +1742,24 @@
 	gap: 32px;
 	margin-top: 20px;
 }
-.cop-last-champ__card {
+.cop-last-champ__left {
 	flex: 1 1 auto;
 	min-width: 0;
+}
+.cop-last-champ__card {
 	background: var(--surface-card);
 	border: 1px solid var(--border-subtle);
 	padding: 20px 24px;
+}
+/* Nested compact Schedule grid (limit=6) — see render.php's doc comment
+   for why this exists: it's what gives this section's left column real
+   height to match the sidebar, same as the prototype's own paired
+   "Results" grid. */
+.cop-last-champ__results {
+	margin-top: 40px;
+}
+.cop-last-champ__results .cop-section-header {
+	margin-bottom: 16px;
 }
 .cop-last-champ__tags {
 	display: flex;

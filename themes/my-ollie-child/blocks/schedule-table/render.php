@@ -6,11 +6,23 @@
  *
  * All games are rendered server-side grouped by day; view.js toggles
  * visibility on tab click so no REST round-trip is needed.
+ *
+ * `limit` (per-day game cap) and `id_prefix` (element-id namespacing)
+ * added 2026-10-24 so this same block can be rendered twice on the
+ * in-tournament homepage — once compact (nested in
+ * blocks/last-year-championship/render.php, matching the prototype's own
+ * "Results" placement there) and once in full (this block's normal
+ * standalone placement lower on the page). view.js already scopes tab
+ * clicks per `.cop-schedule-table` instance via querySelectorAll, so the
+ * two instances don't interfere functionally — id_prefix only avoids
+ * literal duplicate `id`/`aria-controls` attributes between the two.
  */
 
 defined( 'ABSPATH' ) || exit;
 
 $series_slug = sanitize_key( $attributes['series_slug'] ?? '' );
+$limit       = max( 0, (int) ( $attributes['limit'] ?? 0 ) );
+$id_prefix   = sanitize_html_class( $attributes['id_prefix'] ?? '' );
 
 /* ── Query games for current year ── */
 $year_option = get_field( 'current_year', 'option' );
@@ -93,7 +105,7 @@ if ( isset( $days_map[ $today ] ) ) $active_day = $today;
 				data-day="<?php echo esc_attr( $ymd ); ?>"
 				role="tab"
 				aria-selected="<?php echo $on ? 'true' : 'false'; ?>"
-				aria-controls="cop-day-panel-<?php echo esc_attr( $ymd ); ?>"
+				aria-controls="cop-day-panel-<?php echo esc_attr( $id_prefix . $ymd ); ?>"
 				<?php if ( $on ) echo 'aria-current="date"'; ?>
 			>
 				<span class="cop-day-tab__weekday"><?php echo esc_html( $meta['weekday'] ); ?></span>
@@ -108,11 +120,14 @@ if ( isset( $days_map[ $today ] ) ) $active_day = $today;
 	<?php /* ── Day panels ── */ ?>
 	<?php foreach ( $sorted_days as $ymd ) :
 		$game_ids = $days_map[ $ymd ];
+		if ( $limit ) {
+			$game_ids = array_slice( $game_ids, 0, $limit );
+		}
 		$hidden   = $ymd !== $active_day;
 	?>
 		<div
 			class="cop-day-panel"
-			id="cop-day-panel-<?php echo esc_attr( $ymd ); ?>"
+			id="cop-day-panel-<?php echo esc_attr( $id_prefix . $ymd ); ?>"
 			data-day="<?php echo esc_attr( $ymd ); ?>"
 			role="tabpanel"
 			<?php if ( $hidden ) echo 'hidden'; ?>

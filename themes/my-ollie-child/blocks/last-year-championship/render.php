@@ -41,6 +41,36 @@
  * honest-pending copy, reproduced as-is. Links to the site's own real
  * `/watch/` page (built 2026-10-12) instead of the prototype's dead
  * button.
+ *
+ * Nested "Results"/Schedule grid added 2026-10-24, same session — user
+ * flagged a ~430px dead-space gap below this section (championship card:
+ * 251px vs. the now-3-card sidebar: 683px). Root cause: the real
+ * HomeScreen.jsx pairs this sidebar with BOTH the championship card AND a
+ * DayStrip-driven "Results" games grid in the same left column (that's
+ * what naturally makes its left column as tall as the sidebar) — this
+ * build had split that second piece out into its own full-width
+ * cop/schedule-table section further down the page instead. Renders the
+ * same cop/schedule-table block here with `id_prefix='lc-'` (avoids
+ * literal duplicate element ids — see blocks/schedule-table/render.php's
+ * doc comment; no longer load-bearing for uniqueness since the standalone
+ * full instance was removed from this page the same session, but kept
+ * since it's harmless and this block can still appear more than once
+ * across the site).
+ *
+ * Initially shipped with `limit=2` (tuned by measuring real rendered
+ * heights so this section's two columns landed close to even — the
+ * prototype's own demo caps its equivalent nested grid at 6, but real
+ * GameCard rows here measure 184.5px each, taller than the demo's, so 6
+ * games overshot the sidebar by as much as the gap originally undershot
+ * it). User asked immediately after to drop the cap entirely — these are
+ * real tournament games, not a layout filler, and whichever day has the
+ * most games should show all of them. `limit` is no longer passed (block
+ * default 0 = unlimited), so a busy day (e.g. 5 Classic first-round games
+ * on Dec 18) will again make this column taller than the sidebar — a
+ * known, accepted tradeoff now, not a bug to re-fix.
+ * Labeled "Schedule" rather than the prototype's literal "Results" —
+ * these are our real, mostly-unplayed 2026 games, not a past tournament's
+ * final results, so "Results" would misdescribe them.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -56,6 +86,7 @@ defined( 'ABSPATH' ) || exit;
 		) ); ?>
 
 		<div class="cop-last-champ__layout">
+			<div class="cop-last-champ__left">
 			<div class="cop-last-champ__card">
 				<div class="cop-last-champ__tags">
 					<?php
@@ -87,6 +118,19 @@ defined( 'ABSPATH' ) || exit;
 					<span>Championship</span>
 					<a href="<?php echo esc_url( home_url( '/year/2025/' ) ); ?>">Box score <?php echo cop_icon( 'chevron-right', 13 ); ?></a>
 				</div>
+			</div>
+
+			<div class="cop-last-champ__results">
+				<?php cop_section_header( array(
+					'eyebrow' => '2026 Classic Bracket',
+					'title'   => 'Schedule',
+				) ); ?>
+				<?php echo render_block( array(
+					'blockName'  => 'cop/schedule-table',
+					'attrs'      => array( 'id_prefix' => 'lc-' ),
+					'attributes' => array( 'id_prefix' => 'lc-' ),
+				) ); // phpcs:ignore -- render_block output of our own block, not wrapping in wp_kses_post since it would strip the day-tab buttons' role/aria-*/data-* attributes that view.js depends on. ?>
+			</div>
 			</div>
 
 			<aside class="cop-last-champ__sidebar">
