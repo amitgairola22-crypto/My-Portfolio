@@ -1841,11 +1841,25 @@
 	color: var(--gold-400);
 	text-decoration: none;
 }
+/* Sticky, added 2026-10-24 — matches the decompiled aside's own
+   `position: "sticky", top: 128` (tournament-645fd72d.js). Also tightens
+   the visual gap the user flagged after FeaturedGame was removed from
+   between this section and ScheduleTable: the left column here is just
+   one championship card (short) while this sidebar is 3 cards (tall), so
+   without sticky the row's height — and the blank space under the short
+   column — was dictated entirely by the sidebar. top:96px clears this
+   theme's actual sticky header height, not copied from the prototype's
+   own (different) header height. Turned back to position:static below
+   1100px, where the sidebar drops to a full-width row under the card and
+   sticky no longer makes sense. */
 .cop-last-champ__sidebar {
 	flex: 0 0 300px;
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
+	position: sticky;
+	top: 96px;
+	align-self: flex-start;
 }
 /* Deliberately a light "paper" card on the dark page — matches the
    prototype's own sidebar treatment exactly (confirmed via devtools
@@ -1923,6 +1937,7 @@
 		flex: 1 1 100%;
 		flex-direction: row;
 		flex-wrap: wrap;
+		position: static;
 	}
 	.cop-last-champ__placeholder {
 		flex: 1 1 260px;
