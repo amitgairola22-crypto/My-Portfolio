@@ -1888,6 +1888,33 @@
 	line-height: 1.5;
 	color: var(--n-500);
 }
+.cop-last-champ__watch-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 2px;
+}
+.cop-last-champ__watch-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 40px;
+	margin-top: 4px;
+	font-family: var(--font-body);
+	font-size: 12.5px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--n-950);
+	background: transparent;
+	border: 1px solid rgba(11, 10, 8, 0.18);
+	text-decoration: none !important;
+	transition: var(--transition-control);
+}
+.cop-last-champ__watch-btn:hover {
+	background: rgba(11, 10, 8, 0.06);
+	border-color: rgba(11, 10, 8, 0.34);
+}
 @media (max-width: 1100px) {
 	.cop-last-champ__layout {
 		flex-wrap: wrap;

@@ -14,14 +14,22 @@
  * (HomeHero → ScoreTicker → FieldFormat → results content — confirmed by
  * opening handoff/06-standalone/01 Desktop Site.html directly, not just
  * reading HomeScreen.jsx's own source, which doesn't include HomeHero):
- * Hero, FieldFormat, FeaturedGame, ScheduleTable, LastYearChampionship,
- * PathToTitle. ScoreTicker isn't placed here:
- * inc/homepage-switch.php's wp_body_open hook already renders
- * cop/score-strip above the header on every page during the tournament
- * phase, homepage included. Placing it again here duplicated it (two
- * identical ticker rows stacked right under each other) only on the
- * homepage, since that's the one page where both the global hook and
- * this pattern both ran.
+ * Hero, ScoreStrip, FieldFormat, FeaturedGame, ScheduleTable,
+ * LastYearChampionship, PathToTitle.
+ *
+ * ScoreStrip placement corrected 2026-10-24: an earlier session (2026-10-09)
+ * had it rendered globally, above the header on every page, via a
+ * wp_body_open hook in inc/homepage-switch.php — reasoned at the time as a
+ * deliberate "persistent ticker" enhancement. Decompiling the real
+ * ScoreTicker/HomeScreen source (tournament-645fd72d.js) and re-checking
+ * the live prototype directly showed this was wrong on two counts: the
+ * ticker only ever appears once, embedded in HomeScreen's own render tree
+ * right after the hero and before FieldFormat — never site-wide, never
+ * above the header (wp_body_open fires before the header template part
+ * even renders, so the old placement didn't match visually either). User
+ * confirmed (AskUserQuestion) to fix this to match: removed the
+ * wp_body_open hook entirely, placed `cop/score-strip` directly here
+ * instead.
  *
  * LastYearChampionship + PathToTitle (added 2026-10-12, user request)
  * sit where the prototype's real composed homepage actually has them —
@@ -41,6 +49,8 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 <!-- wp:cop/hero /-->
+
+<!-- wp:cop/score-strip /-->
 
 <!-- wp:cop/field-format /-->
 

@@ -4,7 +4,7 @@
 	"name": "cop/score-strip",
 	"title": "Score Strip",
 	"category": "widgets",
-	"description": "Sitewide live-score ticker — horizontal scroll of compact game tiles showing status, teams and scores. Injected above the header during the tournament phase.",
+	"description": "Live-score ticker — horizontal scroll of compact game tiles showing status, teams and scores. Placed on the in-tournament homepage directly below the hero, matching the prototype's ScoreTicker placement inside HomeScreen.jsx.",
 	"textdomain": "my-ollie-child",
 	"attributes": {
 		"limit": { "type": "number", "default": 12 }

@@ -63,20 +63,6 @@ add_filter( 'body_class', function ( $classes ) {
 } );
 
 /**
- * Inject the score-strip above the header on every page during the
- * tournament phase. wp_body_open fires immediately after <body> — before
- * any template output, so the strip sits above the sticky header.
- */
-add_action( 'wp_body_open', function () {
-	if ( cop_current_phase() !== 'in_tournament' ) return;
-	echo render_block( array(
-		'blockName'  => 'cop/score-strip',
-		'attrs'      => array( 'limit' => 12 ),
-		'attributes' => array( 'limit' => 12 ),
-	) );
-} );
-
-/**
  * Cache guard: the phase flips on a date boundary, so a full-page cache will
  * happily serve a preseason homepage on day one of the tournament. Purge on
  * the boundary and whenever the override changes.

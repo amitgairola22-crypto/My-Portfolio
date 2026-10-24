@@ -24,13 +24,23 @@
  * is seeded), so — unlike every other game card on this site — this one
  * is necessarily static markup, not a cop/game-card reading real data.
  *
- * The sidebar (national rankings + per-player game leaders) is a
- * designed "not yet available" placeholder, not fabricated content — see
- * blocks/path-to-title/render.php's doc comment for why neither piece is
- * buildable with real data yet (no ranking-service source, no box-score
- * data model). Per [[feedback_no_assumed_content]], same spirit as other
- * honest-pending states already on this site (Tickets page seating
- * chart, Plan Your Trip hotel-partners line).
+ * The sidebar's first two cards (national rankings + per-player game
+ * leaders) are a designed "not yet available" placeholder, not fabricated
+ * content — see blocks/path-to-title/render.php's doc comment for why
+ * neither piece is buildable with real data yet (no ranking-service
+ * source, no box-score data model). Per [[feedback_no_assumed_content]],
+ * same spirit as other honest-pending states already on this site
+ * (Tickets page seating chart, Plan Your Trip hotel-partners line).
+ *
+ * Third sidebar card ("Watch / Broadcast") added 2026-10-24 — found
+ * missing during a pixel-match pass against the decompiled HomeScreen.jsx
+ * (tournament-645fd72d.js, the same source as everything else in this
+ * file). Unlike the first two, this one needed no placeholder reasoning:
+ * its content (ESPN2/NBATV/YouTube @NBA tags, "Broadcast partners for
+ * 2026 are confirmed closer to tip-off.") is the prototype's own literal
+ * honest-pending copy, reproduced as-is. Links to the site's own real
+ * `/watch/` page (built 2026-10-12) instead of the prototype's dead
+ * button.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -91,6 +101,20 @@ defined( 'ABSPATH' ) || exit;
 					<span class="cop-last-champ__placeholder-eyebrow">Game leaders</span>
 					<span class="cop-last-champ__placeholder-title">Box scores coming soon</span>
 					<p class="cop-last-champ__placeholder-text">Player-by-player stats will appear here once the tournament begins recording box scores for each game.</p>
+				</div>
+				<div class="cop-last-champ__placeholder">
+					<?php echo cop_icon( 'tv', 20, 'cop-last-champ__placeholder-icon' ); ?>
+					<span class="cop-last-champ__placeholder-eyebrow">Watch</span>
+					<span class="cop-last-champ__placeholder-title">Broadcast</span>
+					<div class="cop-last-champ__watch-tags">
+						<?php
+						cop_tag( 'ESPN2', 'tv', 'broadcast' );
+						cop_tag( 'NBATV', 'tv', 'broadcast' );
+						cop_tag( 'YouTube @NBA', 'youtube', 'broadcast' );
+						?>
+					</div>
+					<p class="cop-last-champ__placeholder-text">Broadcast partners for 2026 are confirmed closer to tip-off.</p>
+					<a class="cop-last-champ__watch-btn" href="<?php echo esc_url( home_url( '/watch/' ) ); ?>">Full broadcast schedule</a>
 				</div>
 			</aside>
 		</div>
