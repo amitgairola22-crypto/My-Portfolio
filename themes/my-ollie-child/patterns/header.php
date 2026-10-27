@@ -78,7 +78,13 @@ has no attributes to validate against, so there's nothing to "recover". -->
 
 <!-- wp:html -->
 		<span class="cop-actions">
-			<button type="button" class="cop-iconbtn" aria-label="Search"><?php echo $cop_search_svg; // phpcs:ignore -- static trusted SVG ?></button>
+			<span class="cop-search">
+				<button type="button" class="cop-iconbtn cop-search__toggle" aria-label="Search" aria-haspopup="true" aria-expanded="false" aria-controls="cop-search-panel"><?php echo $cop_search_svg; // phpcs:ignore -- static trusted SVG ?></button>
+				<form class="cop-search__panel" id="cop-search-panel" action="<?php echo esc_url( home_url( '/' ) ); ?>" method="get" role="search" hidden>
+					<input class="cop-search__input" type="search" name="s" placeholder="<?php esc_attr_e( 'Search the site…', 'my-ollie-child' ); ?>" aria-label="<?php esc_attr_e( 'Search the site', 'my-ollie-child' ); ?>" value="<?php echo esc_attr( get_search_query() ); ?>" />
+					<button type="submit" class="cop-search__submit" aria-label="<?php esc_attr_e( 'Submit search', 'my-ollie-child' ); ?>"><?php echo $cop_search_svg; // phpcs:ignore -- static trusted SVG ?></button>
+				</form>
+			</span>
 			<a class="cop-btn-gold" href="<?php echo esc_url( $cop_tickets_href ); ?>" target="_blank" rel="noopener noreferrer"><?php echo $cop_ticket_svg; // phpcs:ignore -- static trusted SVG ?><?php esc_html_e( 'Tickets', 'my-ollie-child' ); ?></a>
 		</span>
 

@@ -85,6 +85,14 @@ function cop_enqueue_tokens() {
 		filemtime( get_stylesheet_directory() . '/assets/js/page-about.js' ),
 		true
 	);
+
+	wp_enqueue_script(
+		'cop-site-header',
+		get_stylesheet_directory_uri() . '/assets/js/site-header.js',
+		array(),
+		filemtime( get_stylesheet_directory() . '/assets/js/site-header.js' ),
+		true
+	);
 }
 
 add_action( 'after_setup_theme', 'cop_add_editor_tokens' );
