@@ -417,10 +417,17 @@
 	min-width: 0;
 	height: 36px;
 	padding: 0 10px;
-	background: var(--surface-inset);
+	/* !important: the Ollie parent theme's base form-field rule
+	   (input:not([type="submit"]):not([type="radio"]) in
+	   themes/ollie/style.css) outranks a single class selector and forces
+	   background-color:#fff + color:var(--wp--preset--color--main) (which
+	   resolves to white here) — white-on-white, invisible while typing.
+	   Same conflict already fixed the same way on .cop-alumni-search__input
+	   in page-about.css. */
+	background: var(--surface-inset) !important;
 	border: 1px solid var(--border-subtle);
 	border-radius: var(--radius-xs);
-	color: var(--text-primary);
+	color: var(--text-primary) !important;
 	font-family: var(--font-body);
 	font-size: 14px;
 }
