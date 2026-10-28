@@ -74,6 +74,12 @@
 	margin: 0 auto;
 	padding: 44px var(--gutter-desktop) 64px;
 }
+.cop-year__container,
+.cop-recruits__container,
+.cop-commitments__container {
+	padding-left: 0;
+	padding-right: 0;
+}
 
 /* Recruits: team cards */
 .cop-recruits__teams {

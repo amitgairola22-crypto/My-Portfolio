@@ -39,6 +39,8 @@
 	max-width: var(--container-max);
 	margin: 0 auto;
 	padding: 44px var(--gutter-desktop) 64px;
+	padding-left: 0;
+	padding-right: 0;
 }
 .cop-about__container .cop-section-header {
 	margin-top: 56px;
