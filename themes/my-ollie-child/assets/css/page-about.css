@@ -302,7 +302,14 @@
 .cop-alumni-search__input {
 	width: 100%;
 	height: 42px;
-	padding: 0 14px 0 38px;
+	/* !important: the Ollie parent theme's base form-field rule
+	   (input:not([type="submit"]):not([type="radio"]) in
+	   themes/ollie/style.css, specificity (0,2,1)) outranks this single
+	   class selector and forces padding:.5em 1em — at this input's 13px
+	   font-size that's ~13px left padding instead of 38px, so the search
+	   icon sits on top of the placeholder's first letter instead of to
+	   its left. Same conflict already handled for background/color below. */
+	padding: 0 14px 0 38px !important;
 	background: var(--surface-card) !important;
 	border: 1px solid var(--border-subtle);
 	color: var(--text-primary) !important;
