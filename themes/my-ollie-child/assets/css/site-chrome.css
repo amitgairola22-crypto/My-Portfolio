@@ -680,6 +680,16 @@
 	padding: var(--sp-8) var(--gutter-desktop) var(--sp-10) !important;
 }
 
+/* Generic plain-Gutenberg pages (Hotels, Directions, Coaches & Scouts, etc.)
+   with no dedicated pattern/template fall back to this file's page.html,
+   which otherwise inherits theme.json's narrow default content width
+   (--container-reading, 680px) for post-content's non-wide blocks — visibly
+   narrower than the header/every other section on the site (1280px). Widen
+   it to match. */
+.cop-page--generic {
+	--wp--style--global--content-size: var(--container-max);
+}
+
 .cop-page__title {
 	font-family: var(--font-display);
 	font-size: var(--fs-display-lg);
@@ -943,6 +953,39 @@
 	max-width: 600px;
 	height: 450px;
 	border: 0;
+}
+
+/* ===== Hotel list (page-hotels, plain Gutenberg content) ===== */
+/* Two-column card grid instead of one long stacked list of 9 hotels, so the
+   page doesn't take a long scroll to see them all. Markup: a wp:group with
+   className cop-hotel-grid (native WP grid layout, columnCount 2) wrapping
+   one wp:group with className cop-hotel-card per hotel. */
+
+.cop-hotel-grid {
+	margin-top: var(--sp-5);
+	gap: var(--sp-5) var(--sp-6) !important;
+}
+.cop-hotel-card {
+	background: var(--surface-card);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-card);
+	padding: var(--sp-4);
+	display: flex;
+	flex-direction: column;
+}
+.cop-hotel-card .wp-block-heading {
+	margin-top: 0;
+}
+.cop-hotel-card .wp-block-buttons {
+	margin-top: auto;
+	padding-top: var(--sp-3);
+}
+
+@media (max-width: 700px) {
+	.cop-hotel-grid {
+		grid-template-columns: 1fr !important;
+	}
 }
 
 /* ===== Responsive ===== */
