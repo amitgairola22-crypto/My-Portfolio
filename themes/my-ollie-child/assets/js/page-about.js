@@ -43,6 +43,13 @@
 		activateTab( window.location.hash.slice( 1 ) );
 	}
 
+	// Clicking the same nav link while already on /about/ only changes the
+	// URL hash (no page load), so the check above never re-runs. Listen for
+	// hashchange too, or the tab silently doesn't switch in that case.
+	window.addEventListener( 'hashchange', function () {
+		activateTab( window.location.hash.slice( 1 ) );
+	} );
+
 	var search = document.querySelector( '.cop-alumni-search__input' );
 	if ( search ) {
 		search.addEventListener( 'input', function () {
