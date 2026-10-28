@@ -690,6 +690,18 @@
 	--wp--style--global--content-size: var(--container-max);
 }
 
+/* .site-main (above) already supplies the page's one horizontal gutter —
+   it's what insets the post-title (h1) from the viewport edge. But
+   theme.json's useRootPaddingAwareAlignments setting makes WP add a SECOND,
+   redundant gutter (.has-global-padding, via --wp--style--root--padding-*)
+   to post-content's own wrapper, since it's a top-level constrained-layout
+   block. Net effect: post-content renders inset further than the title
+   above it. Zero out the redundant inner layer so both sit flush. */
+.cop-page--generic .has-global-padding {
+	padding-left: 0;
+	padding-right: 0;
+}
+
 .cop-page__title {
 	font-family: var(--font-display);
 	font-size: var(--fs-display-lg);
