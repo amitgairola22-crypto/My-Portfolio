@@ -53,10 +53,10 @@ $cop_passes_fallback = array(
 	),
 	array(
 		'name'     => 'Single Day Tickets',
-		'price'    => 'TBA',
-		'unit'     => '',
+		'price'    => '$35–$40',
+		'unit'     => 'per day',
 		'featured' => false,
-		'includes' => array( 'On sale September 14, 2026', 'Pricing announced at on-sale' ),
+		'includes' => array( 'Day 1–4: $35', 'Day 5–6: $40', 'On sale September 14, 2026' ),
 		'note'     => 'On sale Sept 14',
 		'cta'      => null,
 	),
