@@ -52,7 +52,6 @@ defined( 'ABSPATH' ) || exit;
 			<a href="<?php echo esc_url( home_url( '/visit/coaches-scouts/' ) ); ?>"><?php esc_html_e( 'Coaches & Scouts', 'my-ollie-child' ); ?></a>
 		</div>
 	</details>
-	<a class="cop-mobile-nav__link" href="<?php echo esc_url( home_url( '/news/' ) ); ?>"><?php esc_html_e( 'News', 'my-ollie-child' ); ?></a>
 
 	<details class="cop-mobile-nav__group">
 		<summary class="cop-mobile-nav__link"><?php esc_html_e( 'About', 'my-ollie-child' ); ?><?php echo cop_icon( 'chevron-down', 16, 'cop-mobile-nav__chevron' ); ?></summary>
