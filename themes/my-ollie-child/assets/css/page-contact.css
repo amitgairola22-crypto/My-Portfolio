@@ -101,32 +101,53 @@
 	color: var(--text-muted);
 	margin-bottom: 4px;
 }
-.cop-contact-form input[type="text"],
-.cop-contact-form input[type="email"],
-.cop-contact-form input[type="tel"],
-.cop-contact-form select,
-.cop-contact-form textarea {
+/* Gravity Forms' own theme CSS (gform_basic-css / gform_theme-css) enqueues
+   after this stylesheet and scopes its input/select rules to
+   .gform_wrapper.gravity-theme, which ties or beats our specificity — so
+   these need the .gform_wrapper prefix (to match or exceed it) plus
+   !important (consistent with the grid overrides above and elsewhere in
+   this theme) to actually win. Plain background/border without !important
+   here was being silently overridden, leaving native white GF inputs. */
+.cop-contact-form .gform_wrapper input[type="text"],
+.cop-contact-form .gform_wrapper input[type="email"],
+.cop-contact-form .gform_wrapper input[type="tel"],
+.cop-contact-form .gform_wrapper select,
+.cop-contact-form .gform_wrapper textarea {
 	width: 100%;
 	padding: 0 12px;
-	background: var(--surface-card);
-	border: 1px solid var(--border-default);
+	background: var(--surface-card) !important;
+	border: 1px solid var(--border-default) !important;
 	border-radius: var(--radius-sm);
-	color: var(--text-body);
+	color: var(--text-body) !important;
 	font-family: var(--font-body);
 	font-size: 14px;
 	box-shadow: none;
 }
-.cop-contact-form input[type="text"],
-.cop-contact-form input[type="email"],
-.cop-contact-form input[type="tel"],
-.cop-contact-form select {
+.cop-contact-form .gform_wrapper input[type="text"],
+.cop-contact-form .gform_wrapper input[type="email"],
+.cop-contact-form .gform_wrapper input[type="tel"],
+.cop-contact-form .gform_wrapper select {
 	height: 40px;
 }
-.cop-contact-form textarea {
+.cop-contact-form .gform_wrapper textarea {
 	padding-top: 10px;
 	padding-bottom: 10px;
 	min-height: 120px;
 	resize: vertical;
+}
+/* The background shorthand above resets background-image to none, which
+   wipes GF's own dropdown-arrow icon along with its white fill — so redraw
+   a custom chevron (gold-400, matching the rest of the site's accent) and
+   switch off native appearance so it renders consistently cross-browser. */
+.cop-contact-form .gform_wrapper select {
+	appearance: none;
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	padding-right: 36px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23EFC65C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 6 8 10 12 6'/%3E%3C/svg%3E") !important;
+	background-repeat: no-repeat !important;
+	background-position: right 10px center !important;
+	background-size: 16px 16px !important;
 }
 .cop-contact-form .gform_footer {
 	margin: 0;
