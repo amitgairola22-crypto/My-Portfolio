@@ -51,7 +51,7 @@ $cop_columns = array(
 		'heading' => __( 'About', 'my-ollie-child' ),
 		'links'   => array(
 			array( 'label' => __( 'History', 'my-ollie-child' ), 'href' => '/about/' ),
-			array( 'label' => __( 'Sponsors', 'my-ollie-child' ), 'href' => '/#sponsors' ),
+			array( 'label' => __( 'Sponsors', 'my-ollie-child' ), 'href' => '/sponsors/' ),
 			array( 'label' => __( 'Media inquiries', 'my-ollie-child' ), 'href' => '/about/#media' ),
 			array( 'label' => __( 'Volunteer', 'my-ollie-child' ), 'href' => '/about/#volunteer' ),
 		),
