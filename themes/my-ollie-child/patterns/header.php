@@ -71,6 +71,7 @@ has no attributes to validate against, so there's nothing to "recover". -->
 			<!-- wp:navigation-submenu {"label":"About","type":"custom","url":"/about/"} -->
 				<!-- wp:navigation-link {"label":"History","type":"custom","url":"/about/"} /-->
 				<!-- wp:navigation-link {"label":"Where are they now","type":"custom","url":"/about/#alumni"} /-->
+				<!-- wp:navigation-link {"label":"Board of Directors","type":"custom","url":"/about/board-of-directors/"} /-->
 			<!-- /wp:navigation-submenu -->
 		<!-- /wp:navigation -->
 

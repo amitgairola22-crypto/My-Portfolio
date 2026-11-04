@@ -58,6 +58,7 @@ defined( 'ABSPATH' ) || exit;
 		<div class="cop-mobile-nav__sublist">
 			<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'History', 'my-ollie-child' ); ?></a>
 			<a href="<?php echo esc_url( home_url( '/about/#alumni' ) ); ?>"><?php esc_html_e( 'Where are they now', 'my-ollie-child' ); ?></a>
+			<a href="<?php echo esc_url( home_url( '/about/board-of-directors/' ) ); ?>"><?php esc_html_e( 'Board of Directors', 'my-ollie-child' ); ?></a>
 		</div>
 	</details>
 </div>
