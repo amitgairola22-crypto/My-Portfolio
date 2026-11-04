@@ -80,6 +80,13 @@ function cop_enqueue_tokens() {
 		filemtime( get_stylesheet_directory() . '/assets/css/page-news.css' )
 	);
 
+	wp_enqueue_style(
+		'cop-page-contact',
+		get_stylesheet_directory_uri() . '/assets/css/page-contact.css',
+		array( 'cop-tokens' ),
+		filemtime( get_stylesheet_directory() . '/assets/css/page-contact.css' )
+	);
+
 	wp_enqueue_script(
 		'cop-page-about',
 		get_stylesheet_directory_uri() . '/assets/js/page-about.js',
@@ -101,6 +108,7 @@ add_action( 'after_setup_theme', 'cop_add_editor_tokens' );
 function cop_add_editor_tokens() {
 	add_editor_style( 'assets/css/tokens.css' );
 	add_editor_style( 'assets/css/site-chrome.css' );
+	add_editor_style( 'assets/css/page-contact.css' );
 }
 
 add_action( 'wp_enqueue_scripts', 'cop_enqueue_styles' );

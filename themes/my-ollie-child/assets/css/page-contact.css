@@ -1,0 +1,178 @@
+/* ===== Contact page (page-contact, plain Gutenberg content) =====
+   Markup: wp:group className cop-contact-grid wrapping two wp:group
+   className cop-contact-card blocks (kicker paragraph, h3 name/title,
+   wp:buttons mailto/tel links using is-style-cop-gold). Below the grid,
+   Gravity Forms form id 2 ("Contact") is embedded via a plain wp:shortcode
+   block ([gravityform id="2" title="false" description="false"]) inside a
+   wp:group className cop-contact-form wrapper — styled here to match the
+   site's existing GF treatment (see page-tickets.css's .cop-tix-email__form
+   for the same pattern), generalized to cover form 2's actual fields: an
+   advanced Name field (first/last only visible), Email, a "Reason for
+   Contact" select, and a message textarea. */
+
+.cop-contact-grid {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+	gap: var(--sp-4) var(--sp-5) !important;
+	margin-top: var(--sp-4);
+}
+.cop-contact-card {
+	background: var(--surface-card);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-card);
+	padding: var(--sp-4);
+	display: flex;
+	flex-direction: column;
+}
+.cop-contact-card__kicker {
+	font-family: var(--font-body);
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--text-secondary);
+	margin: 0 0 var(--sp-2);
+}
+.cop-contact-card .wp-block-heading {
+	margin: 0 0 var(--sp-2);
+}
+.cop-contact-card .wp-block-buttons {
+	margin-top: auto;
+	padding-top: var(--sp-2);
+	gap: 8px;
+}
+
+@media (max-width: 480px) {
+	.cop-contact-grid {
+		grid-template-columns: 1fr !important;
+	}
+}
+
+/* Gravity Forms (form id 2) */
+.cop-contact-form {
+	margin-top: var(--sp-6);
+	padding-top: var(--sp-4);
+	border-top: 1px solid var(--border-subtle);
+}
+.cop-contact-form .gform_wrapper {
+	margin: 0;
+	max-width: 560px;
+}
+.cop-contact-form .gform_heading {
+	display: none; /* belt-and-suspenders: shortcode already passes title="false" description="false" */
+}
+.cop-contact-form form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+.cop-contact-form .gform_body {
+	min-width: 0;
+}
+.cop-contact-form .gfield {
+	margin: 0;
+	list-style: none;
+}
+.cop-contact-form .gfield_label,
+.cop-contact-form .gform-field-label__text,
+.cop-contact-form legend.gfield_label {
+	display: block;
+	font-family: var(--font-body);
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+	margin-bottom: 6px;
+}
+.cop-contact-form .ginput_complex {
+	display: flex;
+	gap: 12px;
+}
+.cop-contact-form .ginput_complex span {
+	flex: 1 1 0;
+	margin: 0;
+}
+.cop-contact-form .ginput_complex label {
+	display: block;
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+	margin-bottom: 4px;
+}
+.cop-contact-form input[type="text"],
+.cop-contact-form input[type="email"],
+.cop-contact-form input[type="tel"],
+.cop-contact-form select,
+.cop-contact-form textarea {
+	width: 100%;
+	padding: 0 12px;
+	background: var(--surface-card);
+	border: 1px solid var(--border-default);
+	border-radius: var(--radius-sm);
+	color: var(--text-body);
+	font-family: var(--font-body);
+	font-size: 14px;
+	box-shadow: none;
+}
+.cop-contact-form input[type="text"],
+.cop-contact-form input[type="email"],
+.cop-contact-form input[type="tel"],
+.cop-contact-form select {
+	height: 40px;
+}
+.cop-contact-form textarea {
+	padding-top: 10px;
+	padding-bottom: 10px;
+	min-height: 120px;
+	resize: vertical;
+}
+.cop-contact-form .gform_footer {
+	margin: 0;
+	padding: 0;
+}
+.cop-contact-form .gform_button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	height: 44px;
+	padding: 0 18px;
+	font-family: var(--font-body);
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	border-radius: var(--radius-sm);
+	background: var(--gold-500);
+	color: var(--text-on-gold);
+	border: 1px solid var(--gold-500);
+	cursor: pointer;
+	white-space: nowrap;
+	transition: var(--transition-control);
+	align-self: flex-start;
+}
+.cop-contact-form .gform_button:hover {
+	background: var(--gold-400);
+	border-color: var(--gold-400);
+	box-shadow: var(--shadow-gold-glow);
+}
+.cop-contact-form .gform_button:active {
+	background: var(--gold-600);
+	border-color: var(--gold-600);
+	box-shadow: none;
+}
+.cop-contact-form .validation_error,
+.cop-contact-form .gfield_description.validation_message {
+	font-size: 12px;
+	color: var(--accent-400);
+	margin-top: 4px;
+}
+
+@media (max-width: 480px) {
+	.cop-contact-form .ginput_complex {
+		flex-direction: column;
+		gap: 10px;
+	}
+}
