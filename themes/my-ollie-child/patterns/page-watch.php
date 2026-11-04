@@ -47,7 +47,7 @@ usort( $cop_tv_games, function ( $a, $b ) {
 		</div>
 		<h1 class="cop-watch-hero__title"><?php echo esc_html( $cop_hero_title1 ); ?><br /><span><?php echo esc_html( $cop_hero_title2 ); ?></span></h1>
 		<p class="cop-watch-hero__lede"><?php echo esc_html( $cop_hero_lede ); ?></p>
-		<a class="cop-btn-gold cop-watch-hero__cta" href="<?php echo esc_url( get_field( 'tickets_url', 'option' ) ?: home_url( '/tickets/' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php echo cop_icon( 'ticket', 16 ); ?> <?php echo esc_html( $cop_hero_cta_label ); ?></a>
+		<a class="cop-btn-gold cop-watch-hero__cta" href="<?php echo esc_url( home_url( '/tickets/' ) ); ?>"><?php echo cop_icon( 'ticket', 16 ); ?> <?php echo esc_html( $cop_hero_cta_label ); ?></a>
 	</div>
 </section>
 

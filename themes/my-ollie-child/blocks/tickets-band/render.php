@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 $cop_tiers        = get_field( 'ticket_tiers', 'option' ) ?: array();
 $cop_advance      = get_field( 'advance_sales', 'option' );
 $cop_single_onsale = get_field( 'single_day_onsale', 'option' );
-$cop_tickets_url  = get_field( 'tickets_url', 'option' ) ?: '#';
+$cop_tickets_url  = home_url( '/tickets/' );
 ?>
 <section class="cop-tickets">
 	<div class="cop-tickets__container">
@@ -28,7 +28,7 @@ $cop_tickets_url  = get_field( 'tickets_url', 'option' ) ?: '#';
 					the six-day pass is the only way to guarantee every session.
 				</p>
 				<div class="cop-tickets-band__actions">
-					<a class="cop-btn-gold" href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo cop_icon( 'ticket', 16 ); ?> Buy tickets</a>
+					<a class="cop-btn-gold" href="<?php echo esc_url( $cop_tickets_url ); ?>"><?php echo cop_icon( 'ticket', 16 ); ?> Buy tickets</a>
 					<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/tickets/groups/' ) ); ?>">Group &amp; hospitality <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
 				</div>
 			</div>

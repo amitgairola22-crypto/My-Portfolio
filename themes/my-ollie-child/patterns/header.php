@@ -20,8 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$cop_tickets_url = function_exists( 'get_field' ) ? get_field( 'tickets_url', 'option' ) : '';
-$cop_tickets_href = $cop_tickets_url ?: home_url( '/tickets/' );
+$cop_tickets_href = home_url( '/tickets/' );
 $cop_logo_src     = get_stylesheet_directory_uri() . '/assets/images/logo-50th.webp';
 $cop_icons        = get_stylesheet_directory_uri() . '/assets/icons';
 $cop_milestone    = function_exists( 'get_field' ) ? get_field( 'milestone', 'option' ) : '';
@@ -84,7 +83,7 @@ has no attributes to validate against, so there's nothing to "recover". -->
 					<button type="submit" class="cop-search__submit" aria-label="<?php esc_attr_e( 'Submit search', 'my-ollie-child' ); ?>"><?php echo $cop_search_svg; // phpcs:ignore -- static trusted SVG ?></button>
 				</form>
 			</span>
-			<a class="cop-btn-gold" href="<?php echo esc_url( $cop_tickets_href ); ?>" target="_blank" rel="noopener noreferrer"><?php echo $cop_ticket_svg; // phpcs:ignore -- static trusted SVG ?><?php esc_html_e( 'Tickets', 'my-ollie-child' ); ?></a>
+			<a class="cop-btn-gold" href="<?php echo esc_url( $cop_tickets_href ); ?>"><?php echo $cop_ticket_svg; // phpcs:ignore -- static trusted SVG ?><?php esc_html_e( 'Tickets', 'my-ollie-child' ); ?></a>
 		</span>
 
 	</div>

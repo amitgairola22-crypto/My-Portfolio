@@ -67,7 +67,7 @@ foreach ( $cop_team_posts as $p ) {
 
 $cop_milestone   = get_field( 'milestone', 'option' ) ?: '53rd Annual';
 $cop_date_label  = get_field( 'date_label', 'option' ) ?: 'Dec. 18–23, 2026';
-$cop_tickets_url = get_field( 'tickets_url', 'option' ) ?: '#';
+$cop_tickets_url = home_url( '/tickets/' );
 $cop_phase       = cop_current_phase();
 
 // "53rd Annual" (the kicker's ordinal form) -> "53 years" (the preseason
@@ -97,7 +97,7 @@ $cop_milestone_years = preg_match( '/\d+/', $cop_milestone, $m ) ? $m[0] . ' yea
 			<?php echo do_blocks( '<!-- wp:cop/countdown /-->' ); // phpcs:ignore ?>
 
 			<div class="cop-hero__actions">
-				<a class="cop-btn-gold" href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo cop_icon( 'ticket', 16 ); ?> Get tickets</a>
+				<a class="cop-btn-gold" href="<?php echo esc_url( $cop_tickets_url ); ?>"><?php echo cop_icon( 'ticket', 16 ); ?> Get tickets</a>
 				<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/year/2025/' ) ); ?>">2025 results <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
 				<div class="cop-hero__watch-cta">
 					<a class="cop-btn-ghost cop-btn-ghost--lg" href="<?php echo esc_url( home_url( '/watch/' ) ); ?>"><?php echo cop_icon( 'tv', 16 ); ?> How to watch</a>
@@ -131,7 +131,7 @@ $cop_milestone_years = preg_match( '/\d+/', $cop_milestone, $m ) ? $m[0] . ' yea
 				<p class="cop-hero__lede">Twenty-eight of the nation's best high school programs meet in Fort Myers for six days of basketball at Suncoast Credit Union Arena.</p>
 
 				<div class="cop-hero__actions">
-					<a class="cop-btn-gold" href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo cop_icon( 'ticket', 16 ); ?> Get tickets</a>
+					<a class="cop-btn-gold" href="<?php echo esc_url( $cop_tickets_url ); ?>"><?php echo cop_icon( 'ticket', 16 ); ?> Get tickets</a>
 					<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/scores/' ) ); ?>">Full schedule <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
 					<div class="cop-hero__watch-cta">
 					<a class="cop-btn-ghost cop-btn-ghost--lg" href="<?php echo esc_url( home_url( '/watch/' ) ); ?>"><?php echo cop_icon( 'tv', 16 ); ?> How to watch</a>
@@ -162,7 +162,7 @@ $cop_milestone_years = preg_match( '/\d+/', $cop_milestone, $m ) ? $m[0] . ' yea
 				</div>
 				<div class="cop-hero__panel-actions">
 					<a class="cop-btn-gold" href="<?php echo esc_url( home_url( '/year/2025/' ) ); ?>">Championship box score</a>
-					<a class="cop-btn-secondary" href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer">Tickets for 2026</a>
+					<a class="cop-btn-secondary" href="<?php echo esc_url( $cop_tickets_url ); ?>">Tickets for 2026</a>
 				</div>
 			</aside>
 		</div>
