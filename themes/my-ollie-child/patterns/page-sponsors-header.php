@@ -39,7 +39,7 @@ $cop_partners = get_posts( array(
 	) ),
 ) );
 ?>
-<section class="cop-sponsors-page-header" id="our-sponsors">
+<section class="cop-sponsors-page-header" id="our-sponsors" data-theme="light">
 	<div class="cop-sponsors-page-header__container">
 
 		<?php if ( $cop_gold ) : ?>

@@ -1109,8 +1109,8 @@
 /* ===== Sponsors page header (Our sponsors logo section) ===== */
 
 .cop-sponsors-page-header {
-	background: var(--grad-chyron);
-	border-bottom: 1px solid var(--border-subtle);
+	background: var(--n-100, #F4F1EB);
+	border-bottom: 1px solid rgba(11,10,8,.10);
 	padding: 44px 0 48px;
 }
 .cop-sponsors-page-header__container {
@@ -1141,7 +1141,7 @@
 	font-weight: 700;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
-	color: var(--text-muted);
+	color: var(--n-500, #6F675A);
 	margin-bottom: 16px;
 }
 .cop-sponsors-page-header__logos {
