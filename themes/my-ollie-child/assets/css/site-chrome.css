@@ -679,22 +679,6 @@
 	min-height: 60vh;
 	padding: var(--sp-8) var(--gutter-desktop) var(--sp-10) !important;
 }
-/* Sponsors page: remove max-width so the Gold/Partners bands can be truly
-   full-bleed. The logo and packages groups each handle their own max-width
-   via Gutenberg's constrained layout. */
-.cop-page--sponsors.site-main {
-	max-width: none !important;
-	margin-left: 0 !important;
-	margin-right: 0 !important;
-}
-/* Gutenberg adds has-global-padding (32px) to alignfull blocks, which puts
-   content at x=32px. The header content starts at x=66.5px
-   (centered 1280px container + 32px gutter). Override so the Gold/Partners
-   section content aligns with the rest of the page. */
-.cop-page--sponsors .alignfull.has-global-padding {
-	padding-left: calc((100% - min(100%, var(--container-max))) / 2 + var(--gutter-desktop)) !important;
-	padding-right: calc((100% - min(100%, var(--container-max))) / 2 + var(--gutter-desktop)) !important;
-}
 
 /* Generic plain-Gutenberg pages (Hotels, Directions, Coaches & Scouts, etc.)
    with no dedicated pattern/template fall back to this file's page.html,
@@ -1040,6 +1024,11 @@
    wp:paragraph cop-sponsor-card__subtitle, inclusions as a plain wp:list).
    Add is-style-cop-gold-border (className cop-sponsor-card--exec) to mark
    the Executive-tier cards. */
+
+/* Lift the 680px reading-width cap so sponsor content spans the full wide width */
+.page-template-page-sponsors .is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)) {
+	max-width: var(--container-max);
+}
 
 .cop-sponsor-grid {
 	display: grid !important;
