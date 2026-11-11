@@ -87,22 +87,107 @@ $cop_champions = array(
 	array( '2024', 'Miami Columbus (Fla.)', '4-0' ),
 );
 
-/* NBA alumni, verbatim from the prototype's own window.COP_ABOUT.alumni —
- * see the file doc comment above for sourcing/accuracy caveats. */
-$cop_alumni = array(
-	array( 'name' => 'Bam Adebayo', 'school' => 'High Point Christian', 'state' => 'N.C.', 'team' => 'Miami Heat', 'conf' => 'East' ),
-	array( 'name' => 'Cole Anthony', 'school' => 'Archbishop Molloy', 'state' => 'N.Y.', 'team' => 'Orlando Magic', 'conf' => 'East' ),
-	array( 'name' => 'LaMelo Ball', 'school' => 'Chino Hills', 'state' => 'Calif.', 'team' => 'Charlotte Hornets', 'conf' => 'East', 'roy' => '2020–21' ),
-	array( 'name' => 'Lonzo Ball', 'school' => 'Chino Hills', 'state' => 'Calif.', 'team' => 'Chicago Bulls', 'conf' => 'East' ),
-	array( 'name' => 'Paolo Banchero', 'school' => "Seattle O'Dea", 'state' => 'Wash.', 'team' => 'Orlando Magic', 'conf' => 'East', 'first' => 'No. 1 pick, 2022', 'roy' => '2022–23' ),
-	array( 'name' => 'Scottie Barnes', 'school' => 'University School / Montverde', 'state' => 'Fla.', 'team' => 'Toronto Raptors', 'conf' => 'East' ),
-	array( 'name' => 'R.J. Barrett', 'school' => 'Montverde Academy', 'state' => 'Fla.', 'team' => 'Toronto Raptors', 'conf' => 'East' ),
-	array( 'name' => 'Malik Beasley', 'school' => 'Alpharetta St. Francis', 'state' => 'Ga.', 'team' => 'Detroit Pistons', 'conf' => 'East' ),
-	array( 'name' => 'Jaylen Brown', 'school' => 'Marietta Wheeler', 'state' => 'Ga.', 'team' => 'Boston Celtics', 'conf' => 'East' ),
-	array( 'name' => 'Jared Butler', 'school' => 'Riverside Academy', 'state' => 'La.', 'team' => 'Washington Wizards', 'conf' => 'East' ),
+/* NBA alumni — updated November 9, 2026 from client's current player list.
+ * Eastern Conference (47 counted) + Western Conference (38 counted + 4 shown
+ * from the canceled 2020 Classic, marked with note). Total cards: 89. */
+$cop_alumni_east = array(
+	array( 'name' => 'Bam Adebayo',              'then' => 'High Point Christian NC',         'now' => 'Miami Heat · East',                 'note' => '' ),
+	array( 'name' => 'Grayson Allen',             'then' => 'Jacksonville Providence FL',      'now' => 'Charlotte Hornets · East',          'note' => '' ),
+	array( 'name' => 'Nickeil Alexander-Walker',  'then' => 'Hamilton Heights TN',             'now' => 'Atlanta Hawks · East',              'note' => '' ),
+	array( 'name' => 'Kyle Anderson',             'then' => 'Paterson Catholic NJ',            'now' => 'Toronto Raptors · East',            'note' => '' ),
+	array( 'name' => 'Deandre Ayton',             'then' => 'Phoenix Hillcrest AZ',            'now' => 'Washington Wizards · East',         'note' => '' ),
+	array( 'name' => 'Paolo Banchero',            'then' => "Seattle O'Dea WA",                'now' => 'Orlando Magic · East',              'note' => '' ),
+	array( 'name' => 'Scottie Barnes',            'then' => 'University Sch/Montverde FL',     'now' => 'Toronto Raptors · East',            'note' => '' ),
+	array( 'name' => 'R.J. Barrett',              'then' => 'Montverde Academy FL',            'now' => 'Toronto Raptors · East',            'note' => '' ),
+	array( 'name' => 'Jaden Bradley',             'then' => 'IMG Academy FL',                  'now' => 'Toronto Raptors · East',            'note' => 'NBA rookie' ),
+	array( 'name' => 'Jaylen Brown',              'then' => 'Marietta Wheeler GA',             'now' => 'Philadelphia 76ers · East',         'note' => '' ),
+	array( 'name' => 'Mikel Brown, Jr.',          'then' => 'Daytona Beach DME Academy FL',   'now' => 'Brooklyn Nets · East',              'note' => 'NBA rookie' ),
+	array( 'name' => 'Carlton "Bub" Carrington',  'then' => 'Baltimore St. Frances MD',        'now' => 'Washington Wizards · East',         'note' => '' ),
+	array( 'name' => 'Wendell Carter, Jr.',       'then' => 'Atlanta Pace Academy GA',         'now' => 'Orlando Magic · East',              'note' => '' ),
+	array( 'name' => 'Chris Cenac, Jr.',          'then' => 'New Orleans Isadore Newman LA',   'now' => 'Boston Celtics · East',             'note' => 'NBA rookie' ),
+	array( 'name' => 'Cade Cunningham',           'then' => 'Montverde Academy FL',            'now' => 'Detroit Pistons · East',            'note' => '' ),
+	array( 'name' => 'Moussa Diabate',            'then' => 'IMG Academy FL',                  'now' => 'Charlotte Hornets · East',          'note' => '' ),
+	array( 'name' => 'Jalen Duren',               'then' => 'Philadelphia Roman Catholic PA',  'now' => 'Detroit Pistons · East',            'note' => '' ),
+	array( 'name' => 'Justin Edwards',            'then' => 'Philadelphia Imhotep PA',         'now' => 'Philadelphia 76ers · East',         'note' => '' ),
+	array( 'name' => 'VJ Edgecombe',              'then' => 'Long Island Lutheran NY',         'now' => 'Philadelphia 76ers · East',         'note' => '' ),
+	array( 'name' => 'Joel Embiid',               'then' => 'Montverde Academy FL',            'now' => 'Philadelphia 76ers · East',         'note' => '' ),
+	array( 'name' => 'Luka Garza',                'then' => 'Washington Maret DC',             'now' => 'Boston Celtics · East',             'note' => '' ),
+	array( 'name' => 'Jalen Johnson',             'then' => 'IMG Academy FL',                  'now' => 'Atlanta Hawks · East',              'note' => 'Sidelined during City of Palms' ),
+	array( 'name' => 'Tre Johnson',               'then' => 'Lake Highlands TX/Link Academy MO', 'now' => 'Washington Wizards · East',       'note' => '' ),
+	array( 'name' => 'Tre Mann',                  'then' => 'The Villages FL',                 'now' => 'Washington Wizards · East',         'note' => '' ),
+	array( 'name' => 'Liam McNeeley',             'then' => 'Montverde Academy FL',            'now' => 'Charlotte Hornets · East',          'note' => '' ),
+	array( 'name' => 'Dillon Mitchell',           'then' => 'Montverde Academy FL',            'now' => 'Boston Celtics · East',             'note' => 'NBA rookie' ),
+	array( 'name' => 'Donovan Mitchell',          'then' => 'Brewster Academy NH',             'now' => 'Cleveland Cavaliers · East',        'note' => '' ),
+	array( 'name' => 'Andrew Nembhard',           'then' => 'Montverde Academy FL',            'now' => 'Indiana Pacers · East',             'note' => '' ),
+	array( 'name' => 'Asa Newell',                'then' => 'Choctawhatchee/Montverde FL',     'now' => 'Atlanta Hawks · East',              'note' => '' ),
+	array( 'name' => 'Onyeka Okongwu',            'then' => 'Chino Hills CA',                  'now' => 'Atlanta Hawks · East',              'note' => '' ),
+	array( 'name' => 'Isaac Okoro',               'then' => 'Powder Springs McEachern GA',     'now' => 'Chicago Bulls · East',              'note' => '' ),
+	array( 'name' => 'Felix Okpara',              'then' => 'Hamilton Heights TN',             'now' => 'Washington Wizards · East',         'note' => 'NBA rookie' ),
+	array( 'name' => 'Labaron Philon, Jr.',       'then' => 'Branson Link Academy MO',         'now' => 'Philadelphia 76ers · East',         'note' => 'NBA rookie' ),
+	array( 'name' => 'Michael Porter, Jr.',       'then' => 'Columbia Father Tolton MO',       'now' => 'Brooklyn Nets · East',              'note' => '' ),
+	array( 'name' => 'Julius Randle',             'then' => 'Prestonwood Christian TX',        'now' => 'Brooklyn Nets · East',              'note' => '' ),
+	array( 'name' => 'Nick Richards',             'then' => 'Hillside Patrick School NJ',      'now' => 'Miami Heat · East',                 'note' => '' ),
+	array( 'name' => 'Jase Richardson',           'then' => 'Miami Columbus FL',               'now' => 'Orlando Magic · East',              'note' => '' ),
+	array( 'name' => "Day'Ron Sharpe",            'then' => 'Montverde Academy FL',            'now' => 'Brooklyn Nets · East',              'note' => '' ),
+	array( 'name' => 'Anfernee Simons',           'then' => 'Montverde Academy FL',            'now' => 'Philadelphia 76ers · East',         'note' => '' ),
+	array( 'name' => 'Jayson Tatum',              'then' => 'St. Louis Chaminade MO',          'now' => 'Boston Celtics · East',             'note' => '' ),
+	array( 'name' => 'Ernest Udeh, Jr.',          'then' => 'Orlando Dr. Phillips FL',         'now' => 'Cleveland Cavaliers · East',        'note' => 'NBA rookie' ),
+	array( 'name' => 'Jarace Walker',             'then' => 'IMG Academy FL',                  'now' => 'Indiana Pacers · East',             'note' => '' ),
+	array( "name" => "Ja'Kobe Walter",            'then' => 'Branson Link Academy MO',         'now' => 'Toronto Raptors · East',            'note' => '' ),
+	array( "name" => "Kel'el Ware",               'then' => 'North Little Rock AR',            'now' => 'Milwaukee Bucks · East',            'note' => '' ),
+	array( 'name' => 'Aaron Wiggins',             'then' => 'High Point Wesleyan Christian NC', 'now' => 'Atlanta Hawks · East',             'note' => '' ),
+	array( 'name' => 'Andrew Wiggins',            'then' => 'Huntington Prep WV',              'now' => 'Miami Heat · East',                 'note' => '' ),
+	array( 'name' => 'James Wiseman',             'then' => 'Memphis East TN',                 'now' => 'New York Knicks · East',            'note' => '' ),
 );
 
-$cop_also_played_here = array( 'LaMarcus Aldridge', 'Cade Cunningham', 'Joel Embiid', 'Cooper Flagg', 'Shai Gilgeous-Alexander', 'Kyrie Irving', 'Joe Johnson', 'Kevin Love', 'Julius Randle', 'Jayson Tatum', 'John Wall', 'Andrew Wiggins', 'Ben Simmons', 'DeAndre Ayton', 'Kwame Brown', 'Tyreke Evans' );
+$cop_alumni_west = array(
+	array( 'name' => 'Darius Acuff, Jr.',         'then' => 'IMG Academy FL',                  'now' => 'Sacramento Kings · West',           'note' => 'NBA rookie' ),
+	array( 'name' => 'Ace Bailey',                'then' => 'Powder Springs McEachern GA',     'now' => 'Utah Jazz · West',                  'note' => '' ),
+	array( 'name' => 'LaMelo Ball',               'then' => 'Chino Hills CA',                  'now' => 'Minnesota Timberwolves · West',      'note' => '' ),
+	array( 'name' => 'Mo Bamba',                  'then' => 'West Chester Westtown PA',        'now' => 'Utah Jazz · West',                  'note' => '' ),
+	array( 'name' => 'Charles Bassey',            'then' => 'San Antonio St. Anthony TX',      'now' => 'Golden State Warriors · West',       'note' => '' ),
+	array( 'name' => 'Cameron Boozer',            'then' => 'Miami Columbus FL',               'now' => 'Memphis Grizzlies · West',           'note' => 'NBA rookie' ),
+	array( 'name' => 'Tony Bradley',              'then' => 'Bartow FL',                       'now' => 'Utah Jazz · West',                  'note' => '' ),
+	array( 'name' => 'Dylan Cardwell',            'then' => 'Oak Hill Academy VA/McEachern GA', 'now' => 'Sacramento Kings · West',           'note' => '' ),
+	array( 'name' => 'Cameron Carr',              'then' => 'Branson Link Academy MO',         'now' => 'Los Angeles Lakers · West',         'note' => 'NBA rookie' ),
+	array( 'name' => 'Stephon Castle',            'then' => 'Covington Newton GA',             'now' => 'San Antonio Spurs · West',          'note' => '' ),
+	array( 'name' => 'Isaiah Collier',            'then' => 'Marietta Wheeler GA',             'now' => 'Utah Jazz · West',                  'note' => '' ),
+	array( 'name' => 'Zach Edey',                 'then' => 'IMG Academy FL',                  'now' => 'Memphis Grizzlies · West',           'note' => '' ),
+	array( 'name' => 'Cooper Flagg',              'then' => 'Montverde Academy FL',            'now' => 'Dallas Mavericks · West',           'note' => '' ),
+	array( 'name' => 'Darius Garland',            'then' => 'Nashville Brentwood Academy TN',  'now' => 'LA Clippers · West',                'note' => '' ),
+	array( 'name' => 'Keyonte George',            'then' => 'IMG Academy FL',                  'now' => 'Utah Jazz · West',                  'note' => '' ),
+	array( 'name' => 'Shai Gilgeous-Alexander',   'then' => 'Hamilton Heights TN',             'now' => 'Oklahoma City Thunder · West',       'note' => '' ),
+	array( 'name' => 'Josh Green',                'then' => 'IMG Academy FL',                  'now' => 'Utah Jazz · West',                  'note' => '' ),
+	array( 'name' => 'Dylan Harper',              'then' => 'Don Bosco Prep NJ',               'now' => 'San Antonio Spurs · West',          'note' => '' ),
+	array( 'name' => 'Scoot Henderson',           'then' => 'Marietta Kell GA',                'now' => 'Portland Trail Blazers · West',      'note' => 'Scheduled for 2020 City of Palms (canceled)' ),
+	array( 'name' => 'Taylor Hendricks',          'then' => 'University Sch/Calvary Chr FL',   'now' => 'Memphis Grizzlies · West',           'note' => '' ),
+	array( 'name' => 'Jett Howard',               'then' => 'University Sch/IMG FL',           'now' => 'Dallas Mavericks · West',           'note' => '' ),
+	array( 'name' => 'DaRon Holmes II',           'then' => 'Montverde Academy FL',            'now' => 'Denver Nuggets · West',             'note' => 'Scheduled for 2020 City of Palms (canceled)' ),
+	array( 'name' => 'Kyrie Irving',              'then' => 'Elizabeth St. Patrick NJ',        'now' => 'Dallas Mavericks · West',           'note' => 'Sidelined during City of Palms' ),
+	array( 'name' => 'Derrick Jones, Jr.',        'then' => 'Philadelphia Archbishop Carroll PA', 'now' => 'LA Clippers · West',             'note' => '' ),
+	array( 'name' => 'Dereck Lively',             'then' => 'Westtown PA',                     'now' => 'Dallas Mavericks · West',           'note' => 'Scheduled for 2020 City of Palms (canceled)' ),
+	array( 'name' => 'Sandro Mamukelashvili',     'then' => 'Montverde Academy FL',            'now' => 'Los Angeles Lakers · West',         'note' => '' ),
+	array( 'name' => 'Jared McCain',              'then' => 'Corona Centennial CA',            'now' => 'Oklahoma City Thunder · West',       'note' => '' ),
+	array( 'name' => 'Malik Monk',                'then' => 'Bentonville AR',                  'now' => 'Sacramento Kings · West',           'note' => '' ),
+	array( 'name' => 'Moses Moody',               'then' => 'Montverde Academy FL',            'now' => 'Golden State Warriors · West',       'note' => '' ),
+	array( 'name' => 'Ryan Nembhard',             'then' => 'Montverde Academy FL',            'now' => 'Denver Nuggets · West',             'note' => '' ),
+	array( 'name' => 'Georges Niang',             'then' => 'Tilton School NH',                'now' => 'Golden State Warriors · West',       'note' => '' ),
+	array( 'name' => 'Derik Queen',               'then' => 'Montverde Academy FL',            'now' => 'New Orleans Pelicans · West',        'note' => '' ),
+	array( 'name' => 'Julian Reese',              'then' => 'Baltimore St. Frances MD',        'now' => 'New Orleans Pelicans · West',        'note' => '' ),
+	array( 'name' => 'Collin Sexton',             'then' => 'Mableton Pebblebrook GA',         'now' => 'Los Angeles Lakers · West',         'note' => '' ),
+	array( 'name' => 'Shaedon Sharpe',            'then' => 'Sunrise Christian KS',            'now' => 'Portland Trail Blazers · West',      'note' => '' ),
+	array( 'name' => 'Reed Sheppard',             'then' => 'London North Laurel KY',          'now' => 'Houston Rockets · West',            'note' => '' ),
+	array( 'name' => 'Ben Simmons',               'then' => 'Montverde Academy FL',            'now' => 'Sacramento Kings · West',           'note' => '' ),
+	array( 'name' => 'Jabari Smith, Jr.',         'then' => 'Sandy Creek GA',                  'now' => 'Houston Rockets · West',            'note' => 'Scheduled for 2020 City of Palms (canceled)' ),
+	array( 'name' => 'Thomas Sorber',             'then' => 'Phila. Archbishop Ryan PA',       'now' => 'Oklahoma City Thunder · West',       'note' => 'NBA rookie' ),
+	array( 'name' => 'Bruce Thornton',            'then' => 'Alpharetta Milton GA',            'now' => 'Houston Rockets · West',            'note' => 'NBA rookie' ),
+	array( 'name' => 'Trendon Watford',           'then' => 'Mountain Brook AL',               'now' => 'New Orleans Pelicans · West',        'note' => '' ),
+	array( 'name' => 'Mark Williams',             'then' => 'IMG Academy FL',                  'now' => 'Phoenix Suns · West',               'note' => '' ),
+);
+
+$cop_alumni_legend = "Players marked \u{201c}Scheduled for 2020 City of Palms\u{201d} were set to play in the canceled 2020 Classic and are not counted in the 85.";
+
+$cop_also_played_here = array( 'LaMarcus Aldridge', 'Joe Johnson', 'Kevin Love', 'John Wall', 'Kwame Brown', 'Tyreke Evans' );
 ?>
 <section class="cop-about-hero">
 	<div class="cop-about-hero__container">
@@ -120,7 +205,7 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Cade Cunningham', 'Joel Emb
 
 		<div class="cop-about-tabs" role="tablist">
 			<button type="button" class="cop-about-tab cop-about-tab--active" data-tab="history" role="tab" aria-selected="true">History</button>
-			<button type="button" class="cop-about-tab" data-tab="alumni" role="tab" aria-selected="false">Where are they now <span class="cop-about-tab__count"><?php echo (int) count( $cop_alumni ); ?></span></button>
+			<button type="button" class="cop-about-tab" data-tab="alumni" role="tab" aria-selected="false">Where are they now <span class="cop-about-tab__count">85</span></button>
 		</div>
 
 		<div class="cop-about-panel" data-tab="history">
@@ -196,36 +281,46 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Cade Cunningham', 'Joel Emb
 		<div class="cop-about-panel" data-tab="alumni" hidden>
 
 			<?php cop_section_header( array( 'eyebrow' => 'NBA alumni', 'title' => 'Where are they now' ) ); ?>
-			<p class="cop-about-alumni-lede">As of Nov. 4, 2024, 87 former Classic players were on NBA rosters — close to one in every five players in the league. Each card shows the school that brought them to Fort Myers and where they play now.</p>
+			<p class="cop-about-alumni-lede">As of November 2026, 85 former City of Palms Classic players are on NBA rosters: 47 in the Eastern Conference and 38 in the Western Conference.</p>
+			<p class="cop-about-alumni-lede">Each card shows the school that brought them to Fort Myers and where they play now.</p>
 
 			<div class="cop-alumni-search">
 				<?php echo cop_icon( 'search', 16, 'cop-alumni-search__icon' ); ?>
 				<input type="text" class="cop-alumni-search__input" placeholder="Find an alum, school or team" aria-label="Find an alum, school or team" />
 			</div>
 
-			<div class="cop-alumni-grid">
-				<?php foreach ( $cop_alumni as $a ) :
-					$search_text = esc_attr( strtolower( $a['name'] . ' ' . $a['school'] . ' ' . $a['team'] ) );
-					?>
-					<div class="cop-alumni-card" data-search="<?php echo $search_text; ?>">
-						<?php if ( ! empty( $a['first'] ) || ! empty( $a['roy'] ) ) : ?>
-							<div class="cop-alumni-card__badges">
-								<?php if ( ! empty( $a['first'] ) ) : ?><span class="cop-alumni-card__badge"><?php echo esc_html( $a['first'] ); ?></span><?php endif; ?>
-								<?php if ( ! empty( $a['roy'] ) ) : ?><span class="cop-alumni-card__badge">ROY <?php echo esc_html( $a['roy'] ); ?></span><?php endif; ?>
+			<?php
+			$cop_alumni_groups = array(
+				array( 'heading' => 'Eastern Conference (47)', 'players' => $cop_alumni_east ),
+				array( 'heading' => 'Western Conference (38)', 'players' => $cop_alumni_west ),
+			);
+			foreach ( $cop_alumni_groups as $cop_group ) : ?>
+				<div class="cop-alumni-conf">
+					<h3 class="cop-alumni-conf__heading"><?php echo esc_html( $cop_group['heading'] ); ?></h3>
+					<div class="cop-alumni-grid">
+						<?php foreach ( $cop_group['players'] as $a ) :
+							$search_text = esc_attr( strtolower( $a['name'] . ' ' . $a['then'] . ' ' . $a['now'] ) );
+							?>
+							<div class="cop-alumni-card" data-search="<?php echo $search_text; ?>">
+								<span class="cop-alumni-card__name"><?php echo esc_html( $a['name'] ); ?></span>
+								<div class="cop-alumni-card__row">
+									<span class="cop-alumni-card__kicker">Then</span>
+									<span class="cop-alumni-card__value"><?php echo esc_html( $a['then'] ); ?></span>
+								</div>
+								<div class="cop-alumni-card__row">
+									<span class="cop-alumni-card__kicker">Now</span>
+									<span class="cop-alumni-card__value"><?php echo esc_html( $a['now'] ); ?></span>
+								</div>
+								<?php if ( $a['note'] ) : ?>
+									<span class="cop-alumni-card__note"><?php echo esc_html( $a['note'] ); ?></span>
+								<?php endif; ?>
 							</div>
-						<?php endif; ?>
-						<span class="cop-alumni-card__name"><?php echo esc_html( $a['name'] ); ?></span>
-						<div class="cop-alumni-card__row">
-							<span class="cop-alumni-card__kicker">Then</span>
-							<span class="cop-alumni-card__value"><?php echo esc_html( $a['school'] . ' (' . $a['state'] . ')' ); ?></span>
-						</div>
-						<div class="cop-alumni-card__row">
-							<span class="cop-alumni-card__kicker">Now</span>
-							<span class="cop-alumni-card__value"><?php echo esc_html( $a['team'] . ' · ' . $a['conf'] ); ?></span>
-						</div>
+						<?php endforeach; ?>
 					</div>
-				<?php endforeach; ?>
-			</div>
+				</div>
+			<?php endforeach; ?>
+
+			<p class="cop-alumni-legend"><?php echo esc_html( $cop_alumni_legend ); ?></p>
 
 			<div class="cop-alumni-also">
 				<span class="cop-alumni-also__title">Also played here</span>
