@@ -1106,65 +1106,36 @@
 	}
 }
 
-/* ===== Sponsors page header (Our sponsors logo section) ===== */
+/* ===== Sponsors page logo rows ===== */
+/* Colors and padding are set in Gutenberg block attributes.
+   Only the logo flex layout and image sizing live here. */
 
-.cop-sponsors-page-header {
-	padding: 40px 0 44px;
-}
-.cop-sponsors-page-header--dark {
-	background: var(--grad-chyron);
-	border-bottom: 1px solid var(--border-subtle);
-}
-.cop-sponsors-page-header--light {
-	background: #F4F1EB !important;
-	border-bottom: 1px solid rgba(11,10,8,.10);
-}
-.cop-sponsors-page-header__container {
-	max-width: var(--container-max);
-	margin: 0 auto;
-	padding: 0 var(--gutter-desktop);
-	display: flex;
-	flex-direction: column;
-	gap: 40px;
-}
-.cop-sponsors-packages {
-	max-width: var(--container-max);
-	margin: 0 auto;
-	padding: 56px var(--gutter-desktop) 64px;
-	box-sizing: border-box;
-}
-.cop-sponsors-page-header__group-label {
-	display: block;
-	font-family: var(--font-display);
-	font-size: 11px;
-	font-weight: 700;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	color: var(--text-muted);
-	margin-bottom: 16px;
-}
-.cop-sponsors-page-header__logos {
+.cop-sponsor-logos-gold,
+.cop-sponsor-logos-partners {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 12px 16px;
 	align-items: center;
 }
-.cop-sponsors-page-header__logos--gold {
+.cop-sponsor-logos-gold {
 	gap: 16px 24px;
 }
-.cop-sponsors-page-header__tile img {
+.cop-sponsor-logos-partners {
+	gap: 12px 16px;
+}
+.cop-sponsor-logos-gold img {
+	max-height: 60px;
+	width: auto;
+	max-width: 200px;
+}
+.cop-sponsor-logos-partners img {
 	max-height: 48px;
 	width: auto;
 	max-width: 160px;
 	opacity: 0.9;
 }
-.cop-sponsors-page-header__logos--gold .cop-sponsors-page-header__tile img {
-	max-height: 60px;
-	max-width: 200px;
-	opacity: 1;
-}
 @media (max-width: 600px) {
-	.cop-sponsors-page-header__logos {
+	.cop-sponsor-logos-gold,
+	.cop-sponsor-logos-partners {
 		gap: 10px;
 	}
 }
