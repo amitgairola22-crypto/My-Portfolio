@@ -39,11 +39,11 @@ $cop_partners = get_posts( array(
 	) ),
 ) );
 ?>
-<section class="cop-sponsors-page-header" id="our-sponsors" data-theme="light">
-	<div class="cop-sponsors-page-header__container">
+<div id="our-sponsors">
 
-		<?php if ( $cop_gold ) : ?>
-			<div class="cop-sponsors-page-header__group">
+	<?php if ( $cop_gold ) : ?>
+		<section class="cop-sponsors-page-header cop-sponsors-page-header--dark" data-theme="dark">
+			<div class="cop-sponsors-page-header__container">
 				<span class="cop-sponsors-page-header__group-label">Gold Sponsors</span>
 				<div class="cop-sponsors-page-header__logos cop-sponsors-page-header__logos--gold">
 					<?php foreach ( $cop_gold as $p ) :
@@ -62,10 +62,12 @@ $cop_partners = get_posts( array(
 					<?php endforeach; ?>
 				</div>
 			</div>
-		<?php endif; ?>
+		</section>
+	<?php endif; ?>
 
-		<?php if ( $cop_partners ) : ?>
-			<div class="cop-sponsors-page-header__group">
+	<?php if ( $cop_partners ) : ?>
+		<section class="cop-sponsors-page-header cop-sponsors-page-header--light" data-theme="light">
+			<div class="cop-sponsors-page-header__container">
 				<span class="cop-sponsors-page-header__group-label">Partners</span>
 				<div class="cop-sponsors-page-header__logos">
 					<?php foreach ( $cop_partners as $p ) :
@@ -84,7 +86,7 @@ $cop_partners = get_posts( array(
 					<?php endforeach; ?>
 				</div>
 			</div>
-		<?php endif; ?>
+		</section>
+	<?php endif; ?>
 
-	</div>
-</section>
+</div>
