@@ -9,6 +9,7 @@ require_once get_stylesheet_directory() . '/inc/blocks.php';
 require_once get_stylesheet_directory() . '/inc/homepage-switch.php';
 require_once get_stylesheet_directory() . '/inc/update-hotels-grid-2026.php';
 require_once get_stylesheet_directory() . '/inc/update-directions-columns-2026.php';
+require_once get_stylesheet_directory() . '/inc/migrate-sponsors-page-template.php';
 
 // The imported 2015-2021 News archive (122 real posts from the client's
 // old blog) has old social-media/video links scattered through it — any

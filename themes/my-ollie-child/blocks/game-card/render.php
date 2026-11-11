@@ -91,15 +91,18 @@ $round_terms = wp_get_object_terms( $game_id, 'cop_round', array( 'fields' => 'a
 $round_name  = ( $round_terms && ! is_wp_error( $round_terms ) ) ? $round_terms[0]->name : '';
 
 /* ── Tipoff display ── */
-$tipoff_display = '';
-$date_display   = '';
+$tipoff_display        = '';
+$tipoff_display_compact = '';
+$date_display          = '';
 if ( $tipoff_raw ) {
 	$dt = DateTime::createFromFormat( 'd/m/Y g:i a', $tipoff_raw, new DateTimeZone( 'America/New_York' ) );
 	if ( $dt ) {
-		$tipoff_display = $dt->format( 'g:i A' ) . ' ET';
-		$date_display   = $dt->format( 'D, M j' );
+		$tipoff_display        = $dt->format( 'g:i A' ) . ' ET';
+		$tipoff_display_compact = strtoupper( $dt->format( 'D' ) ) . ' ' . $tipoff_display;
+		$date_display          = $dt->format( 'D, M j' );
 	} else {
-		$tipoff_display = $tipoff_raw;
+		$tipoff_display        = $tipoff_raw;
+		$tipoff_display_compact = $tipoff_raw;
 	}
 }
 
@@ -166,7 +169,7 @@ $away_emph = $away_winner ? 'winner' : ( $home_winner ? 'none' : 'neutral' );
 			<?php elseif ( $status === 'final' ) : ?>
 				<span class="cop-game-card__final">Final</span>
 			<?php else : ?>
-				<span class="cop-game-card__tipoff"><?php echo esc_html( $tipoff_display ); ?></span>
+				<span class="cop-game-card__tipoff"><?php echo esc_html( $tipoff_display_compact ); ?></span>
 			<?php endif; ?>
 		</div>
 

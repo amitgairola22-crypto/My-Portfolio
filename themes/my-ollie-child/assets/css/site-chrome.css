@@ -731,7 +731,8 @@
 .cop-page--watch,
 .cop-page--year-2025,
 .cop-page--news,
-.cop-page--news-single {
+.cop-page--news-single,
+.cop-page--sponsors {
 	padding: 0 !important;
 }
 
@@ -1102,6 +1103,70 @@
 @media (max-width: 480px) {
 	.cop-sponsor-grid {
 		grid-template-columns: 1fr !important;
+	}
+}
+
+/* ===== Sponsors page header (Our sponsors logo section) ===== */
+
+.cop-sponsors-page-header {
+	background: var(--grad-chyron);
+	border-bottom: 1px solid var(--border-subtle);
+	padding: 44px 0 48px;
+}
+.cop-sponsors-page-header__container {
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 0 var(--gutter-desktop);
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+}
+.cop-page--sponsors .wp-block-post-content,
+.cop-page--sponsors .wp-block-post-content > * {
+	max-width: var(--container-max);
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: var(--gutter-desktop);
+	padding-right: var(--gutter-desktop);
+	box-sizing: border-box;
+}
+.cop-page--sponsors .wp-block-post-content {
+	padding-top: 56px;
+	padding-bottom: 64px;
+}
+.cop-sponsors-page-header__group-label {
+	display: block;
+	font-family: var(--font-display);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+	margin-bottom: 16px;
+}
+.cop-sponsors-page-header__logos {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 16px;
+	align-items: center;
+}
+.cop-sponsors-page-header__logos--gold {
+	gap: 16px 24px;
+}
+.cop-sponsors-page-header__tile img {
+	max-height: 48px;
+	width: auto;
+	max-width: 160px;
+	opacity: 0.9;
+}
+.cop-sponsors-page-header__logos--gold .cop-sponsors-page-header__tile img {
+	max-height: 60px;
+	max-width: 200px;
+	opacity: 1;
+}
+@media (max-width: 600px) {
+	.cop-sponsors-page-header__logos {
+		gap: 10px;
 	}
 }
 

@@ -31,7 +31,7 @@ $cop_supporting = get_posts( array(
 			'icon'         => 'handshake',
 			'title'        => 'Our partners',
 			'action_label' => 'All sponsors',
-			'action_href'  => home_url( '/sponsors/' ),
+			'action_href'  => home_url( '/sponsors/#our-sponsors' ),
 		) );
 		?>
 
@@ -57,7 +57,7 @@ $cop_supporting = get_posts( array(
 		<div class="cop-wall__cta">
 			<div class="cop-wall__cta-copy">
 				<span class="cop-wall__cta-kicker">Join our team</span>
-				<h2 class="cop-wall__cta-title">Become a sponsor</h2>
+				<h2 class="cop-wall__cta-title"><a href="<?php echo esc_url( home_url( '/sponsors/' ) ); ?>">Become a sponsor</a></h2>
 				<p class="cop-wall__cta-text">The Classic draws national coverage — ESPN, USA Today, MaxPreps — plus a week of local radio and broadcast promotion. Start an exclusive partnership with the #1 high school basketball tournament in the country.</p>
 				<div class="cop-wall__cta-actions">
 					<a class="cop-btn-gold" href="<?php echo esc_url( home_url( '/sponsors/deck/' ) ); ?>"><?php echo cop_icon( 'file-text', 16 ); ?> Sponsorship deck</a>
