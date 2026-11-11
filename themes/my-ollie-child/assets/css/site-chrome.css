@@ -679,6 +679,14 @@
 	min-height: 60vh;
 	padding: var(--sp-8) var(--gutter-desktop) var(--sp-10) !important;
 }
+/* Sponsors page: remove max-width so the Gold/Partners bands can be truly
+   full-bleed. The logo and packages groups each handle their own max-width
+   via Gutenberg's constrained layout. */
+.cop-page--sponsors.site-main {
+	max-width: none !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}
 
 /* Generic plain-Gutenberg pages (Hotels, Directions, Coaches & Scouts, etc.)
    with no dedicated pattern/template fall back to this file's page.html,
