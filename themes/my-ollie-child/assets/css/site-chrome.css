@@ -687,6 +687,14 @@
 	margin-left: 0 !important;
 	margin-right: 0 !important;
 }
+/* Gutenberg adds has-global-padding (32px) to alignfull blocks, which puts
+   content at x=32px. The header content starts at x=66.5px
+   (centered 1280px container + 32px gutter). Override so the Gold/Partners
+   section content aligns with the rest of the page. */
+.cop-page--sponsors .alignfull.has-global-padding {
+	padding-left: calc((100% - min(100%, var(--container-max))) / 2 + var(--gutter-desktop)) !important;
+	padding-right: calc((100% - min(100%, var(--container-max))) / 2 + var(--gutter-desktop)) !important;
+}
 
 /* Generic plain-Gutenberg pages (Hotels, Directions, Coaches & Scouts, etc.)
    with no dedicated pattern/template fall back to this file's page.html,
