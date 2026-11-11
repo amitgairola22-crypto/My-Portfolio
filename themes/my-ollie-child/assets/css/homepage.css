@@ -623,6 +623,35 @@
 	text-transform: uppercase;
 	color: var(--text-muted);
 }
+.cop-field__name-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.cop-field__logo-slot {
+	flex: 0 0 auto;
+}
+.cop-field__logo-slot img {
+	display: block;
+	width: 32px;
+	height: 32px;
+	object-fit: contain;
+}
+.cop-field__logo-mono {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	background: var(--n-800);
+	border: 1px solid var(--border-subtle);
+	font-family: var(--font-display);
+	font-size: 11px;
+	font-weight: 800;
+	letter-spacing: 0.04em;
+	color: var(--text-secondary);
+	flex-shrink: 0;
+}
 .cop-field__name {
 	margin: 0;
 	font-family: var(--font-display);

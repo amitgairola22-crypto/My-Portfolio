@@ -1,6 +1,6 @@
-<?php
+﻿<?php
 /**
- * TheField — the 28-team grid with a series filter, decompiled from
+ * TheField â€” the 28-team grid with a series filter, decompiled from
  * ui_kits/site-desktop/HomePreseason.jsx. Chip labels/order and the card's
  * left-border accent logic (gold for Classic, accent-red for local teams,
  * default otherwise) are the prototype's own, not invented.
@@ -36,7 +36,7 @@ $cop_teams = array();
 foreach ( $cop_team_posts as $p ) {
 	$cop_series_terms = wp_get_object_terms( $p->ID, 'cop_series', array( 'fields' => 'slugs' ) );
 	$cop_series_slug  = $cop_series_terms ? $cop_series_terms[0] : '';
-	// Skip Premiere-only teams (no Classic-week series assigned) — this grid is the Classic field.
+	// Skip Premiere-only teams (no Classic-week series assigned) â€” this grid is the Classic field.
 	if ( ! $cop_series_slug ) {
 		continue;
 	}
@@ -48,11 +48,12 @@ foreach ( $cop_team_posts as $p ) {
 		'note'       => get_field( 'note', $p->ID ),
 		'is_local'   => (bool) get_field( 'is_local', $p->ID ),
 		'series'     => $cop_series_slug,
+		'logo'       => get_field( 'logo', $p->ID ),
 	);
 }
 
-// Sort: series order first (classic → signature → sunshine → tipoff → thimlar),
-// then alphabetically by short_name within each group — matches the prototype.
+// Sort: series order first (classic â†’ signature â†’ sunshine â†’ tipoff â†’ thimlar),
+// then alphabetically by short_name within each group â€” matches the prototype.
 usort( $cop_teams, function ( $a, $b ) use ( $cop_series_order ) {
 	$ai = array_search( $a['series'], $cop_series_order, true );
 	$bi = array_search( $b['series'], $cop_series_order, true );
@@ -82,7 +83,7 @@ $cop_year_term = $cop_year_id ? get_term( $cop_year_id, 'cop_year' ) : null;
 	<div class="cop-field__container">
 		<?php
 		cop_section_header( array(
-			'eyebrow'      => 'The ' . ( $cop_year_term ? esc_html( $cop_year_term->name ) : '2026' ) . ' field · ' . count( $cop_teams ) . ' programs · ' . $cop_state_count . ' states',
+			'eyebrow'      => 'The ' . ( $cop_year_term ? esc_html( $cop_year_term->name ) : '2026' ) . ' field Â· ' . count( $cop_teams ) . ' programs Â· ' . $cop_state_count . ' states',
 			'icon'         => 'users',
 			'title'        => "Who's coming to Fort Myers",
 			'action_label' => 'Team pages',
@@ -97,16 +98,31 @@ $cop_year_term = $cop_year_id ? get_term( $cop_year_id, 'cop_year' ) : null;
 					continue;
 				}
 				?>
-				<button type="button" class="cop-field__chip" data-series="<?php echo esc_attr( $cop_slug ); ?>"><?php echo esc_html( $cop_series_short[ $cop_slug ] ); ?> · <?php echo (int) $cop_counts[ $cop_slug ]; ?></button>
+				<button type="button" class="cop-field__chip" data-series="<?php echo esc_attr( $cop_slug ); ?>"><?php echo esc_html( $cop_series_short[ $cop_slug ] ); ?> <?php echo (int) $cop_counts[ $cop_slug ]; ?></button>
 			<?php endforeach; ?>
 		</div>
 
 		<div class="cop-field__grid">
 			<?php foreach ( $cop_teams as $t ) : ?>
 				<a class="cop-field__card" href="<?php echo esc_url( get_permalink( $t['id'] ) ); ?>" data-series="<?php echo esc_attr( $t['series'] ); ?>" data-local="<?php echo $t['is_local'] ? '1' : '0'; ?>">
-					<span class="cop-field__eyebrow"><?php echo esc_html( $cop_series_short[ $t['series'] ] ?? $t['series'] ); ?><?php echo $t['is_local'] ? ' · Local' : ''; ?></span>
+					<span class="cop-field__eyebrow"><?php echo esc_html( $cop_series_short[ $t['series'] ] ?? $t['series'] ); ?><?php echo $t['is_local'] ? ' Â· Local' : ''; ?></span>
+					<div class="cop-field__name-row">
+					<?php
+					$cop_logo_url = '';
+					$cop_logo     = $t['logo'] ?? null;
+					if ( $cop_logo && is_array( $cop_logo ) ) $cop_logo_url = $cop_logo['url'] ?? '';
+					elseif ( $cop_logo ) $cop_logo_url = (string) $cop_logo;
+					?>
+					<div class="cop-field__logo-slot">
+						<?php if ( $cop_logo_url ) : ?>
+							<img src="<?php echo esc_url( $cop_logo_url ); ?>" alt="" loading="lazy" />
+						<?php else : ?>
+							<span class="cop-field__logo-mono"><?php echo esc_html( cop_gc_monogram( $t['short_name'] ) ); ?></span>
+						<?php endif; ?>
+					</div>
 					<h3 class="cop-field__name"><?php echo esc_html( $t['short_name'] ); ?></h3>
-					<span class="cop-field__meta"><?php echo esc_html( $t['city'] ); ?> · <span class="cop-field__record"><?php echo esc_html( $t['record'] ); ?></span></span>
+					</div>
+					<span class="cop-field__meta"><?php echo esc_html( $t['city'] ); ?> Â· <span class="cop-field__record"><?php echo esc_html( $t['record'] ); ?></span></span>
 					<?php if ( $t['note'] ) : ?>
 						<span class="cop-field__note"><?php echo esc_html( $t['note'] ); ?></span>
 					<?php endif; ?>
@@ -116,10 +132,10 @@ $cop_year_term = $cop_year_id ? get_term( $cop_year_id, 'cop_year' ) : null;
 
 		<div class="cop-field__footer">
 			<?php
-			cop_tag( get_field( 'date_label', 'option' ) ?: 'Dec. 18–23, 2026', 'calendar' );
+			cop_tag( get_field( 'date_label', 'option' ) ?: 'Dec. 18â€“23, 2026', 'calendar' );
 			cop_tag( 'Suncoast Credit Union Arena', 'map-pin' );
 			?>
-			<span class="cop-field__footnote">Records are 2025–26.</span>
+			<span class="cop-field__footnote">Records are 2025â€“26.</span>
 		</div>
 	</div>
 </section>
