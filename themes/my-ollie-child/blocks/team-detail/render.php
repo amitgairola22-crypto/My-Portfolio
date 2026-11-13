@@ -32,7 +32,7 @@ $logo_src  = is_array( $logo ) ? ( $logo['url'] ?? '' ) : (string) $logo;
 if ( ! $logo_src ) {
 	$post_obj = get_post( $id );
 	if ( $post_obj ) {
-		foreach ( array( 'png', 'jpg', 'svg' ) as $_ext ) {
+		foreach ( array( 'jpg', 'png', 'svg' ) as $_ext ) {
 			$_bundled = get_theme_file_path( "assets/images/team-logos/{$post_obj->post_name}.{$_ext}" );
 			if ( file_exists( $_bundled ) ) {
 				$logo_src = get_theme_file_uri( "assets/images/team-logos/{$post_obj->post_name}.{$_ext}" );
