@@ -184,7 +184,7 @@ $cop_bags = array(
 					<div class="cop-tix-card cop-tix-way">
 						<span class="cop-tix-way__icon"><?php echo cop_icon( $w['icon'], 18 ); ?></span>
 						<div class="cop-tix-way__body">
-							<div class="cop-tix-way__head"><span class="cop-tix-label">Step <?php echo (int) $i + 1; ?></span><span class="cop-tix-way__title"><?php echo esc_html( $w['title'] ); ?></span></div>
+							<div class="cop-tix-way__head"><span class="cop-tix-way__title"><?php echo esc_html( $w['title'] ); ?></span></div>
 							<p class="cop-tix-way__text"><?php echo wp_kses_post( $w['body'] ); ?></p>
 							<?php if ( $w['action'] ) : ?>
 								<a class="cop-btn-ghost cop-tix-way__action" href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $w['action'] ); ?> <?php echo cop_icon( 'arrow-up-right', 14 ); ?></a>
