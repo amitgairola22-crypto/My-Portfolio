@@ -112,6 +112,18 @@ $cop_year_term = $cop_year_id ? get_term( $cop_year_id, 'cop_year' ) : null;
 					$cop_logo     = $t['logo'] ?? null;
 					if ( $cop_logo && is_array( $cop_logo ) ) $cop_logo_url = $cop_logo['url'] ?? '';
 					elseif ( $cop_logo ) $cop_logo_url = (string) $cop_logo;
+					if ( ! $cop_logo_url ) {
+						$cop_post = get_post( $t['id'] );
+						if ( $cop_post ) {
+							foreach ( array( 'png', 'jpg', 'svg' ) as $cop_ext ) {
+								$cop_bundled = get_theme_file_path( "assets/images/team-logos/{$cop_post->post_name}.{$cop_ext}" );
+								if ( file_exists( $cop_bundled ) ) {
+									$cop_logo_url = get_theme_file_uri( "assets/images/team-logos/{$cop_post->post_name}.{$cop_ext}" );
+									break;
+								}
+							}
+						}
+					}
 					?>
 					<div class="cop-field__logo-slot">
 						<?php if ( $cop_logo_url ) : ?>

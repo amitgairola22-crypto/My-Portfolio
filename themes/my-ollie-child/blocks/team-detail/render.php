@@ -28,7 +28,19 @@ $series_terms = wp_get_object_terms( $id, 'cop_series', array( 'fields' => 'all'
 $series_name  = ( $series_terms && ! is_wp_error( $series_terms ) ) ? $series_terms[0]->name : '';
 
 $title     = get_the_title( $id );
-$logo_src  = is_array( $logo ) ? ( $logo['url'] ?? '' ) : '';
+$logo_src  = is_array( $logo ) ? ( $logo['url'] ?? '' ) : (string) $logo;
+if ( ! $logo_src ) {
+	$post_obj = get_post( $id );
+	if ( $post_obj ) {
+		foreach ( array( 'png', 'jpg', 'svg' ) as $_ext ) {
+			$_bundled = get_theme_file_path( "assets/images/team-logos/{$post_obj->post_name}.{$_ext}" );
+			if ( file_exists( $_bundled ) ) {
+				$logo_src = get_theme_file_uri( "assets/images/team-logos/{$post_obj->post_name}.{$_ext}" );
+				break;
+			}
+		}
+	}
+}
 $hero_src  = is_array( $hero_image ) ? ( $hero_image['url'] ?? '' ) : '';
 $monogram  = cop_gc_monogram( $title );
 $games     = cop_team_games( $id );
