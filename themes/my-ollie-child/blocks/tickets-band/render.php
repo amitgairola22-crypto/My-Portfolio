@@ -29,7 +29,7 @@ $cop_tickets_url  = home_url( '/tickets/' );
 				</p>
 				<div class="cop-tickets-band__actions">
 					<a class="cop-btn-gold" href="<?php echo esc_url( $cop_tickets_url ); ?>"><?php echo cop_icon( 'ticket', 16 ); ?> Buy tickets</a>
-					<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/tickets/groups/' ) ); ?>">Group &amp; hospitality <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
+					<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/visit/hotels/' ) ); ?>">Group &amp; hospitality <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
 				</div>
 			</div>
 			<div class="cop-tickets-band__rows">
