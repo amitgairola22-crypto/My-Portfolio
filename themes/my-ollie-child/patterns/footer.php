@@ -32,7 +32,7 @@ $cop_columns = array(
 	array(
 		'heading' => __( 'Tournament', 'my-ollie-child' ),
 		'links'   => array(
-			array( 'label' => __( 'Schedule', 'my-ollie-child' ), 'href' => '/scores/' ),
+			array( 'label' => __( 'Schedule', 'my-ollie-child' ), 'href' => '/bracket/' ),
 			array( 'label' => __( 'Scores & Stats', 'my-ollie-child' ), 'href' => '/scores/' ),
 			array( 'label' => __( 'Brackets', 'my-ollie-child' ), 'href' => '/bracket/' ),
 			array( 'label' => __( 'Past results', 'my-ollie-child' ), 'href' => '/year/2025/' ),

@@ -54,7 +54,7 @@ has no attributes to validate against, so there's nothing to "recover". -->
 <!-- /wp:html -->
 
 		<!-- wp:navigation {"openSubmenusOnClick":false,"overlayMenu":"mobile","icon":"menu","className":"cop-nav","mobileMenuSlug":"menu-mobile","mobileMenuBreakpointEnabled":true,"mobileMenuBreakpoint":1280} -->
-			<!-- wp:navigation-submenu {"label":"Schedule","type":"custom","url":"/scores/"} -->
+			<!-- wp:navigation-submenu {"label":"Schedule","type":"custom","url":"/bracket/"} -->
 				<!-- wp:navigation-link {"label":"Brackets","type":"custom","url":"/bracket/"} /-->
 				<!-- wp:navigation-link {"label":"Scores & Stats","type":"custom","url":"/scores/"} /-->
 				<!-- wp:navigation-link {"label":"Past Results","type":"custom","url":"/year/2025/"} /-->
