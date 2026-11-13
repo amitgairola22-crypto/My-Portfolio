@@ -25,7 +25,7 @@ $cop_trip = array(
 		'icon'  => 'bed',
 		'title' => 'Where to stay',
 		'lines' => array(
-			'Official tournament hotel partners and room-block rates are announced in October.',
+			'Official tournament hotel partners and room-block rates are available on our <a href="/visit/hotels/">Hotels page</a>.',
 			'Team and media blocks are held through the tournament office.',
 			'Downtown Fort Myers, Gulf Coast Town Center and the beaches are all within 30 minutes.',
 		),
@@ -69,7 +69,7 @@ $cop_trip = array(
 					<h3 class="cop-trip__title"><?php echo esc_html( $c['title'] ); ?></h3>
 					<ul class="cop-trip__list">
 						<?php foreach ( $c['lines'] as $line ) : ?>
-							<li><?php echo esc_html( $line ); ?></li>
+							<li><?php echo wp_kses_post( $line ); ?></li>
 						<?php endforeach; ?>
 					</ul>
 				</article>
