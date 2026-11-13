@@ -1144,6 +1144,43 @@
 	}
 }
 
+/* ===== Gravity Forms ===== */
+
+.gform_wrapper input::placeholder,
+.gform_wrapper textarea::placeholder {
+	color: var(--n-700, #453f33);
+	opacity: 1;
+}
+.gform_wrapper .gform_button,
+.gform_wrapper input[type="submit"] {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 44px;
+	padding: 0 18px;
+	font-family: var(--font-body);
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	border-radius: var(--radius-sm);
+	background: var(--gold-500);
+	color: var(--text-on-gold);
+	border: 1px solid var(--gold-500);
+	cursor: pointer;
+	transition: var(--transition-control);
+}
+.gform_wrapper .gform_button:hover,
+.gform_wrapper input[type="submit"]:hover {
+	background: var(--gold-400);
+	border-color: var(--gold-400);
+}
+.gform_wrapper .gform_button:active,
+.gform_wrapper input[type="submit"]:active {
+	background: var(--gold-600);
+	border-color: var(--gold-600);
+}
+
 /* ===== Responsive ===== */
 
 @media (max-width: 782px) {
