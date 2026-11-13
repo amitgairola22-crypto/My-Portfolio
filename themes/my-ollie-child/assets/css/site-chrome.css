@@ -1152,6 +1152,8 @@
 	opacity: 1;
 }
 .gform_wrapper .gform_button,
+.gform_wrapper .gform_next_button,
+.gform_wrapper .gform_previous_button,
 .gform_wrapper input[type="submit"] {
 	display: inline-flex;
 	align-items: center;
@@ -1171,11 +1173,15 @@
 	transition: var(--transition-control);
 }
 .gform_wrapper .gform_button:hover,
+.gform_wrapper .gform_next_button:hover,
+.gform_wrapper .gform_previous_button:hover,
 .gform_wrapper input[type="submit"]:hover {
 	background: var(--gold-400);
 	border-color: var(--gold-400);
 }
 .gform_wrapper .gform_button:active,
+.gform_wrapper .gform_next_button:active,
+.gform_wrapper .gform_previous_button:active,
 .gform_wrapper input[type="submit"]:active {
 	background: var(--gold-600);
 	border-color: var(--gold-600);
