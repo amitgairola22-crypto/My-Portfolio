@@ -791,6 +791,18 @@
 	color: var(--n-50, #fff);
 	border-bottom-color: rgba(255, 255, 255, 0.12);
 }
+.cop-watch__row {
+	margin-top: 24px;
+}
+.cop-watch__row-label {
+	font-family: var(--font-display);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--gold-400);
+	margin: 0 0 12px;
+}
 .cop-watch__grid {
 	display: grid;
 	grid-template-columns: repeat(6, minmax(0, 1fr));
