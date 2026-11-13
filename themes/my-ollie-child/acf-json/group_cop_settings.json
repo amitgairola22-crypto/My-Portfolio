@@ -417,96 +417,164 @@
             }
         },
         {
-            "key": "field_set_watch_prospects",
-            "label": "Prospect watch list",
-            "name": "watch_list_prospects",
+            "key": "field_set_watch_seniors",
+            "label": "Seniors — Who to watch (6 slots)",
+            "name": "watch_seniors",
             "type": "repeater",
-            "instructions": "Up to 6 rows. Populates the \"Who to watch\" section on the preseason homepage — six portrait cards showing the top recruits attending the tournament. Published by the tournament in November. Leave a row's Name blank (or don't add the row at all) to keep showing that slot's \"Name pending\" placeholder — nothing invents a name.",
+            "instructions": "Exactly 6 cards for the Seniors row on the homepage. Add up to 6 rows — leave Name blank to keep a slot as \"Name pending\".",
             "required": 0,
             "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
+            "wrapper": {"width": "", "class": "", "id": ""},
             "min": 0,
             "max": 6,
             "layout": "block",
-            "button_label": "Add prospect",
+            "button_label": "Add senior prospect",
             "sub_fields": [
                 {
-                    "key": "field_prospect_headshot",
+                    "key": "field_sr_number",
+                    "label": "No.",
+                    "name": "rank_number",
+                    "type": "text",
+                    "instructions": "Shown as \"No. X\" on the card — e.g. \"1\". Leave blank to hide the number.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {"width": "15%", "class": "", "id": ""},
+                    "placeholder": "1"
+                },
+                {
+                    "key": "field_sr_headshot",
                     "label": "Headshot",
                     "name": "headshot",
                     "type": "image",
-                    "instructions": "Fills the portrait card photo slot in the Who to Watch section. 900×1200 portrait (3:4 ratio), cropped to fill. If omitted the slot shows a grey placeholder.",
+                    "instructions": "900×1200 portrait (3:4). Omit to show placeholder.",
                     "required": 0,
                     "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
+                    "wrapper": {"width": "", "class": "", "id": ""},
                     "return_format": "array",
                     "mime_types": "jpg,jpeg,png,webp"
                 },
                 {
-                    "key": "field_prospect_name",
+                    "key": "field_sr_name",
                     "label": "Name",
                     "name": "name",
                     "type": "text",
-                    "instructions": "Shown as the prospect's display name on the watch card. Leave blank to keep this slot as \"Name pending\" until the tournament releases the list.",
+                    "instructions": "Leave blank to show \"Name pending\".",
                     "required": 0,
                     "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    }
+                    "wrapper": {"width": "", "class": "", "id": ""}
                 },
                 {
-                    "key": "field_prospect_position",
+                    "key": "field_sr_position",
                     "label": "Position",
                     "name": "position",
                     "type": "text",
-                    "instructions": "Shown in the card sub-line as \"[Position] · [Class] · [School]\" — e.g. \"PG\".",
+                    "instructions": "e.g. \"PG\"",
                     "required": 0,
                     "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
+                    "wrapper": {"width": "", "class": "", "id": ""},
                     "placeholder": "PG"
                 },
                 {
-                    "key": "field_prospect_class",
+                    "key": "field_sr_class",
                     "label": "Class",
                     "name": "class_year",
                     "type": "text",
-                    "instructions": "Shown in the card sub-line as \"[Position] · [Class] · [School]\" — e.g. \"2027\".",
+                    "instructions": "e.g. \"2027\"",
                     "required": 0,
                     "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
+                    "wrapper": {"width": "", "class": "", "id": ""},
                     "placeholder": "2027"
                 },
                 {
-                    "key": "field_prospect_school",
+                    "key": "field_sr_school",
                     "label": "School",
                     "name": "school",
                     "type": "text",
-                    "instructions": "Shown in the card sub-line as \"[Position] · [Class] · [School]\" — e.g. \"Montverde Academy\".",
+                    "instructions": "e.g. \"Montverde Academy\"",
                     "required": 0,
                     "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    }
+                    "wrapper": {"width": "", "class": "", "id": ""}
+                }
+            ]
+        },
+        {
+            "key": "field_set_watch_juniors",
+            "label": "Juniors — Who to watch (6 slots)",
+            "name": "watch_juniors",
+            "type": "repeater",
+            "instructions": "Exactly 6 cards for the Juniors row on the homepage. Add up to 6 rows — leave Name blank to keep a slot as \"Name pending\".",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {"width": "", "class": "", "id": ""},
+            "min": 0,
+            "max": 6,
+            "layout": "block",
+            "button_label": "Add junior prospect",
+            "sub_fields": [
+                {
+                    "key": "field_jr_number",
+                    "label": "No.",
+                    "name": "rank_number",
+                    "type": "text",
+                    "instructions": "Shown as \"No. X\" on the card — e.g. \"7\". Leave blank to hide the number.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {"width": "15%", "class": "", "id": ""},
+                    "placeholder": "7"
+                },
+                {
+                    "key": "field_jr_headshot",
+                    "label": "Headshot",
+                    "name": "headshot",
+                    "type": "image",
+                    "instructions": "900×1200 portrait (3:4). Omit to show placeholder.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {"width": "", "class": "", "id": ""},
+                    "return_format": "array",
+                    "mime_types": "jpg,jpeg,png,webp"
+                },
+                {
+                    "key": "field_jr_name",
+                    "label": "Name",
+                    "name": "name",
+                    "type": "text",
+                    "instructions": "Leave blank to show \"Name pending\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {"width": "", "class": "", "id": ""}
+                },
+                {
+                    "key": "field_jr_position",
+                    "label": "Position",
+                    "name": "position",
+                    "type": "text",
+                    "instructions": "e.g. \"SG\"",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {"width": "", "class": "", "id": ""},
+                    "placeholder": "SG"
+                },
+                {
+                    "key": "field_jr_class",
+                    "label": "Class",
+                    "name": "class_year",
+                    "type": "text",
+                    "instructions": "e.g. \"2028\"",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {"width": "", "class": "", "id": ""},
+                    "placeholder": "2028"
+                },
+                {
+                    "key": "field_jr_school",
+                    "label": "School",
+                    "name": "school",
+                    "type": "text",
+                    "instructions": "e.g. \"IMG Academy\"",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {"width": "", "class": "", "id": ""}
                 }
             ]
         },
