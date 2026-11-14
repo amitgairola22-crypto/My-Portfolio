@@ -44,6 +44,7 @@ $cop_columns = array(
 			array( 'label' => __( '2026 teams', 'my-ollie-child' ), 'href' => '/teams/' ),
 			array( 'label' => __( 'Commitments', 'my-ollie-child' ), 'href' => '/recruits/commitments/' ),
 			array( 'label' => __( 'Rosters', 'my-ollie-child' ), 'href' => '/teams/' ),
+			array( 'label' => __( 'Records', 'my-ollie-child' ), 'href' => '/records/' ),
 		),
 	),
 	array(
