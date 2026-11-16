@@ -12,7 +12,7 @@ $game_id = get_the_ID();
 if ( ! $game_id ) return;
 
 $status = get_field( 'status', $game_id );
-if ( $status !== 'final' ) return;
+if ( ! in_array( $status, array( 'final', 'in_progress' ), true ) ) return;
 
 $teams   = cop_get_teams( $game_id );
 $home_id = $teams['home'] ?? null;
