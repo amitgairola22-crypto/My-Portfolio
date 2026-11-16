@@ -7,7 +7,8 @@
  * and renders a horizontal-scroll strip of compact score tiles.
  * Empty during preseason (no live or final games exist yet).
  *
- * Phase 6 will replace the static query with a REST-polled JS layer.
+ * Data attributes on each tile are hooks for view.js, which polls
+ * /wp-json/cop/v1/ticker every 25 s and updates the DOM in-place.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -22,7 +23,6 @@ $tax_q = $year_option ? array( array(
 	'terms'    => (int) $year_option,
 ) ) : array();
 
-// Fetch enough games to pick the most interesting ones
 $all = get_posts( array(
 	'post_type'      => 'cop_game',
 	'posts_per_page' => 50,
@@ -35,7 +35,6 @@ $all = get_posts( array(
 
 if ( ! $all ) return;
 
-// Sort: live first, then final, then scheduled (asc by game_number for upcoming)
 $live_games  = array();
 $final_games = array();
 $sched_games = array();
@@ -47,7 +46,6 @@ foreach ( $all as $g ) {
 	else                              $sched_games[] = $g;
 }
 
-// Upcoming: soonest first (lowest game number = earliest in schedule)
 $sched_games = array_reverse( $sched_games );
 
 $games = array_slice(
@@ -58,9 +56,21 @@ $games = array_slice(
 
 if ( ! $games ) return;
 
-/* ── Render ── */
+// "Updated at" timestamp — shown on initial render, updated by view.js
+$tz         = new DateTimeZone( 'America/New_York' );
+$now        = new DateTime( 'now', $tz );
+$updated_at = $now->format( 'g:i A' ) . ' ET';
+
+// Radio icon SVG — always in the DOM, shown/hidden via CSS on the tile class
+$radio_icon = cop_icon( 'radio', 9 );
 ?>
-<div class="cop-score-strip" role="list" aria-label="Game scores">
+<div class="cop-score-strip-container">
+
+<div class="cop-score-strip"
+     role="list"
+     aria-label="Game scores"
+     data-endpoint="<?php echo esc_url( rest_url( 'cop/v1/ticker' ) ); ?>">
+
 <?php foreach ( $games as $game ) :
 	$gid    = $game->ID;
 	$status = get_field( 'status', $gid ) ?: 'scheduled';
@@ -74,7 +84,6 @@ if ( ! $games ) return;
 	$period     = get_field( 'period',     $gid );
 	$clock      = get_field( 'clock',      $gid );
 
-	// Team abbreviations
 	$home_abbr = '';
 	$away_abbr = '';
 	if ( $home_id ) {
@@ -89,7 +98,6 @@ if ( ! $games ) return;
 		$home_abbr = cop_matchup_label( $gid ) ?: '?';
 	}
 
-	// Winner flags
 	$home_winner = false;
 	$away_winner = false;
 	if ( $status === 'final' && $home_score !== null && $away_score !== null ) {
@@ -97,7 +105,6 @@ if ( ! $games ) return;
 		$away_winner = ! $home_winner;
 	}
 
-	// Status label
 	$is_live = $status === 'in_progress';
 	if ( $is_live ) {
 		$status_label = $period ? 'Q' . $period . ( $clock ? ' ' . $clock : '' ) : 'LIVE';
@@ -106,41 +113,56 @@ if ( ! $games ) return;
 	} else {
 		$tipoff_display = '';
 		if ( $tipoff_raw ) {
-			$dt = DateTime::createFromFormat( 'd/m/Y g:i a', $tipoff_raw, new DateTimeZone( 'America/New_York' ) );
+			$dt = false;
+			foreach ( array( 'd/m/Y g:i a', 'Y-m-d H:i:s', 'Y-m-d H:i' ) as $fmt ) {
+				$dt = DateTime::createFromFormat( $fmt, $tipoff_raw, new DateTimeZone( 'America/New_York' ) );
+				if ( $dt ) break;
+			}
 			if ( $dt ) $tipoff_display = $dt->format( 'g:i A' );
 		}
 		$status_label = $tipoff_display ?: '—';
 	}
 
-	// Home first/top, away second/bottom — matches the client's "home
-	// team is team on left" schedule convention (same fix as
-	// blocks/game-card/render.php, 2026-10-17).
 	$tile_teams = array(
-		array( 'abbr' => $home_abbr, 'score' => $home_score, 'winner' => $home_winner ),
-		array( 'abbr' => $away_abbr, 'score' => $away_score, 'winner' => $away_winner ),
+		array( 'side' => 'home', 'abbr' => $home_abbr, 'score' => $home_score, 'winner' => $home_winner ),
+		array( 'side' => 'away', 'abbr' => $away_abbr, 'score' => $away_score, 'winner' => $away_winner ),
 	);
 ?>
-	<a class="cop-score-tile cop-score-tile--<?php echo esc_attr( $status === 'in_progress' ? 'live' : $status ); ?>"
+	<a class="cop-score-tile cop-score-tile--<?php echo esc_attr( $is_live ? 'live' : $status ); ?>"
 	   href="<?php echo esc_url( get_permalink( $gid ) ); ?>"
-	   role="listitem">
-		<span class="cop-score-tile__status<?php echo $is_live ? ' cop-score-tile__status--live' : ''; ?>">
-			<?php if ( $is_live ) : ?>
-				<?php echo cop_icon( 'radio', 9 ); // phpcs:ignore ?>
-			<?php endif; ?>
-			<?php echo esc_html( $status_label ); ?>
+	   role="listitem"
+	   data-game-id="<?php echo esc_attr( $gid ); ?>"
+	   data-status="<?php echo esc_attr( $status ); ?>">
+
+		<span class="cop-score-tile__status<?php echo $is_live ? ' cop-score-tile__status--live' : ''; ?>"
+		      data-field="status-label">
+			<?php echo $radio_icon; // phpcs:ignore — always in DOM, CSS shows/hides ?>
+			<span class="cop-score-tile__status-text"><?php echo esc_html( $status_label ); ?></span>
 		</span>
+
 		<?php foreach ( $tile_teams as $t ) : ?>
-			<span class="cop-score-tile__row">
+			<span class="cop-score-tile__row" data-side="<?php echo esc_attr( $t['side'] ); ?>">
 				<span class="cop-score-tile__name<?php echo $t['winner'] ? ' cop-score-tile__name--winner' : ''; ?>"
+				      data-field="name"
 				      <?php if ( ! $t['winner'] && ( $home_winner || $away_winner ) ) echo 'data-dim="1"'; ?>>
 					<?php echo esc_html( $t['abbr'] ); ?>
 				</span>
 				<span class="cop-score-tile__score<?php echo $t['winner'] ? ' cop-score-tile__score--winner' : ''; ?>"
+				      data-field="score"
 				      <?php if ( ! $t['winner'] && ( $home_winner || $away_winner ) ) echo 'data-dim="1"'; ?>>
 					<?php echo $t['score'] !== null && $t['score'] !== '' ? esc_html( $t['score'] ) : '–'; ?>
 				</span>
 			</span>
 		<?php endforeach; ?>
+
 	</a>
 <?php endforeach; ?>
+</div>
+
+<div class="cop-score-strip__meta" aria-live="polite">
+	<span class="cop-score-strip__updated" data-updated="<?php echo esc_attr( $updated_at ); ?>">
+		Updated <?php echo esc_html( $updated_at ); ?>
+	</span>
+</div>
+
 </div>

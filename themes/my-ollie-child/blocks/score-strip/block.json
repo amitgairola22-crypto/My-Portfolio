@@ -10,5 +10,6 @@
 		"limit": { "type": "number", "default": 12 }
 	},
 	"supports": { "html": false },
-	"render": "file:./render.php"
+	"render":     "file:./render.php",
+	"viewScript": "file:./view.js"
 }

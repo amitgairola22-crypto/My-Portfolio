@@ -152,7 +152,9 @@ $cls = implode( ' ', array_filter( array(
 $home_emph = $home_winner ? 'winner' : ( $away_winner ? 'none' : 'neutral' );
 $away_emph = $away_winner ? 'winner' : ( $home_winner ? 'none' : 'neutral' );
 ?>
-<a class="<?php echo esc_attr( $cls ); ?>" href="<?php echo esc_url( get_permalink( $game_id ) ); ?>">
+<a class="<?php echo esc_attr( $cls ); ?>"
+   href="<?php echo esc_url( get_permalink( $game_id ) ); ?>"
+   data-game-id="<?php echo esc_attr( $game_id ); ?>">
 
 	<?php if ( $status === 'live' ) : ?>
 		<span class="cop-game-card__rail" aria-hidden="true"></span>

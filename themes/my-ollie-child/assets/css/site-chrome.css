@@ -8,6 +8,12 @@
 
 /* ===== Score Strip (sitewide ticker) ===== */
 
+/* Outer wrapper — holds the scrolling strip + the "Updated at" meta line */
+.cop-score-strip-container {
+	display: flex;
+	flex-direction: column;
+}
+
 .cop-score-strip {
 	display: flex;
 	gap: 0;
@@ -86,6 +92,28 @@
 }
 .cop-score-tile__score--winner { font-weight: 900; }
 .cop-score-tile__score[data-dim="1"] { color: var(--text-muted); }
+
+/* Radio icon — always in DOM, only visible on live tiles */
+.cop-score-tile__status svg { display: none; }
+.cop-score-tile--live .cop-score-tile__status svg { display: inline-block; }
+
+/* Updated-at meta line */
+.cop-score-strip__meta {
+	background: var(--grad-chyron);
+	border-bottom: 1px solid var(--border-subtle);
+	padding: 2px var(--sp-2, 16px);
+	text-align: right;
+}
+.cop-score-strip__updated {
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: .08em;
+	color: var(--text-muted);
+	font-family: var(--font-body);
+}
+.cop-score-strip__updated.is-stale {
+	color: var(--gold-500);
+}
 
 /* ===== Header ===== */
 
