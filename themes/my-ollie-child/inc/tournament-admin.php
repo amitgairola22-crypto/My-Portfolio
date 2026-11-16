@@ -261,6 +261,9 @@ function cop_ta_score_entry( int $game_id ) {
 			<div class="cop-ta__save-row">
 				<button type="submit" id="cop-save-btn" class="cop-ta__save-btn">Save</button>
 				<span id="cop-save-msg" class="cop-ta__save-msg"></span>
+				<a href="<?php echo esc_url( get_permalink( $game_id ) ); ?>" target="_blank" rel="noopener" class="cop-ta__view-btn">
+					&#8599; View on site
+				</a>
 			</div>
 
 		</form>
@@ -454,6 +457,9 @@ function cop_ta_box_entry( int $game_id, string $side ) {
 				<button type="button" id="cop-add-player" class="cop-ta__add-btn">+ Add player</button>
 				<button type="submit" id="cop-box-save-btn" class="cop-ta__save-btn">Publish box score</button>
 				<span id="cop-box-save-msg" class="cop-ta__save-msg"></span>
+				<a href="<?php echo esc_url( get_permalink( $game_id ) ); ?>" target="_blank" rel="noopener" class="cop-ta__view-btn">
+					&#8599; View on site
+				</a>
 			</div>
 
 		</form>
