@@ -116,7 +116,7 @@ function cop_ta_hub() {
 		array(
 			'key'   => 'box',
 			'title' => 'Enter a box score',
-			'body'  => 'Player stat lines for a finalized game.',
+			'body'  => 'Player stat lines for a live or finalized game.',
 			'url'   => admin_url( 'admin.php?page=cop-tournament-admin&tab=box' ),
 			'accent'=> 'var(--gold-500)',
 		),
@@ -292,9 +292,9 @@ function cop_ta_box_list() {
 	<div class="cop-ta__wrap">
 		<a href="<?php echo esc_url( $back ); ?>" class="cop-ta__text-back">&#8592; Dashboard</a>
 		<h1 class="cop-ta__h1">Box scores</h1>
-		<p class="cop-ta__lede">Only finalized games are listed here.</p>
+		<p class="cop-ta__lede">Live and finalized games are listed here.</p>
 		<?php if ( empty( $games ) ) : ?>
-			<p class="cop-ta__empty">No finalized games yet.</p>
+			<p class="cop-ta__empty">No live or finalized games yet.</p>
 		<?php else : ?>
 			<div class="cop-ta__game-list">
 				<?php foreach ( $games as $g ) :
@@ -517,8 +517,9 @@ function cop_ta_query_games_final(): array {
 		'order'          => 'DESC',
 		'meta_query'     => array(
 			array(
-				'key'   => 'status',
-				'value' => 'final',
+				'key'     => 'status',
+				'value'   => array( 'in_progress', 'final' ),
+				'compare' => 'IN',
 			),
 		),
 	) );
