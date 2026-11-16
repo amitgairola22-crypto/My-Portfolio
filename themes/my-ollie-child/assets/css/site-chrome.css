@@ -44,7 +44,10 @@
 	transition: background .12s;
 }
 .cop-score-tile:hover { background: rgba(255,255,255,.04); }
-.cop-score-tile--live { border-left: 2px solid var(--accent-500); }
+.cop-score-tile--live {
+	border-left: 2px solid var(--accent-500);
+	box-shadow: var(--shadow-live-glow);
+}
 
 .cop-score-tile__status {
 	display: flex;
