@@ -34,18 +34,23 @@ if ( empty( $home_rows ) && empty( $away_rows ) ) return;
 $cols = array(
 	'num' => '#',
 	'min' => 'MIN',
-	'pts' => 'PTS',
-	'reb' => 'REB',
-	'ast' => 'AST',
 	'fg'  => 'FG',
 	'tp'  => '3PT',
 	'ft'  => 'FT',
+	'or'  => 'OR',
+	'dr'  => 'DR',
+	'reb' => 'REB',
+	'pf'  => 'PF',
+	'fd'  => 'FD',
+	'pts' => 'PTS',
+	'ast' => 'AST',
+	'to'  => 'TO',
 	'stl' => 'STL',
 	'blk' => 'BLK',
-	'to'  => 'TO',
-	'pf'  => 'PF',
+	'ba'  => 'BA',
+	'pm'  => '+/-',
 );
-$numeric = array( 'min', 'pts', 'reb', 'ast', 'stl', 'blk', 'to', 'pf' );
+$numeric = array( 'min', 'pts', 'reb', 'ast', 'stl', 'blk', 'to', 'pf', 'or', 'dr', 'fd', 'ba', 'pm' );
 
 $game_number = get_field( 'game_number', $game_id );
 $away_score  = (int) get_field( 'away_score', $game_id );

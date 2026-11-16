@@ -342,18 +342,23 @@ function cop_ta_box_entry( int $game_id, string $side ) {
 	$cols = array(
 		'num'  => '#',
 		'min'  => 'MIN',
-		'pts'  => 'PTS',
-		'reb'  => 'REB',
-		'ast'  => 'AST',
 		'fg'   => 'FG',
 		'tp'   => '3PT',
 		'ft'   => 'FT',
+		'or'   => 'OR',
+		'dr'   => 'DR',
+		'reb'  => 'REB',
+		'pf'   => 'PF',
+		'fd'   => 'FD',
+		'pts'  => 'PTS',
+		'ast'  => 'AST',
+		'to'   => 'TO',
 		'stl'  => 'STL',
 		'blk'  => 'BLK',
-		'to'   => 'TO',
-		'pf'   => 'PF',
+		'ba'   => 'BA',
+		'pm'   => '+/-',
 	);
-	$numeric_cols = array( 'min', 'pts', 'reb', 'ast', 'stl', 'blk', 'to', 'pf' );
+	$numeric_cols = array( 'min', 'pts', 'reb', 'ast', 'stl', 'blk', 'to', 'pf', 'or', 'dr', 'fd', 'ba', 'pm' );
 	?>
 	<div class="cop-ta__wrap cop-ta__wrap--wide">
 		<a href="<?php echo esc_url( $back ); ?>" class="cop-ta__text-back">&#8592; Box scores</a>
@@ -630,8 +635,8 @@ function cop_ajax_save_box() {
 		wp_send_json_error( 'Invalid rows data.' );
 	}
 
-	$allowed_keys = array( 'player', 'num', 'min', 'pts', 'reb', 'ast', 'fg', 'tp', 'ft', 'stl', 'blk', 'to', 'pf' );
-	$numeric_keys = array( 'min', 'pts', 'reb', 'ast', 'stl', 'blk', 'to', 'pf' );
+	$allowed_keys = array( 'player', 'num', 'min', 'pts', 'reb', 'ast', 'fg', 'tp', 'ft', 'stl', 'blk', 'to', 'pf', 'or', 'dr', 'fd', 'ba', 'pm' );
+	$numeric_keys = array( 'min', 'pts', 'reb', 'ast', 'stl', 'blk', 'to', 'pf', 'or', 'dr', 'fd', 'ba', 'pm' );
 
 	$rows = array();
 	foreach ( $raw_rows as $raw ) {
@@ -642,7 +647,7 @@ function cop_ajax_save_box() {
 		foreach ( $allowed_keys as $k ) {
 			if ( $k === 'player' ) continue;
 			$row[ $k ] = in_array( $k, $numeric_keys )
-				? absint( $raw[ $k ] ?? 0 )
+				? intval( $raw[ $k ] ?? 0 )
 				: sanitize_text_field( $raw[ $k ] ?? '' );
 		}
 		$rows[] = $row;
