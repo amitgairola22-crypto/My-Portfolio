@@ -95,13 +95,17 @@ $tipoff_display        = '';
 $tipoff_display_compact = '';
 $date_display          = '';
 if ( $tipoff_raw ) {
-	$dt = DateTime::createFromFormat( 'd/m/Y g:i a', $tipoff_raw, new DateTimeZone( 'America/New_York' ) );
+	$dt = false;
+	foreach ( array( 'd/m/Y g:i a', 'Y-m-d H:i:s', 'Y-m-d H:i' ) as $fmt ) {
+		$dt = DateTime::createFromFormat( $fmt, $tipoff_raw, new DateTimeZone( 'America/New_York' ) );
+		if ( $dt ) break;
+	}
 	if ( $dt ) {
-		$tipoff_display        = $dt->format( 'g:i A' ) . ' ET';
+		$tipoff_display         = $dt->format( 'g:i A' ) . ' ET';
 		$tipoff_display_compact = strtoupper( $dt->format( 'D' ) ) . ' ' . $tipoff_display;
-		$date_display          = $dt->format( 'D, M j' );
+		$date_display           = $dt->format( 'D, M j' );
 	} else {
-		$tipoff_display        = $tipoff_raw;
+		$tipoff_display         = $tipoff_raw;
 		$tipoff_display_compact = $tipoff_raw;
 	}
 }

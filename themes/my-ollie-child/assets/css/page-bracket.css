@@ -110,6 +110,21 @@
 	border-bottom: 1px solid var(--border-subtle);
 }
 
+/* Live game indicator — explicit rule so bracket compact cards get the red outline */
+.cop-bracket .cop-game-card--live,
+.cop-bracket-aside .cop-game-card--live {
+	border-color: var(--accent-500) !important;
+	box-shadow: 0 0 0 1px var(--accent-500), 0 0 18px rgba(255,59,31,.28);
+}
+.cop-bracket .cop-game-card--live .cop-game-card__rail,
+.cop-bracket-aside .cop-game-card--live .cop-game-card__rail {
+	background: var(--accent-500);
+}
+.cop-bracket .cop-game-card--live .cop-game-card__compact-time,
+.cop-bracket-aside .cop-game-card--live .cop-game-card__compact-time {
+	border-left-color: var(--accent-500);
+}
+
 .cop-bracket-aside {
 	flex: 0 0 220px;
 	display: flex;
