@@ -76,6 +76,13 @@ function cop_enqueue_tokens() {
 	);
 
 	wp_enqueue_style(
+		'cop-page-game',
+		get_stylesheet_directory_uri() . '/assets/css/page-game.css',
+		array( 'cop-tokens' ),
+		filemtime( get_stylesheet_directory() . '/assets/css/page-game.css' )
+	);
+
+	wp_enqueue_style(
 		'cop-page-news',
 		get_stylesheet_directory_uri() . '/assets/css/page-news.css',
 		array( 'cop-tokens' ),

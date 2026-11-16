@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cop/box-score",
+	"title": "Box Score",
+	"category": "widgets",
+	"description": "Stats table for a finalized game. Reads _cop_box_home/_cop_box_away post meta written by the Tournament Admin.",
+	"textdomain": "my-ollie-child",
+	"supports": { "html": false },
+	"render":     "file:./render.php",
+	"viewScript": "file:./view.js"
+}
