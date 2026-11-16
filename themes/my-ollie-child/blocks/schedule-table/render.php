@@ -84,8 +84,9 @@ foreach ( $all_games as $game ) {
 }
 
 ksort( $days_map );
+unset( $days_map['0000-00-00'] ); // drop games with no parseable tipoff
 $sorted_days = array_keys( $days_map );
-$active_day  = $sorted_days[0] ?? '0000-00-00';
+$active_day  = $sorted_days[0] ?? '';
 
 // Prefer today's date if it's a game day
 $today = ( new DateTime( 'now', new DateTimeZone( 'America/New_York' ) ) )->format( 'Y-m-d' );
