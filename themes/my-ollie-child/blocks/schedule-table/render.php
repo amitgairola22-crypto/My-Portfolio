@@ -66,7 +66,11 @@ foreach ( $all_games as $game ) {
 	$status = get_field( 'status', $game->ID ) ?: 'scheduled';
 	$ymd    = '';
 	if ( $tipoff ) {
-		$dt = DateTime::createFromFormat( 'd/m/Y g:i a', $tipoff, new DateTimeZone( 'America/New_York' ) );
+		$dt = false;
+		foreach ( array( 'd/m/Y g:i a', 'Y-m-d H:i:s', 'Y-m-d H:i' ) as $fmt ) {
+			$dt = DateTime::createFromFormat( $fmt, $tipoff, new DateTimeZone( 'America/New_York' ) );
+			if ( $dt ) break;
+		}
 		if ( $dt ) $ymd = $dt->format( 'Y-m-d' );
 	}
 	if ( ! $ymd ) $ymd = '0000-00-00'; // ungrouped
@@ -91,6 +95,14 @@ $active_day  = $sorted_days[0] ?? '';
 // Prefer today's date if it's a game day
 $today = ( new DateTime( 'now', new DateTimeZone( 'America/New_York' ) ) )->format( 'Y-m-d' );
 if ( isset( $days_map[ $today ] ) ) $active_day = $today;
+
+// Prefer the day with live games (overrides today/first-day defaults)
+foreach ( $sorted_days as $ymd ) {
+	if ( ! empty( $day_meta[ $ymd ]['has_live'] ) ) {
+		$active_day = $ymd;
+		break;
+	}
+}
 ?>
 
 <div class="cop-schedule-table" data-active="<?php echo esc_attr( $active_day ); ?>">
