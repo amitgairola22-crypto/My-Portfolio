@@ -167,9 +167,9 @@ function cop_ta_score_list() {
 	<div class="cop-ta__wrap">
 		<a href="<?php echo esc_url( $back ); ?>" class="cop-ta__text-back">&#8592; Dashboard</a>
 		<h1 class="cop-ta__h1">Today's games</h1>
-		<p class="cop-ta__lede">Only today's games are listed — you cannot pick the wrong day by accident.</p>
+		<p class="cop-ta__lede">Today's games and any game currently in progress are shown here.</p>
 		<?php if ( empty( $games ) ) : ?>
-			<p class="cop-ta__empty">No games scheduled for today.</p>
+			<p class="cop-ta__empty">No games scheduled for today and no games currently in progress.</p>
 		<?php else : ?>
 			<div class="cop-ta__game-list">
 				<?php foreach ( $games as $g ) :
@@ -495,11 +495,17 @@ function cop_ta_query_games_today(): array {
 		'meta_key'       => 'tipoff',
 		'order'          => 'ASC',
 		'meta_query'     => array(
+			'relation' => 'OR',
 			array(
 				'key'     => 'tipoff',
 				'value'   => array( $today_start, $today_end ),
 				'compare' => 'BETWEEN',
 				'type'    => 'DATETIME',
+			),
+			array(
+				'key'     => 'status',
+				'value'   => 'in_progress',
+				'compare' => '=',
 			),
 		),
 	) );
