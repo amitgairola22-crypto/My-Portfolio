@@ -23,7 +23,7 @@ $cop_official = get_posts( array(
 ?>
 <section class="cop-ribbon" data-theme="dark">
 	<div class="cop-ribbon__container">
-		<span class="cop-ribbon__label">Gold<br />sponsors</span>
+		<span class="cop-ribbon__label"><?php echo cop_text( 'ribbon_label', 'Gold<br />sponsors' ); ?></span>
 		<div class="cop-ribbon__logos">
 			<?php foreach ( $cop_official as $p ) :
 				$logo = get_field( 'logo', $p->ID );

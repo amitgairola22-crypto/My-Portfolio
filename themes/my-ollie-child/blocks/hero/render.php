@@ -90,9 +90,9 @@ $cop_milestone_years = preg_match( '/\d+/', $cop_milestone, $m ) ? $m[0] . ' yea
 				<span class="cop-hero__kicker-line"></span>
 			</div>
 
-			<h1 class="cop-hero__title">Future <span>NBA</span><br />on display</h1>
+			<h1 class="cop-hero__title"><?php echo cop_text( 'hero_preseason_title', 'Future <span>NBA</span><br />on display' ); ?></h1>
 
-			<p class="cop-hero__lede"><?php echo esc_html( ucfirst( $cop_milestone_years ) ); ?> of the nation's #1 high school basketball tournament. Twenty-eight programs return to Suncoast Credit Union Arena December 18–23 — six days, five series, one championship.</p>
+			<p class="cop-hero__lede"><?php echo cop_text( 'hero_preseason_lede', esc_html( ucfirst( $cop_milestone_years ) ) . ' of the nation\'s #1 high school basketball tournament. Twenty-eight programs return to Suncoast Credit Union Arena December 18&#8211;23 &#8212; six days, five series, one championship.' ); ?></p>
 
 			<?php echo do_blocks( '<!-- wp:cop/countdown /-->' ); // phpcs:ignore ?>
 
@@ -101,14 +101,14 @@ $cop_milestone_years = preg_match( '/\d+/', $cop_milestone, $m ) ? $m[0] . ' yea
 				<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/year/2025/' ) ); ?>">2025 results <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
 				<div class="cop-hero__watch-cta">
 					<a class="cop-btn-ghost cop-btn-ghost--lg" href="<?php echo esc_url( home_url( '/watch/' ) ); ?>"><?php echo cop_icon( 'tv', 16 ); ?> How to watch</a>
-					<span class="cop-hero__watch-note">Some games will be available to watch. We&#8217;ll provide more details as we get closer to the start of the tournament.</span>
+					<span class="cop-hero__watch-note"><?php echo cop_text( 'hero_watch_note', 'Some games will be available to watch. We&#8217;ll provide more details as we get closer to the start of the tournament.' ); ?></span>
 				</div>
 			</div>
 
 			<div class="cop-hero__tags">
 				<?php
 				cop_tag( $cop_program_count . ' programs · ' . count( $cop_series_seen ) . ' series', 'users' );
-				cop_tag( 'Defending champion: Paul VI Catholic (Va.)', 'trophy' );
+				cop_tag( cop_text( 'hero_preseason_defending_champ', 'Defending champion: Paul VI Catholic (Va.)' ), 'trophy' );
 				cop_tag( 'Suncoast Credit Union Arena', 'map-pin' );
 				cop_tag( 'ESPN2', 'tv', 'broadcast' );
 				cop_tag( 'NBA TV', 'tv', 'broadcast' );
@@ -126,16 +126,16 @@ $cop_milestone_years = preg_match( '/\d+/', $cop_milestone, $m ) ? $m[0] . ' yea
 					<span><?php echo esc_html( $cop_milestone . ' · ' . $cop_date_label ); ?></span>
 				</div>
 
-				<h1 class="cop-hero__title">City of Palms<br /><span>Classic</span></h1>
+				<h1 class="cop-hero__title"><?php echo cop_text( 'hero_tournament_title', 'City of Palms<br /><span>Classic</span>' ); ?></h1>
 
-				<p class="cop-hero__lede">Twenty-eight of the nation's best high school programs meet in Fort Myers for six days of basketball at Suncoast Credit Union Arena.</p>
+				<p class="cop-hero__lede"><?php echo cop_text( 'hero_tournament_lede', 'Twenty-eight of the nation\'s best high school programs meet in Fort Myers for six days of basketball at Suncoast Credit Union Arena.' ); ?></p>
 
 				<div class="cop-hero__actions">
 					<a class="cop-btn-gold" href="<?php echo esc_url( $cop_tickets_url ); ?>"><?php echo cop_icon( 'ticket', 16 ); ?> Get tickets</a>
 					<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/scores/' ) ); ?>">Full schedule <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
 					<div class="cop-hero__watch-cta">
 					<a class="cop-btn-ghost cop-btn-ghost--lg" href="<?php echo esc_url( home_url( '/watch/' ) ); ?>"><?php echo cop_icon( 'tv', 16 ); ?> How to watch</a>
-					<span class="cop-hero__watch-note">Some games will be available to watch. We&#8217;ll provide more details as we get closer to the start of the tournament.</span>
+					<span class="cop-hero__watch-note"><?php echo cop_text( 'hero_watch_note', 'Some games will be available to watch. We&#8217;ll provide more details as we get closer to the start of the tournament.' ); ?></span>
 				</div>
 				</div>
 
@@ -152,7 +152,7 @@ $cop_milestone_years = preg_match( '/\d+/', $cop_milestone, $m ) ? $m[0] . ' yea
 
 			<?php $cop_y25 = cop_2025_championship(); ?>
 			<aside class="cop-hero__panel">
-				<div class="cop-hero__panel-eyebrow">Defending champion · 2025</div>
+				<div class="cop-hero__panel-eyebrow"><?php echo cop_text( 'hero_panel_eyebrow', 'Defending champion · 2025' ); ?></div>
 				<div class="cop-hero__panel-body">
 					<?php echo cop_icon( 'trophy', 30 ); // phpcs:ignore ?>
 					<div class="cop-hero__panel-text">

@@ -171,10 +171,10 @@ $cop_y25 = cop_2025_championship();
 <section class="cop-last-champ">
 	<div class="cop-last-champ__container">
 		<?php cop_section_header( array(
-			'eyebrow'      => '2025 Final · ' . $cop_y25['y25_game_date_label'],
+			'eyebrow'      => cop_text( 'last_champ_eyebrow', '2025 Final' ) . ' · ' . $cop_y25['y25_game_date_label'],
 			'icon'         => 'trophy',
-			'title'        => "Last Year's Championship",
-			'action_label' => '2025 Results',
+			'title'        => cop_text( 'last_champ_title', 'Last Year&#8217;s Championship' ),
+			'action_label' => cop_text( 'last_champ_action', '2025 Results' ),
 			'action_href'  => home_url( '/year/2025/' ),
 		) ); ?>
 
@@ -183,7 +183,7 @@ $cop_y25 = cop_2025_championship();
 			<div class="cop-last-champ__card">
 				<div class="cop-last-champ__tags">
 					<?php
-					cop_tag( 'City of Palms Championship', '', 'gold' );
+					cop_tag( cop_text( 'last_champ_tag', 'City of Palms Championship' ), '', 'gold' );
 					cop_tag( 'Game ' . $cop_y25['y25_game_number'] );
 					cop_tag( $cop_y25['y25_broadcast'], 'tv', 'broadcast' );
 					?>
@@ -215,8 +215,8 @@ $cop_y25 = cop_2025_championship();
 
 			<div class="cop-last-champ__results">
 				<?php cop_section_header( array(
-					'eyebrow' => '2026 Classic Bracket',
-					'title'   => 'Schedule',
+					'eyebrow' => cop_text( 'last_champ_schedule_eyebrow', '2026 Classic Bracket' ),
+					'title'   => cop_text( 'last_champ_schedule_title', 'Schedule' ),
 				) ); ?>
 				<?php echo render_block( array(
 					'blockName'  => 'cop/schedule-table',
@@ -296,7 +296,7 @@ $cop_y25 = cop_2025_championship();
 							cop_tag( 'YouTube @NBA', 'youtube', 'broadcast' );
 							?>
 						</div>
-						<p class="cop-last-champ__box-text">Broadcast partners for 2026 are confirmed closer to tip-off.</p>
+						<p class="cop-last-champ__box-text"><?php echo cop_text( 'last_champ_broadcast_note', 'Broadcast partners for 2026 are confirmed closer to tip-off.' ); ?></p>
 						<a class="cop-btn-secondary cop-last-champ__watch-btn" href="<?php echo esc_url( home_url( '/watch/' ) ); ?>">Full broadcast schedule</a>
 					</div>
 				</div>

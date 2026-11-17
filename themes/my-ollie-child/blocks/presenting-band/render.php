@@ -46,7 +46,7 @@ $icon = cop_icon( 'handshake', 18 );
 ?>
 <section class="cop-presenting-band" data-theme="dark">
 	<div class="cop-presenting-band__inner">
-		<span class="cop-presenting-band__label">Presented by</span>
+		<span class="cop-presenting-band__label"><?php echo cop_text( 'presenting_band_label', 'Presented by' ); ?></span>
 		<img
 			src="<?php echo esc_url( $logo_src ); ?>"
 			alt="<?php echo esc_attr( $logo_alt ); ?>"
@@ -56,7 +56,7 @@ $icon = cop_icon( 'handshake', 18 );
 		/>
 		<span class="cop-presenting-band__pitch">
 			<?php if ( $icon ) echo $icon; // phpcs:ignore ?>
-			Court signage, broadcast inventory and hospitality packages available for 2026
+			<?php echo cop_text( 'presenting_band_pitch', 'Court signage, broadcast inventory and hospitality packages available for 2026' ); ?>
 		</span>
 	</div>
 </section>

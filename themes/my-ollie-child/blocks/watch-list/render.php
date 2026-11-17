@@ -34,10 +34,10 @@ foreach ( $cop_watch_program_slugs as $cop_slug ) {
 	<div class="cop-watch__container">
 		<?php
 		cop_section_header( array(
-			'eyebrow'      => 'Scouting the Classic',
+			'eyebrow'      => cop_text( 'watch_section_eyebrow', 'Scouting the Classic' ),
 			'icon'         => 'star',
-			'title'        => 'Who to watch',
-			'action_label' => 'Recruiting coverage',
+			'title'        => cop_text( 'watch_section_title', 'Who to watch' ),
+			'action_label' => cop_text( 'watch_action_label', 'Recruiting coverage' ),
 			'action_href'  => home_url( '/recruits/commitments/' ),
 		) );
 		?>
@@ -80,7 +80,7 @@ foreach ( $cop_watch_program_slugs as $cop_slug ) {
 		<div class="cop-watch__programs">
 			<?php foreach ( $cop_watch_programs as $t ) : ?>
 				<a class="cop-watch__program-card" href="<?php echo esc_url( $t['url'] ); ?>">
-					<span class="cop-watch__program-kicker">Program to watch</span>
+					<span class="cop-watch__program-kicker"><?php echo cop_text( 'watch_program_kicker', 'Program to watch' ); ?></span>
 					<span class="cop-watch__program-name"><?php echo esc_html( $t['short_name'] ); ?> <span class="cop-watch__program-record"><?php echo esc_html( $t['record'] ); ?></span></span>
 					<?php if ( $t['note'] ) : ?>
 						<span class="cop-watch__program-note"><?php echo esc_html( $t['note'] ); ?></span>

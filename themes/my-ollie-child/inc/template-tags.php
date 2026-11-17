@@ -194,14 +194,14 @@ function cop_section_header( $args ) {
 			<?php if ( $args['eyebrow'] ) : ?>
 				<div class="cop-section-header__eyebrow">
 					<?php if ( $args['icon'] ) echo cop_icon( $args['icon'], 11 ); // phpcs:ignore ?>
-					<span><?php echo esc_html( $args['eyebrow'] ); ?></span>
+					<span><?php echo wp_kses_post( $args['eyebrow'] ); ?></span>
 				</div>
 			<?php endif; ?>
-			<<?php echo esc_html( $tag ); ?> class="cop-section-header__title"><?php echo esc_html( $args['title'] ); ?></<?php echo esc_html( $tag ); ?>>
+			<<?php echo esc_html( $tag ); ?> class="cop-section-header__title"><?php echo wp_kses_post( $args['title'] ); ?></<?php echo esc_html( $tag ); ?>>
 		</div>
 		<?php if ( $args['action_label'] && $args['action_href'] ) : ?>
 			<a class="cop-btn-ghost cop-section-header__action" href="<?php echo esc_url( $args['action_href'] ); ?>">
-				<?php echo esc_html( $args['action_label'] ); ?>
+				<?php echo wp_kses_post( $args['action_label'] ); ?>
 				<?php if ( $args['action_icon'] ) echo cop_icon( $args['action_icon'], 14 ); // phpcs:ignore ?>
 			</a>
 		<?php endif; ?>
@@ -342,7 +342,7 @@ function cop_tag( $label, $icon = '', $tone = 'neutral' ) {
 	?>
 	<span class="cop-tag cop-tag--<?php echo esc_attr( $tone ); ?>">
 		<?php if ( $icon ) echo cop_icon( $icon, 11 ); // phpcs:ignore ?>
-		<?php echo esc_html( $label ); ?>
+		<?php echo wp_kses_post( $label ); ?>
 	</span>
 	<?php
 }
