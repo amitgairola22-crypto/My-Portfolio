@@ -1,6 +1,8 @@
 /* City of Palms — front-end inline text editing.
-   Loaded only for logged-in editors (PHP gates the enqueue).
-   Requires: [data-cop-key] spans rendered by cop_text() in PHP patterns.  */
+   Loaded for all logged-in editors.
+   Edit mode (ON/OFF) is controlled by the admin-bar toggle.
+   When OFF: spans exist in DOM but are NOT contenteditable — no accidental edits.
+   When ON:  spans become contenteditable; save bar tracks changes. */
 
 ( function () {
 	'use strict';
@@ -8,42 +10,12 @@
 	document.addEventListener( 'DOMContentLoaded', init );
 
 	function init() {
-		var spans = document.querySelectorAll( '[data-cop-key]' );
-		if ( ! spans.length ) return;
+		var spans    = document.querySelectorAll( '[data-cop-key]' );
+		var editMode = !! COP_EDIT.edit_mode;
+		var changes  = {};
+		var isDirty  = false;
 
-		var changes = {};
-		var isDirty = false;
-
-		/* ── Make each cop-text span editable ── */
-		spans.forEach( function ( span ) {
-			span.setAttribute( 'contenteditable', 'true' );
-			span.setAttribute( 'spellcheck', 'false' );
-			span.setAttribute( 'role', 'textbox' );
-			span.setAttribute( 'aria-multiline', 'true' );
-			span.setAttribute( 'aria-label', 'Edit: ' + span.dataset.copKey.replace( /_/g, ' ' ) );
-
-			span.addEventListener( 'input', function () {
-				changes[ span.dataset.copKey ] = span.innerHTML;
-				if ( ! isDirty ) markDirty();
-			} );
-
-			/* Enter → line break, not block element */
-			span.addEventListener( 'keydown', function ( e ) {
-				if ( e.key === 'Enter' ) {
-					e.preventDefault();
-					document.execCommand( 'insertLineBreak' );
-				}
-			} );
-
-			/* Paste → strip to plain text */
-			span.addEventListener( 'paste', function ( e ) {
-				e.preventDefault();
-				var text = ( e.clipboardData || window.clipboardData ).getData( 'text/plain' );
-				document.execCommand( 'insertText', false, text );
-			} );
-		} );
-
-		/* ── Build the save bar ── */
+		/* ── Build save bar (always; hidden until needed) ── */
 		var bar = document.createElement( 'div' );
 		bar.id        = 'cop-edit-bar';
 		bar.className = 'cop-edit-bar';
@@ -62,6 +34,99 @@
 		var saveBtn    = bar.querySelector( '.cop-edit-bar__save' );
 		var discardBtn = bar.querySelector( '.cop-edit-bar__discard' );
 
+		/* ── Apply / remove edit mode ── */
+		function applyEditMode( on ) {
+			spans.forEach( function ( span ) {
+				if ( on ) {
+					span.setAttribute( 'contenteditable', 'true' );
+					span.setAttribute( 'spellcheck', 'false' );
+					span.setAttribute( 'role', 'textbox' );
+					span.setAttribute( 'aria-multiline', 'true' );
+					span.setAttribute( 'aria-label', 'Edit: ' + span.dataset.copKey.replace( /_/g, ' ' ) );
+					span.classList.add( 'cop-editable--active' );
+				} else {
+					span.removeAttribute( 'contenteditable' );
+					span.removeAttribute( 'role' );
+					span.removeAttribute( 'aria-multiline' );
+					span.removeAttribute( 'aria-label' );
+					span.classList.remove( 'cop-editable--active' );
+				}
+			} );
+		}
+
+		/* ── Wire up input handlers once (only matters when ON) ── */
+		spans.forEach( function ( span ) {
+			span.addEventListener( 'input', function () {
+				if ( ! editMode ) return;
+				changes[ span.dataset.copKey ] = span.innerHTML;
+				if ( ! isDirty ) markDirty();
+			} );
+			span.addEventListener( 'keydown', function ( e ) {
+				if ( ! editMode ) return;
+				if ( e.key === 'Enter' ) {
+					e.preventDefault();
+					document.execCommand( 'insertLineBreak' );
+				}
+			} );
+			span.addEventListener( 'paste', function ( e ) {
+				if ( ! editMode ) return;
+				e.preventDefault();
+				var text = ( e.clipboardData || window.clipboardData ).getData( 'text/plain' );
+				document.execCommand( 'insertText', false, text );
+			} );
+		} );
+
+		/* Apply initial state from server */
+		applyEditMode( editMode );
+
+		/* ── Admin bar toggle ── */
+		var toggleLink = document.querySelector( '#wp-admin-bar-cop-edit-mode > .ab-item' );
+		if ( toggleLink ) {
+			toggleLink.addEventListener( 'click', function ( e ) {
+				e.preventDefault();
+
+				if ( isDirty ) {
+					if ( ! window.confirm( 'You have unsaved changes. Discard and turn off editing?' ) ) return;
+					isDirty = false;
+					bar.classList.remove( 'is-visible', 'is-saved', 'is-error' );
+					Object.keys( changes ).forEach( function ( k ) { delete changes[ k ]; } );
+				}
+
+				var body = 'action=cop_toggle_edit_mode&nonce=' + encodeURIComponent( COP_EDIT.nonce );
+				fetch( COP_EDIT.ajax_url, {
+					method:  'POST',
+					headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+					body:    body,
+				} )
+					.then( function ( r ) { return r.json(); } )
+					.then( function ( data ) {
+						if ( ! data.success ) return;
+						editMode = data.data.edit_mode;
+						applyEditMode( editMode );
+						updateToggleUI( editMode );
+					} );
+			} );
+		}
+
+		function updateToggleUI( on ) {
+			var toggle = document.getElementById( 'cop-ab-toggle' );
+			if ( ! toggle ) return;
+			var track  = toggle.querySelector( '.cop-ab-toggle__track' );
+			var thumb  = toggle.querySelector( '.cop-ab-toggle__thumb' );
+			var label  = toggle.querySelector( '.cop-ab-toggle__label' );
+
+			toggle.classList.toggle( 'is-on',  on );
+			toggle.classList.toggle( 'is-off', ! on );
+
+			if ( track ) track.style.background = on ? '#E0A72C' : '#555';
+			if ( thumb ) thumb.style.left       = on ? '17px'    : '3px';
+			if ( label ) {
+				label.textContent  = on ? 'Editing ON' : 'Editing OFF';
+				label.style.color  = on ? '#E0A72C'    : '#aaa';
+			}
+		}
+
+		/* ── Save bar helpers ── */
 		function markDirty() {
 			isDirty = true;
 			msgEl.textContent = 'You have unsaved changes';
@@ -76,9 +141,7 @@
 			bar.classList.add( 'is-saved' );
 			saveBtn.textContent = 'Save Changes';
 			saveBtn.disabled    = false;
-			setTimeout( function () {
-				bar.classList.remove( 'is-saved' );
-			}, 2500 );
+			setTimeout( function () { bar.classList.remove( 'is-saved' ); }, 2500 );
 		}
 
 		function markError( msg ) {
@@ -122,17 +185,14 @@
 		/* ── Discard ── */
 		discardBtn.addEventListener( 'click', function () {
 			if ( ! isDirty ) return;
-			if ( window.confirm( 'Discard all unsaved changes and reload the page?' ) ) {
+			if ( window.confirm( 'Discard all unsaved changes and reload?' ) ) {
 				window.location.reload();
 			}
 		} );
 
-		/* ── Warn before navigating away with unsaved changes ── */
+		/* ── Warn on navigate with unsaved changes ── */
 		window.addEventListener( 'beforeunload', function ( e ) {
-			if ( isDirty ) {
-				e.preventDefault();
-				e.returnValue = '';
-			}
+			if ( isDirty ) { e.preventDefault(); e.returnValue = ''; }
 		} );
 	}
 } )();

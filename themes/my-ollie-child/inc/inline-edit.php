@@ -7,22 +7,18 @@ defined( 'ABSPATH' ) || exit;
  * Usage in patterns / blocks:
  *   echo cop_text( 'my_key', 'Default copy here.' );
  *
- * How it works:
- *   - cop_text() stores overrides in wp_options keyed cop_text_{key}.
- *   - On the front end, when a user with edit_posts is viewing, each
- *     cop_text() call wraps its output in <span data-cop-key="…">.
- *   - inline-edit.js finds those spans, makes them contenteditable, and
- *     shows a fixed Save bar on first change.
- *   - Saving POSTs all changed values via AJAX → cop_ajax_save_text().
- *   - On next page load cop_text() returns the stored override.
+ * Edit mode is per-user, stored in user meta (cop_inline_edit_enabled).
+ * Default = OFF so no accidental edits on login.
+ * Toggle via the "✏ Edit Mode" button in the front-end admin bar.
  *
  * Security:
- *   - Assets only enqueued for edit_posts users on the front end.
- *   - AJAX handler requires nonce + edit_posts capability.
- *   - All saved values pass through wp_kses() with a narrow allow-list.
+ *   - Spans always rendered for edit_posts users; JS controls editability.
+ *   - Save/reset AJAX require nonce + edit_posts capability.
+ *   - All saved values pass through wp_kses_post().
  */
 
-/* ── Helper: allowed HTML tags for editable strings ────────────────── */
+/* ── Helpers ────────────────────────────────────────────────────────── */
+
 function cop_text_allowed_tags(): array {
 	return array(
 		'a'      => array( 'href' => true, 'title' => true, 'target' => true, 'rel' => true ),
@@ -33,15 +29,18 @@ function cop_text_allowed_tags(): array {
 	);
 }
 
+/** Returns true when the current user has enabled inline editing. */
+function cop_is_edit_mode(): bool {
+	if ( ! is_user_logged_in() || ! current_user_can( 'edit_posts' ) ) {
+		return false;
+	}
+	return (bool) get_user_meta( get_current_user_id(), 'cop_inline_edit_enabled', true );
+}
+
 /**
- * Returns the stored override for $key, or $default if none is saved.
- * When a logged-in editor views the front end the value is wrapped in
- * <span data-cop-key="…"> so inline-edit.js can make it editable.
- *
- * @param string $key     Stable identifier, e.g. 'about_hero_lede'. Use
- *                        sanitize_key() format: lowercase, underscores only.
- * @param string $default Raw HTML default. Allowed tags: strong, em, a, br, span[class].
- * @return string         Safe HTML ready to echo.
+ * Returns the stored text override for $key, or $default.
+ * Logged-in editors always get a <span data-cop-key> wrapper;
+ * whether that span becomes contenteditable is controlled by JS + edit mode.
  */
 function cop_text( string $key, string $default = '' ): string {
 	$key = sanitize_key( $key );
@@ -50,12 +49,8 @@ function cop_text( string $key, string $default = '' ): string {
 	}
 
 	$stored = get_option( 'cop_text_' . $key );
-	// Use stored value if present; fall back to hardcoded default.
-	// wp_kses_post() on display: trusted post-level HTML, prevents XSS from
-	// stored values without mangling plain text like "NBA" (custom wp_kses()
-	// allowlists with 'a' entries trigger a KSES parser quirk on bare capitals).
-	$value = ( $stored !== false && $stored !== '' ) ? $stored : $default;
-	$safe  = wp_kses_post( $value );
+	$value  = ( $stored !== false && $stored !== '' ) ? $stored : $default;
+	$safe   = wp_kses_post( $value );
 
 	if ( ! is_admin() && current_user_can( 'edit_posts' ) ) {
 		return '<span class="cop-editable" data-cop-key="' . esc_attr( $key ) . '">' . $safe . '</span>';
@@ -64,11 +59,10 @@ function cop_text( string $key, string $default = '' ): string {
 	return $safe;
 }
 
-/* ── Enqueue assets on the front end for editors only ───────────────── */
+/* ── Enqueue assets (front end, editors only) ───────────────────────── */
 add_action( 'wp_enqueue_scripts', 'cop_inline_edit_enqueue' );
 function cop_inline_edit_enqueue(): void {
-	if ( ! current_user_can( 'edit_posts' ) ) return;
-	if ( is_admin() ) return;
+	if ( ! current_user_can( 'edit_posts' ) || is_admin() ) return;
 
 	$uri = get_stylesheet_directory_uri();
 	$dir = get_stylesheet_directory();
@@ -87,9 +81,68 @@ function cop_inline_edit_enqueue(): void {
 		true
 	);
 	wp_localize_script( 'cop-inline-edit', 'COP_EDIT', array(
-		'ajax_url' => admin_url( 'admin-ajax.php' ),
-		'nonce'    => wp_create_nonce( 'cop_inline_edit' ),
+		'ajax_url'  => admin_url( 'admin-ajax.php' ),
+		'nonce'     => wp_create_nonce( 'cop_inline_edit' ),
+		'edit_mode' => cop_is_edit_mode(),
 	) );
+}
+
+/* ── Admin bar toggle (front end only) ──────────────────────────────── */
+add_action( 'admin_bar_menu', 'cop_edit_mode_admin_bar', 100 );
+function cop_edit_mode_admin_bar( WP_Admin_Bar $bar ): void {
+	if ( is_admin() || ! current_user_can( 'edit_posts' ) ) return;
+
+	$on = cop_is_edit_mode();
+
+	$bar->add_node( array(
+		'id'    => 'cop-edit-mode',
+		'title' => '<span class="cop-ab-toggle ' . ( $on ? 'is-on' : 'is-off' ) . '" id="cop-ab-toggle">'
+		         . '<span class="cop-ab-toggle__track"><span class="cop-ab-toggle__thumb"></span></span>'
+		         . '<span class="cop-ab-toggle__label">' . ( $on ? 'Editing ON' : 'Editing OFF' ) . '</span>'
+		         . '</span>',
+		'href'  => '#',
+		'meta'  => array( 'title' => 'Toggle inline text editing on/off' ),
+	) );
+}
+
+/* Add admin-bar CSS inline so it loads even without the front-end stylesheet. */
+add_action( 'wp_enqueue_scripts', 'cop_edit_toggle_admin_bar_style' );
+function cop_edit_toggle_admin_bar_style(): void {
+	if ( ! current_user_can( 'edit_posts' ) || is_admin() ) return;
+	$on = cop_is_edit_mode();
+	wp_add_inline_style( 'admin-bar', '
+#wp-admin-bar-cop-edit-mode > .ab-item { display:flex; align-items:center; gap:0; padding:0 8px; }
+#wp-admin-bar-cop-edit-mode > .ab-item:hover { background:rgba(255,255,255,.07) !important; }
+.cop-ab-toggle { display:flex; align-items:center; gap:7px; cursor:pointer; user-select:none; }
+.cop-ab-toggle__track {
+	position:relative; width:32px; height:18px; border-radius:9px;
+	background:' . ( $on ? '#E0A72C' : '#555' ) . ';
+	transition:background .2s;
+	flex-shrink:0;
+}
+.cop-ab-toggle__thumb {
+	position:absolute; top:3px; width:12px; height:12px; border-radius:50%;
+	background:#fff; transition:left .2s;
+	left:' . ( $on ? '17px' : '3px' ) . ';
+}
+.cop-ab-toggle__label { font-size:12px; color:' . ( $on ? '#E0A72C' : '#aaa' ) . '; white-space:nowrap; }
+	' );
+}
+
+/* ── AJAX: toggle edit mode for current user ────────────────────────── */
+add_action( 'wp_ajax_cop_toggle_edit_mode', 'cop_ajax_toggle_edit_mode' );
+function cop_ajax_toggle_edit_mode(): void {
+	check_ajax_referer( 'cop_inline_edit', 'nonce' );
+
+	if ( ! current_user_can( 'edit_posts' ) ) {
+		wp_send_json_error( 'Permission denied.', 403 );
+	}
+
+	$current = (bool) get_user_meta( get_current_user_id(), 'cop_inline_edit_enabled', true );
+	$new     = ! $current;
+	update_user_meta( get_current_user_id(), 'cop_inline_edit_enabled', $new );
+
+	wp_send_json_success( array( 'edit_mode' => $new ) );
 }
 
 /* ── AJAX: save one or more text overrides ───────────────────────────── */
@@ -111,7 +164,7 @@ function cop_ajax_save_text(): void {
 		$k = sanitize_key( (string) $k );
 		if ( $k === '' ) continue;
 		$v = wp_kses( (string) $v, cop_text_allowed_tags() );
-		update_option( 'cop_text_' . $k, $v, false ); // autoload=false
+		update_option( 'cop_text_' . $k, $v, false );
 		$saved[] = $k;
 	}
 

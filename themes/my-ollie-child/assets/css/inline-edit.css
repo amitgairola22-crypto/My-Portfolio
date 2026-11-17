@@ -3,19 +3,24 @@
 
 /* ── Editable text indicators ───────────────────────────────────────── */
 
+/* When edit mode is OFF: spans exist but show no edit indicators */
 [data-cop-key] {
 	outline: 2px dashed transparent;
 	outline-offset: 3px;
 	border-radius: 2px;
-	cursor: text;
 	transition: outline-color 0.15s ease, background-color 0.15s ease;
 }
 
-[data-cop-key]:hover {
+/* Only show cursor + hover outlines when editing is ON */
+[data-cop-key].cop-editable--active {
+	cursor: text;
+}
+
+[data-cop-key].cop-editable--active:hover {
 	outline-color: var(--gold-500, #E0A72C);
 }
 
-[data-cop-key]:focus {
+[data-cop-key].cop-editable--active:focus {
 	outline: 2px solid var(--gold-400, #EDBC55);
 	outline-offset: 3px;
 	background-color: rgba(224, 167, 44, 0.07);
