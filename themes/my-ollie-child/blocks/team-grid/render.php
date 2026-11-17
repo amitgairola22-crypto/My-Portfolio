@@ -83,10 +83,10 @@ $cop_year_term = $cop_year_id ? get_term( $cop_year_id, 'cop_year' ) : null;
 	<div class="cop-field__container">
 		<?php
 		cop_section_header( array(
-			'eyebrow'      => 'The ' . ( $cop_year_term ? esc_html( $cop_year_term->name ) : '2026' ) . ' field · ' . count( $cop_teams ) . ' programs · ' . $cop_state_count . ' states',
+			'eyebrow'      => cop_text( 'team_grid_eyebrow_prefix', 'The' ) . ' ' . ( $cop_year_term ? esc_html( $cop_year_term->name ) : '2026' ) . ' ' . cop_text( 'team_grid_eyebrow_suffix', 'field' ) . ' · ' . count( $cop_teams ) . ' ' . cop_text( 'team_grid_eyebrow_programs', 'programs' ) . ' · ' . $cop_state_count . ' ' . cop_text( 'team_grid_eyebrow_states', 'states' ),
 			'icon'         => 'users',
-			'title'        => "Who's coming to Fort Myers",
-			'action_label' => 'Team pages',
+			'title'        => cop_text( 'team_grid_title', 'Who&#8217;s coming to Fort Myers' ),
+			'action_label' => cop_text( 'team_grid_action', 'Team pages' ),
 			'action_href'  => home_url( '/teams/' ),
 		) );
 		?>
@@ -145,9 +145,9 @@ $cop_year_term = $cop_year_id ? get_term( $cop_year_id, 'cop_year' ) : null;
 		<div class="cop-field__footer">
 			<?php
 			cop_tag( get_field( 'date_label', 'option' ) ?: 'Dec. 18–23, 2026', 'calendar' );
-			cop_tag( 'Suncoast Credit Union Arena', 'map-pin' );
+			cop_tag( cop_text( 'team_grid_venue', 'Suncoast Credit Union Arena' ), 'map-pin' );
 			?>
-			<span class="cop-field__footnote">Records are 2025–26.</span>
+			<span class="cop-field__footnote"><?php echo cop_text( 'team_grid_footnote', 'Records are 2025&#8211;26.' ); ?></span>
 		</div>
 	</div>
 </section>

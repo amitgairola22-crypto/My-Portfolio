@@ -70,9 +70,9 @@ $cop_year_label = $cop_year_term ? esc_html( $cop_year_term->name ) : '2026';
 	<div class="cop-format-inner">
 		<?php
 		cop_section_header( array(
-			'eyebrow'      => 'The ' . $cop_year_label . ' field · ' . $cop_total . ' programs',
-			'title'        => 'Five series, six days',
-			'action_label' => 'All teams',
+			'eyebrow'      => cop_text( 'field_format_eyebrow_prefix', 'The' ) . ' ' . $cop_year_label . ' ' . cop_text( 'field_format_eyebrow_suffix', 'field' ) . ' · ' . $cop_total . ' ' . cop_text( 'field_format_eyebrow_programs', 'programs' ),
+			'title'        => cop_text( 'field_format_title', 'Five series, six days' ),
+			'action_label' => cop_text( 'field_format_action', 'All teams' ),
 			'action_href'  => home_url( '/teams/' ),
 		) );
 		?>
@@ -95,7 +95,7 @@ $cop_year_label = $cop_year_term ? esc_html( $cop_year_term->name ) : '2026';
 		<div class="cop-format-footer">
 			<?php
 			cop_tag( get_field( 'date_label', 'option' ) ?: 'Dec. 18–23, 2026', 'calendar' );
-			cop_tag( 'Suncoast Credit Union Arena', 'map-pin' );
+			cop_tag( cop_text( 'field_format_venue', 'Suncoast Credit Union Arena' ), 'map-pin' );
 			?>
 			<span class="cop-format-footnote"><?php echo cop_text( 'field_format_footnote', 'See every matchup in the full schedule.' ); ?></span>
 		</div>

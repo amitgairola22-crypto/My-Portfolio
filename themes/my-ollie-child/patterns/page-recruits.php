@@ -102,9 +102,9 @@ $cop_hero_lede   = get_field( 'hero_lede', $cop_page_id ) ?: sprintf(
 <section class="cop-recruits">
 	<div class="cop-recruits__container">
 		<?php cop_section_header( array(
-			'eyebrow' => 'The 2026 field',
+			'eyebrow' => cop_text( 'recruits_section_eyebrow', 'The 2026 field' ),
 			'icon'    => 'star',
-			'title'   => 'Top players by team',
+			'title'   => cop_text( 'recruits_section_title', 'Top players by team' ),
 		) ); ?>
 
 		<?php if ( $cop_teams ) : ?>
@@ -132,7 +132,7 @@ $cop_hero_lede   = get_field( 'hero_lede', $cop_page_id ) ?: sprintf(
 				<?php endforeach; ?>
 			</div>
 		<?php else : ?>
-			<p class="cop-schedule-empty">No team recruit lists published yet.</p>
+			<p class="cop-schedule-empty"><?php echo cop_text( 'recruits_empty', 'No team recruit lists published yet.' ); ?></p>
 		<?php endif; ?>
 
 		<div class="cop-recruits-cta">

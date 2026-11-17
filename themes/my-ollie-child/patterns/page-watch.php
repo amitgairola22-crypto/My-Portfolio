@@ -54,9 +54,9 @@ usort( $cop_tv_games, function ( $a, $b ) {
 <section class="cop-watch">
 	<div class="cop-watch__container">
 		<?php cop_section_header( array(
-			'eyebrow' => count( $cop_tv_games ) . ' games',
+			'eyebrow' => count( $cop_tv_games ) . ' ' . cop_text( 'watch_section_eyebrow_suffix', 'games' ),
 			'icon'    => 'tv',
-			'title'   => 'Nationally televised',
+			'title'   => cop_text( 'watch_section_title', 'Nationally televised' ),
 		) ); ?>
 
 		<?php if ( $cop_tv_games ) : ?>
@@ -71,7 +71,7 @@ usort( $cop_tv_games, function ( $a, $b ) {
 			</div>
 			<p class="cop-watch__note"><?php echo esc_html( $cop_hero_broadcast ); ?></p>
 		<?php else : ?>
-			<p class="cop-schedule-empty">No nationally televised games announced yet.</p>
+			<p class="cop-schedule-empty"><?php echo cop_text( 'watch_empty', 'No nationally televised games announced yet.' ); ?></p>
 		<?php endif; ?>
 
 		<div class="cop-recruits-cta">

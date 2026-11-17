@@ -106,17 +106,17 @@ $hero_style = $hero_src
 
 		<?php if ( $long_bio ) : ?>
 			<?php cop_section_header( array(
-				'eyebrow' => $nickname ? $nickname . ' at a glance' : 'Program notes',
-				'title'   => 'About the program',
+				'eyebrow' => $nickname ? $nickname . ' ' . cop_text( 'team_detail_bio_eyebrow_suffix', 'at a glance' ) : cop_text( 'team_detail_bio_eyebrow_fallback', 'Program notes' ),
+				'title'   => cop_text( 'team_detail_bio_title', 'About the program' ),
 			) ); ?>
 			<div class="cop-team-detail__bio"><?php echo wp_kses_post( $long_bio ); ?></div>
 		<?php endif; ?>
 
 		<?php if ( $top_players ) : ?>
 			<?php cop_section_header( array(
-				'eyebrow' => 'Top recruits',
+				'eyebrow' => cop_text( 'team_detail_players_eyebrow', 'Top recruits' ),
 				'icon'    => 'star',
-				'title'   => 'Watch these players',
+				'title'   => cop_text( 'team_detail_players_title', 'Watch these players' ),
 			) ); ?>
 			<div class="cop-team-detail__players">
 				<?php foreach ( $top_players as $i => $p ) :
@@ -134,8 +134,8 @@ $hero_style = $hero_src
 		<?php endif; ?>
 
 		<?php cop_section_header( array(
-			'eyebrow' => 'Schedule',
-			'title'   => 'Games this tournament',
+			'eyebrow' => cop_text( 'team_detail_schedule_eyebrow', 'Schedule' ),
+			'title'   => cop_text( 'team_detail_schedule_title', 'Games this tournament' ),
 		) ); ?>
 		<?php if ( $games ) : ?>
 			<div class="cop-team-detail__games">
@@ -148,13 +148,13 @@ $hero_style = $hero_src
 				endforeach; ?>
 			</div>
 		<?php else : ?>
-			<p class="cop-team-detail__empty">No published games for this team yet.</p>
+			<p class="cop-team-detail__empty"><?php echo cop_text( 'team_detail_games_empty', 'No published games for this team yet.' ); ?></p>
 		<?php endif; ?>
 
 		<?php if ( ! $has_body ) : ?>
 			<div class="cop-team-detail__pending">
-				<span class="cop-eyebrow">Profile pending</span>
-				<span class="cop-team-detail__pending-title">Not yet published</span>
+				<span class="cop-eyebrow"><?php echo cop_text( 'team_detail_pending_eyebrow', 'Profile pending' ); ?></span>
+				<span class="cop-team-detail__pending-title"><?php echo cop_text( 'team_detail_pending_title', 'Not yet published' ); ?></span>
 				<p><?php echo esc_html( $title ); ?> has no roster, record or scouting copy in our data yet. This page is built and will fill in the moment the tournament supplies them.</p>
 			</div>
 		<?php endif; ?>

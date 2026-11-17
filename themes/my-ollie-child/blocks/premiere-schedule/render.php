@@ -24,9 +24,9 @@ $games = get_posts( array(
 	<div class="cop-field__container">
 		<?php
 		cop_section_header( array(
-			'eyebrow' => '8th Annual · ' . count( $games ) . ' games',
+			'eyebrow' => cop_text( 'premiere_eyebrow', '8th Annual' ) . ' · ' . count( $games ) . ' ' . cop_text( 'premiere_eyebrow_games', 'games' ),
 			'icon'    => 'star',
-			'title'   => 'City of Palms Premiere',
+			'title'   => cop_text( 'premiere_title', 'City of Palms Premiere' ),
 		) );
 		?>
 
@@ -41,15 +41,15 @@ $games = get_posts( array(
 				endforeach; ?>
 			</div>
 		<?php else : ?>
-			<p class="cop-schedule-empty">No Premiere games scheduled yet.</p>
+			<p class="cop-schedule-empty"><?php echo cop_text( 'premiere_empty', 'No Premiere games scheduled yet.' ); ?></p>
 		<?php endif; ?>
 
 		<div class="cop-field__footer">
 			<?php
-			cop_tag( 'Saturday, Dec. 12, 2026', 'calendar' );
-			cop_tag( 'Bishop Verot High School', 'map-pin' );
+			cop_tag( cop_text( 'premiere_date', 'Saturday, Dec. 12, 2026' ), 'calendar' );
+			cop_tag( cop_text( 'premiere_venue', 'Bishop Verot High School' ), 'map-pin' );
 			?>
-			<span class="cop-field__footnote">Five programs also play in the Classic the following week.</span>
+			<span class="cop-field__footnote"><?php echo cop_text( 'premiere_footnote', 'Five programs also play in the Classic the following week.' ); ?></span>
 		</div>
 	</div>
 </section>

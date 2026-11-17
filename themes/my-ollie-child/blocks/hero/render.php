@@ -109,9 +109,9 @@ $cop_milestone_years = preg_match( '/\d+/', $cop_milestone, $m ) ? $m[0] . ' yea
 				<?php
 				cop_tag( $cop_program_count . ' programs · ' . count( $cop_series_seen ) . ' series', 'users' );
 				cop_tag( cop_text( 'hero_preseason_defending_champ', 'Defending champion: Paul VI Catholic (Va.)' ), 'trophy' );
-				cop_tag( 'Suncoast Credit Union Arena', 'map-pin' );
-				cop_tag( 'ESPN2', 'tv', 'broadcast' );
-				cop_tag( 'NBA TV', 'tv', 'broadcast' );
+				cop_tag( cop_text( 'hero_preseason_venue', 'Suncoast Credit Union Arena' ), 'map-pin' );
+				cop_tag( cop_text( 'hero_preseason_broadcast_1', 'ESPN2' ), 'tv', 'broadcast' );
+				cop_tag( cop_text( 'hero_preseason_broadcast_2', 'NBA TV' ), 'tv', 'broadcast' );
 				?>
 			</div>
 		</div>
@@ -142,10 +142,10 @@ $cop_milestone_years = preg_match( '/\d+/', $cop_milestone, $m ) ? $m[0] . ' yea
 				<div class="cop-hero__tags">
 					<?php
 					cop_tag( $cop_date_label, 'calendar' );
-					cop_tag( $cop_program_count . ' programs', 'users' );
-					cop_tag( 'Fort Myers, Fla.', 'map-pin' );
-					cop_tag( 'ESPN2', 'tv', 'broadcast' );
-					cop_tag( 'NBA TV', 'tv', 'broadcast' );
+					cop_tag( $cop_program_count . ' ' . cop_text( 'hero_tournament_programs_label', 'programs' ), 'users' );
+					cop_tag( cop_text( 'hero_tournament_location', 'Fort Myers, Fla.' ), 'map-pin' );
+					cop_tag( cop_text( 'hero_tournament_broadcast_1', 'ESPN2' ), 'tv', 'broadcast' );
+					cop_tag( cop_text( 'hero_tournament_broadcast_2', 'NBA TV' ), 'tv', 'broadcast' );
 					?>
 				</div>
 			</div>

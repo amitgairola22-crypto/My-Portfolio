@@ -161,7 +161,7 @@ function cop_ajax_save_text(): void {
 		wp_send_json_error( 'Permission denied.', 403 );
 	}
 
-	$raw = $_POST['changes'] ?? array();
+	$raw = wp_unslash( $_POST['changes'] ?? array() );
 	if ( ! is_array( $raw ) ) {
 		wp_send_json_error( 'Invalid payload.' );
 	}
@@ -187,7 +187,7 @@ function cop_ajax_reset_text(): void {
 		wp_send_json_error( 'Permission denied.', 403 );
 	}
 
-	$k = sanitize_key( $_POST['key'] ?? '' );
+	$k = sanitize_key( wp_unslash( $_POST['key'] ?? '' ) );
 	if ( $k === '' ) {
 		wp_send_json_error( 'Missing key.' );
 	}

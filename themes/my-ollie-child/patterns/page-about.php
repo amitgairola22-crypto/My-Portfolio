@@ -211,7 +211,7 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Joe Johnson', 'Kevin Love',
 
 		<div class="cop-about-panel" data-tab="history">
 
-		<?php cop_section_header( array( 'eyebrow' => 'The record', 'title' => 'By the numbers' ) ); ?>
+		<?php cop_section_header( array( 'eyebrow' => cop_text( 'about_numbers_eyebrow', 'The record' ), 'title' => cop_text( 'about_numbers_title', 'By the numbers' ) ) ); ?>
 		<div class="cop-about-nums">
 			<div class="cop-about-num">
 				<span class="cop-about-num__big"><?php echo cop_text( 'about_stat_picks_big', '230' ); ?></span>
@@ -235,7 +235,7 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Joe Johnson', 'Kevin Love',
 			</div>
 		</div>
 
-		<?php cop_section_header( array( 'eyebrow' => 'No. 1 overall', 'title' => 'Nine top picks' ) ); ?>
+		<?php cop_section_header( array( 'eyebrow' => cop_text( 'about_picks_eyebrow', 'No. 1 overall' ), 'title' => cop_text( 'about_picks_title', 'Nine top picks' ) ) ); ?>
 		<div class="cop-about-picks"
 		     data-cop-rows="picks"
 		     data-cop-schema='[{"name":"name","label":"Player"},{"name":"year","label":"Draft Year"},{"name":"school","label":"School"}]'>
@@ -250,7 +250,7 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Joe Johnson', 'Kevin Love',
 			<?php endforeach; ?>
 		</div>
 
-		<?php cop_section_header( array( 'eyebrow' => 'Every champion since 1973', 'title' => 'The Classic, year by year' ) ); ?>
+		<?php cop_section_header( array( 'eyebrow' => cop_text( 'about_champs_eyebrow', 'Every champion since 1973' ), 'title' => cop_text( 'about_champs_title', 'The Classic, year by year' ) ) ); ?>
 		<div class="cop-about-champs"
 		     data-cop-rows="champions"
 		     data-cop-schema='[{"name":"year","label":"Year"},{"name":"team","label":"Champion"},{"name":"record","label":"Record"}]'>
@@ -287,7 +287,7 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Joe Johnson', 'Kevin Love',
 
 		<div class="cop-about-panel" data-tab="alumni" hidden>
 
-			<?php cop_section_header( array( 'eyebrow' => 'NBA alumni', 'title' => 'Where are they now' ) ); ?>
+			<?php cop_section_header( array( 'eyebrow' => cop_text( 'about_alumni_eyebrow', 'NBA alumni' ), 'title' => cop_text( 'about_alumni_title', 'Where are they now' ) ) ); ?>
 			<p class="cop-about-alumni-lede"><?php echo cop_text( 'about_alumni_lede_1', 'As of November 2026, 85 former City of Palms Classic players are on NBA rosters: 47 in the Eastern Conference and 38 in the Western Conference.' ); ?></p>
 			<p class="cop-about-alumni-lede"><?php echo cop_text( 'about_alumni_lede_2', 'Each card shows the school that brought them to Fort Myers and where they play now.' ); ?></p>
 

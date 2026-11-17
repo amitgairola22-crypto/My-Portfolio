@@ -52,10 +52,10 @@ if ( $cop_champion_game && get_field( 'status', $cop_champion_game->ID ) === 'fi
 <section class="cop-path-title">
 	<div class="cop-path-title__container">
 		<?php cop_section_header( array(
-			'eyebrow' => $cop_year_label . ' Classic Bracket · published games only',
-			'icon'    => 'trophy',
-			'title'   => 'Path to the Title',
-			'action_label' => 'Full bracket',
+			'eyebrow'      => $cop_year_label . ' ' . cop_text( 'path_title_eyebrow', 'Classic Bracket · published games only' ),
+			'icon'         => 'trophy',
+			'title'        => cop_text( 'path_title_title', 'Path to the Title' ),
+			'action_label' => cop_text( 'path_title_action', 'Full bracket' ),
 			'action_href'  => home_url( '/bracket/' ),
 		) ); ?>
 

@@ -27,10 +27,10 @@ $cop_supporting = get_posts( array(
 	<div class="cop-wall__container">
 		<?php
 		cop_section_header( array(
-			'eyebrow'      => 'Thank you',
+			'eyebrow'      => cop_text( 'sponsor_wall_eyebrow', 'Thank you' ),
 			'icon'         => 'handshake',
-			'title'        => 'Our partners',
-			'action_label' => 'All sponsors',
+			'title'        => cop_text( 'sponsor_wall_title', 'Our partners' ),
+			'action_label' => cop_text( 'sponsor_wall_action', 'All sponsors' ),
 			'action_href'  => home_url( '/sponsors/#our-sponsors' ),
 		) );
 		?>

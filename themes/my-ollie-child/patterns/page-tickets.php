@@ -125,11 +125,11 @@ $cop_bags = cop_rows( 'bags', array(
 			</div>
 			<div class="cop-tix-head">
 				<div class="cop-tix-head__copy">
-					<h1 class="cop-tix-head__title">Tickets</h1>
+					<h1 class="cop-tix-head__title"><?php echo cop_text( 'tickets_page_title', 'Tickets' ); ?></h1>
 					<p class="cop-tix-head__lede"><?php echo cop_text( 'tickets_hero_lede', 'December 18&#8211;23, 2026 at Suncoast Credit Union Arena in Fort Myers. Passes cover all six days or the championship weekend of December 21&#8211;23; single-day tickets go on sale September 14.' ); ?></p>
 				</div>
 				<div class="cop-tix-card cop-tix-card--inset cop-tix-onsale">
-					<span class="cop-tix-label">On sale</span>
+					<span class="cop-tix-label"><?php echo cop_text( 'tickets_onsale_label', 'On sale' ); ?></span>
 					<div class="cop-tix-onsale__row"><?php echo cop_icon( 'calendar', 14, 'cop-tix-onsale__icon' ); ?><span><strong>June 6</strong> — 6-day and championship passes</span></div>
 					<div class="cop-tix-onsale__row"><?php echo cop_icon( 'globe', 14, 'cop-tix-onsale__icon' ); ?><span><strong>June 16</strong> — <a href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer">online sales open</a></span></div>
 					<div class="cop-tix-onsale__row"><?php echo cop_icon( 'ticket', 14, 'cop-tix-onsale__icon' ); ?><span><strong>Sept 14</strong> — single-day tickets</span></div>
@@ -138,7 +138,7 @@ $cop_bags = cop_rows( 'bags', array(
 			</div>
 		</div>
 
-		<?php cop_section_header( array( 'eyebrow' => 'Choose a pass', 'title' => 'Passes & pricing' ) ); ?>
+		<?php cop_section_header( array( 'eyebrow' => cop_text( 'tickets_passes_eyebrow', 'Choose a pass' ), 'title' => cop_text( 'tickets_passes_title', 'Passes &amp; pricing' ) ) ); ?>
 
 		<div class="cop-tix-passes">
 			<?php foreach ( $cop_passes as $p ) : ?>
@@ -146,7 +146,7 @@ $cop_bags = cop_rows( 'bags', array(
 					<div class="cop-tix-pass__head">
 						<div class="cop-tix-pass__name-row">
 							<span class="cop-tix-pass__name"><?php echo esc_html( $p['name'] ); ?></span>
-							<?php if ( $p['featured'] ) : ?><?php cop_tag( 'Best value', '', 'gold' ); ?><?php endif; ?>
+							<?php if ( $p['featured'] ) : ?><?php cop_tag( cop_text( 'tickets_best_value', 'Best value' ), '', 'gold' ); ?><?php endif; ?>
 						</div>
 						<div class="cop-tix-pass__price-row">
 							<span class="cop-tix-pass__price<?php echo $p['price'] === 'TBA' ? ' cop-tix-pass__price--tba' : ''; ?>"><?php echo esc_html( $p['price'] ); ?></span>
@@ -178,7 +178,7 @@ $cop_bags = cop_rows( 'bags', array(
 		</div>
 
 		<div class="cop-tix-ways-panel" data-theme="light">
-			<?php cop_section_header( array( 'eyebrow' => 'Four ways to buy', 'title' => 'How to get tickets' ) ); ?>
+			<?php cop_section_header( array( 'eyebrow' => cop_text( 'tickets_ways_eyebrow', 'Four ways to buy' ), 'title' => cop_text( 'tickets_ways_title', 'How to get tickets' ) ) ); ?>
 			<div class="cop-tix-ways"
 			     data-cop-rows="ways"
 			     data-cop-schema='[{"name":"icon","label":"Icon"},{"name":"title","label":"Title"},{"name":"body","label":"Body"},{"name":"action","label":"Button label"}]'>
@@ -201,23 +201,23 @@ $cop_bags = cop_rows( 'bags', array(
 			</div>
 		</div>
 
-		<?php cop_section_header( array( 'eyebrow' => 'Suncoast Credit Union Arena', 'title' => "Where you'll sit" ) ); ?>
+		<?php cop_section_header( array( 'eyebrow' => cop_text( 'tickets_seating_eyebrow', 'Suncoast Credit Union Arena' ), 'title' => cop_text( 'tickets_seating_title', 'Where you&#8217;ll sit' ) ) ); ?>
 		<div class="cop-tix-seating">
 			<div class="cop-tix-card cop-tix-seating__chart">
 				<span class="cop-tix-seating__placeholder">Arena seating chart<br />coming when the tournament office provides one</span>
 			</div>
 			<div class="cop-tix-seating__side">
 				<div class="cop-tix-card cop-tix-arena">
-					<span class="cop-tix-label">The arena</span>
-					<span class="cop-tix-arena__name">Suncoast Credit Union Arena</span>
+					<span class="cop-tix-label"><?php echo cop_text( 'tickets_arena_label', 'The arena' ); ?></span>
+					<span class="cop-tix-arena__name"><?php echo cop_text( 'tickets_arena_name', 'Suncoast Credit Union Arena' ); ?></span>
 					<span class="cop-tix-arena__addr">Florida SouthWestern State College<br /><?php echo esc_html( $cop_location ); ?></span>
 					<div class="cop-tix-arena__tags">
-						<?php cop_tag( 'Directions', 'map-pin' ); ?>
-						<?php cop_tag( 'Hotels', 'bed' ); ?>
+						<?php cop_tag( cop_text( 'tickets_arena_directions', 'Directions' ), 'map-pin' ); ?>
+						<?php cop_tag( cop_text( 'tickets_arena_hotels', 'Hotels' ), 'bed' ); ?>
 					</div>
 				</div>
 				<div class="cop-tix-card cop-tix-help">
-					<span class="cop-tix-label">Need help buying?</span>
+					<span class="cop-tix-label"><?php echo cop_text( 'tickets_help_label', 'Need help buying?' ); ?></span>
 					<span class="cop-tix-help__text"><?php echo cop_text( 'tickets_help_text', 'Mary Schaack can walk you through the purchase process.' ); ?></span>
 					<a class="cop-tix-help__row" href="mailto:mary@cityofpalmsclassic.com"><?php echo cop_icon( 'mail', 13, 'cop-tix-help__icon' ); ?>mary@cityofpalmsclassic.com</a>
 					<span class="cop-tix-help__row"><?php echo cop_icon( 'phone', 13, 'cop-tix-help__icon' ); ?>(815) 210-5182</span>
@@ -225,7 +225,7 @@ $cop_bags = cop_rows( 'bags', array(
 			</div>
 		</div>
 
-		<?php cop_section_header( array( 'eyebrow' => 'Before you arrive', 'title' => 'Clear bag policy' ) ); ?>
+		<?php cop_section_header( array( 'eyebrow' => cop_text( 'tickets_bags_eyebrow', 'Before you arrive' ), 'title' => cop_text( 'tickets_bags_title', 'Clear bag policy' ) ) ); ?>
 		<div class="cop-tix-card cop-tix-bagpolicy">
 			<div class="cop-tix-bagpolicy__warn">
 				<?php echo cop_icon( 'triangle-alert', 18, 'cop-tix-bagpolicy__warn-icon' ); ?>
