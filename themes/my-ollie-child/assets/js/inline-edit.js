@@ -138,7 +138,7 @@
 
 		function markSaved( count ) {
 			isDirty = false;
-			msgEl.textContent = count + ' change' + ( count !== 1 ? 's' : '' ) + ' saved';
+			msgEl.textContent = 'Changes saved';
 			bar.classList.remove( 'is-visible' );
 			bar.classList.add( 'is-saved' );
 			saveBtn.textContent = 'Save Changes';
