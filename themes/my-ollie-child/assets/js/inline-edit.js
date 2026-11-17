@@ -208,8 +208,7 @@
 					if ( allOk ) {
 						textKeys.forEach( function ( k ) { delete changes[ k ]; } );
 						if ( window.COP_ROWS ) {
-							window.COP_ROWS.isDirty    = false;
-							window.COP_ROWS.rowChanges = {};
+							window.COP_ROWS.isDirty = false;
 						}
 						var totalCount = results.reduce( function ( sum, d ) {
 							return sum + ( ( d.data && d.data.count ) ? d.data.count : 1 );
