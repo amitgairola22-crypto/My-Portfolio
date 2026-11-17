@@ -178,7 +178,15 @@ function cop_ta_score_list() {
 				?>
 					<a href="<?php echo esc_url( $url ); ?>" class="cop-ta__game-row">
 						<span class="cop-ta__game-info">
-							<span class="cop-ta__game-tag"><?php echo esc_html( $g['status'] === 'final' ? 'Final' : $g['tipoff'] ); ?></span>
+							<span class="cop-ta__game-tag"><?php
+							if ( $g['status'] === 'final' ) {
+								echo 'Final';
+							} elseif ( $g['status'] === 'in_progress' ) {
+								echo 'Live';
+							} else {
+								echo esc_html( $g['tipoff_display'] );
+							}
+						?></span>
 							<span class="cop-ta__game-matchup"><?php echo esc_html( $g['away_abbr'] ); ?> <span class="cop-ta__vs">v</span> <?php echo esc_html( $g['home_abbr'] ); ?></span>
 							<span class="cop-ta__game-meta"><?php echo esc_html( $g['series'] ); ?> · Game <?php echo esc_html( $g['game_no'] ); ?></span>
 						</span>
@@ -304,7 +312,7 @@ function cop_ta_box_list() {
 				?>
 					<a href="<?php echo esc_url( $url ); ?>" class="cop-ta__game-row">
 						<span class="cop-ta__game-info">
-							<span class="cop-ta__game-tag">Final</span>
+							<span class="cop-ta__game-tag"><?php echo $g['status'] === 'in_progress' ? 'Live' : 'Final'; ?></span>
 							<span class="cop-ta__game-matchup"><?php echo esc_html( $g['away_abbr'] ); ?> <span class="cop-ta__vs">v</span> <?php echo esc_html( $g['home_abbr'] ); ?></span>
 							<span class="cop-ta__game-meta">Game <?php echo esc_html( $g['game_no'] ); ?> · <?php echo esc_html( $g['series'] ); ?></span>
 						</span>
@@ -483,44 +491,77 @@ function cop_ta_box_entry( int $game_id, string $side ) {
 /* -----------------------------------------------------------------------
    Data helpers
 ----------------------------------------------------------------------- */
-function cop_ta_query_games_today(): array {
-	$today_start = current_time( 'Y-m-d' ) . ' 00:00:00';
-	$today_end   = current_time( 'Y-m-d' ) . ' 23:59:59';
 
-	$query = new WP_Query( array(
+/**
+ * Parse a tipoff string in any of the two formats ACF uses.
+ * Returns a DateTime in ET, or null if unparseable.
+ */
+function cop_ta_parse_tipoff( string $raw ): ?DateTime {
+	if ( $raw === '' ) return null;
+	$tz = new DateTimeZone( 'America/New_York' );
+	foreach ( array( 'd/m/Y g:i a', 'Y-m-d H:i:s', 'Y-m-d H:i' ) as $fmt ) {
+		$dt = DateTime::createFromFormat( $fmt, $raw, $tz );
+		if ( $dt !== false ) return $dt;
+	}
+	return null;
+}
+
+/** Human-readable time for display in game rows, e.g. "3:30 PM". */
+function cop_ta_format_tipoff( string $raw ): string {
+	$dt = cop_ta_parse_tipoff( $raw );
+	return $dt ? $dt->format( 'g:i A' ) : $raw;
+}
+
+function cop_ta_query_games_today(): array {
+	$tz    = new DateTimeZone( 'America/New_York' );
+	$today = ( new DateTime( 'now', $tz ) )->format( 'Y-m-d' );
+
+	// Fetch all published games — tournament has ~50 games, PHP filter is fine.
+	$all = new WP_Query( array(
 		'post_type'      => 'cop_game',
-		'posts_per_page' => 50,
+		'posts_per_page' => -1,
 		'post_status'    => 'publish',
-		'orderby'        => 'meta_value',
-		'meta_key'       => 'tipoff',
-		'order'          => 'ASC',
-		'meta_query'     => array(
-			'relation' => 'OR',
-			array(
-				'key'     => 'tipoff',
-				'value'   => array( $today_start, $today_end ),
-				'compare' => 'BETWEEN',
-				'type'    => 'DATETIME',
-			),
-			array(
-				'key'     => 'status',
-				'value'   => 'in_progress',
-				'compare' => '=',
-			),
-		),
+		'fields'         => 'ids',
 	) );
 
-	return cop_ta_map_games( $query->posts );
+	$in_progress = array();
+	$today_ids   = array();
+
+	foreach ( $all->posts as $id ) {
+		$status = get_post_meta( $id, 'status', true );
+		if ( $status === 'in_progress' ) {
+			$in_progress[] = $id;
+			continue; // always include regardless of date
+		}
+		$dt = cop_ta_parse_tipoff( (string) get_post_meta( $id, 'tipoff', true ) );
+		if ( $dt && $dt->format( 'Y-m-d' ) === $today ) {
+			$today_ids[] = $id;
+		}
+	}
+
+	// Live games first, then today's scheduled/final; deduplicated.
+	$ids = array_values( array_unique( array_merge( $in_progress, $today_ids ) ) );
+
+	// Sort by tipoff ASC; games with no parseable tipoff go last.
+	usort( $ids, function( $a, $b ) {
+		$ta = cop_ta_parse_tipoff( (string) get_post_meta( $a, 'tipoff', true ) );
+		$tb = cop_ta_parse_tipoff( (string) get_post_meta( $b, 'tipoff', true ) );
+		if ( ! $ta && ! $tb ) return 0;
+		if ( ! $ta ) return 1;
+		if ( ! $tb ) return -1;
+		return $ta->getTimestamp() <=> $tb->getTimestamp();
+	} );
+
+	$posts = array_map( 'get_post', $ids );
+	return cop_ta_map_games( array_filter( $posts ) );
 }
 
 function cop_ta_query_games_final(): array {
 	$query = new WP_Query( array(
 		'post_type'      => 'cop_game',
-		'posts_per_page' => 100,
+		'posts_per_page' => -1,
 		'post_status'    => 'publish',
-		'orderby'        => 'meta_value',
-		'meta_key'       => 'tipoff',
-		'order'          => 'DESC',
+		'fields'         => 'ids',
 		'meta_query'     => array(
 			array(
 				'key'     => 'status',
@@ -530,7 +571,20 @@ function cop_ta_query_games_final(): array {
 		),
 	) );
 
-	return cop_ta_map_games( $query->posts );
+	$ids = $query->posts;
+
+	// Sort by tipoff DESC (most recent game first) using the multi-format parser.
+	usort( $ids, function( $a, $b ) {
+		$ta = cop_ta_parse_tipoff( (string) get_post_meta( $a, 'tipoff', true ) );
+		$tb = cop_ta_parse_tipoff( (string) get_post_meta( $b, 'tipoff', true ) );
+		if ( ! $ta && ! $tb ) return 0;
+		if ( ! $ta ) return 1;
+		if ( ! $tb ) return -1;
+		return $tb->getTimestamp() <=> $ta->getTimestamp(); // DESC
+	} );
+
+	$posts = array_map( 'get_post', $ids );
+	return cop_ta_map_games( array_filter( $posts ) );
 }
 
 function cop_ta_map_games( array $posts ): array {
@@ -554,13 +608,16 @@ function cop_ta_game_data( int $id ): ?array {
 	$away_data = $away_id ? cop_gc_team_data( $away_id ) : array();
 	$home_data = $home_id ? cop_gc_team_data( $home_id ) : array();
 
+	$tipoff_raw = get_field( 'tipoff', $id ) ?? '';
+
 	return array(
-		'id'         => $id,
-		'title'      => get_the_title( $id ),
-		'game_no'    => get_field( 'game_number', $id ) ?? '',
-		'series'     => get_field( 'series', $id ) ?? '',
-		'tipoff'     => get_field( 'tipoff', $id ) ?? '',
-		'status'     => get_field( 'status', $id ) ?? 'scheduled',
+		'id'             => $id,
+		'title'          => get_the_title( $id ),
+		'game_no'        => get_field( 'game_number', $id ) ?? '',
+		'series'         => get_field( 'series', $id ) ?? '',
+		'tipoff'         => $tipoff_raw,
+		'tipoff_display' => cop_ta_format_tipoff( $tipoff_raw ),
+		'status'         => get_field( 'status', $id ) ?? 'scheduled',
 		'away_score' => (int) ( get_field( 'away_score', $id ) ?? 0 ),
 		'home_score' => (int) ( get_field( 'home_score', $id ) ?? 0 ),
 		'away_abbr'  => $away_data['short_name'] ?? $away_data['name'] ?? '—',
