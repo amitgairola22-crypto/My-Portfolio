@@ -606,3 +606,16 @@
 	font-size: 13px;
 	color: var(--text-muted);
 }
+
+/* ── Records tab heading ────────────────────────────────────────────── */
+.cop-about-records__heading {
+	font-family: var(--font-display);
+	font-weight: 700;
+	font-size: clamp(18px, 2.5vw, 26px);
+	text-transform: uppercase;
+	color: var(--text-primary);
+	margin: 0 0 28px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid var(--border-subtle);
+	letter-spacing: 0.02em;
+}

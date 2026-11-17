@@ -333,6 +333,8 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Joe Johnson', 'Kevin Love',
 
 		<div class="cop-about-panel cop-about-panel--records" data-tab="records" hidden>
 
+			<h2 class="cop-about-records__heading"><?php echo cop_text( 'records_tab_heading', 'City of Palms Classic &#8211; Historical Records' ); ?></h2>
+
 			<?php
 			// Render the /records/ page Gutenberg content inline.
 			// The client manages this content in wp-admin → Pages → Records.
