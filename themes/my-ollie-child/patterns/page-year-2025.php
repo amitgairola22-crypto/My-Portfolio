@@ -14,52 +14,58 @@ defined( 'ABSPATH' ) || exit;
 $cop_milestone = get_field( 'milestone', 'option' ) ?: '53rd Annual';
 $cop_location  = get_field( 'location_label', 'option' ) ?: 'Fort Myers, Florida';
 
+$cop_teams_schema = '[{"name":"name","label":"School"},{"name":"city","label":"City"},{"name":"record","label":"Record"},{"name":"note","label":"Season result"}]';
+
 $cop_brackets = array(
 	array(
-		'label' => 'Traditional Bracket',
-		'teams' => array(
-			array( 'Bartlett HS', 'Bartlett, Tenn.', '35-4', 'TSSAA Class 4A state champion' ),
-			array( 'Paul VI Catholic HS', 'Chantilly, Va.', '33-3', 'WCAC & VISAA Div. I state champion' ),
-			array( 'Principia HS', 'St. Louis, Mo.', '29-2', 'MSHSAA Class 3 state champion' ),
-			array( 'Wheeler HS', 'Marietta, Ga.', '27-6', 'GHSA Class 7A state champion' ),
-			array( 'Archbishop Stepinac HS', 'White Plains, N.Y.', '26-5', 'CHSAA Class AA & "Undisputed" NYC champion' ),
-			array( 'Columbus HS', 'Miami, Fla.', '26-6', 'FHSAA Class 7A state champion' ),
-			array( 'Calvary Christian HS', 'Fort Lauderdale, Fla.', '24-1', 'FHSAA Class 3A state champion' ),
-			array( 'Petersburg HS', 'Petersburg, Va.', '22-4', 'VHSL Class 3 state champion' ),
-			array( 'Imhotep Charter', 'Philadelphia, Pa.', '25-7', 'Public League champion, PIAA Class 6A state runner-up' ),
-			array( 'Sarasota HS', 'Sarasota, Fla.', '25-7', 'FHSAA Class 7A state runner-up' ),
-			array( 'The Villages HS', 'The Villages, Fla.', '24-8', 'FHSAA Class 3A state runner-up' ),
-			array( 'Owasso HS', 'Tulsa, Okla.', '24-6', 'OSSAA Class 6A state semifinalist' ),
-			array( 'St. John Bosco HS', 'Bellflower, Calif.', '24-10', 'CIF Division I state semifinalist' ),
-			array( 'Garfield Heights HS', 'Garfield Heights, Ohio', '18-7', 'OHSAA Division III-Region 9 semifinalist' ),
-			array( 'Long Island Lutheran', 'Brookville, N.Y.', '12-12', 'EYBL Scholastic East Division fifth-place' ),
-			array( 'Bishop McNamara HS', 'Forestville, Md.', '14-20', 'Maryland Private School semifinalist, WCAC quarterfinalist' ),
-		),
+		'key'   => 'year25_traditional',
+		'label' => cop_text( 'year25_bracket_traditional', 'Traditional Bracket' ),
+		'teams' => cop_rows( 'year25_traditional', array(
+			array( 'name' => 'Bartlett HS',           'city' => 'Bartlett, Tenn.',        'record' => '35-4',  'note' => 'TSSAA Class 4A state champion' ),
+			array( 'name' => 'Paul VI Catholic HS',   'city' => 'Chantilly, Va.',          'record' => '33-3',  'note' => 'WCAC & VISAA Div. I state champion' ),
+			array( 'name' => 'Principia HS',           'city' => 'St. Louis, Mo.',          'record' => '29-2',  'note' => 'MSHSAA Class 3 state champion' ),
+			array( 'name' => 'Wheeler HS',             'city' => 'Marietta, Ga.',           'record' => '27-6',  'note' => 'GHSA Class 7A state champion' ),
+			array( 'name' => 'Archbishop Stepinac HS','city' => 'White Plains, N.Y.',      'record' => '26-5',  'note' => 'CHSAA Class AA & "Undisputed" NYC champion' ),
+			array( 'name' => 'Columbus HS',            'city' => 'Miami, Fla.',             'record' => '26-6',  'note' => 'FHSAA Class 7A state champion' ),
+			array( 'name' => 'Calvary Christian HS',  'city' => 'Fort Lauderdale, Fla.',   'record' => '24-1',  'note' => 'FHSAA Class 3A state champion' ),
+			array( 'name' => 'Petersburg HS',          'city' => 'Petersburg, Va.',         'record' => '22-4',  'note' => 'VHSL Class 3 state champion' ),
+			array( 'name' => 'Imhotep Charter',        'city' => 'Philadelphia, Pa.',       'record' => '25-7',  'note' => 'Public League champion, PIAA Class 6A state runner-up' ),
+			array( 'name' => 'Sarasota HS',            'city' => 'Sarasota, Fla.',          'record' => '25-7',  'note' => 'FHSAA Class 7A state runner-up' ),
+			array( 'name' => 'The Villages HS',        'city' => 'The Villages, Fla.',      'record' => '24-8',  'note' => 'FHSAA Class 3A state runner-up' ),
+			array( 'name' => 'Owasso HS',              'city' => 'Tulsa, Okla.',            'record' => '24-6',  'note' => 'OSSAA Class 6A state semifinalist' ),
+			array( 'name' => 'St. John Bosco HS',      'city' => 'Bellflower, Calif.',      'record' => '24-10', 'note' => 'CIF Division I state semifinalist' ),
+			array( 'name' => 'Garfield Heights HS',    'city' => 'Garfield Heights, Ohio',  'record' => '18-7',  'note' => 'OHSAA Division III-Region 9 semifinalist' ),
+			array( 'name' => 'Long Island Lutheran',   'city' => 'Brookville, N.Y.',        'record' => '12-12', 'note' => 'EYBL Scholastic East Division fifth-place' ),
+			array( 'name' => 'Bishop McNamara HS',     'city' => 'Forestville, Md.',        'record' => '14-20', 'note' => 'Maryland Private School semifinalist, WCAC quarterfinalist' ),
+		) ),
 	),
 	array(
-		'label' => 'Signature Series',
-		'teams' => array(
-			array( 'Prolific Prep', 'Fort Lauderdale, Fla.', '38-4', 'Grind Session World champion' ),
-			array( 'CIA-Bella Vista', 'Phoenix, Ariz.', '24-4', 'Chipotle National champion, EYBL Scholastic League champion' ),
-			array( 'Montverde Academy', 'Montverde, Fla.', '23-7', 'Chipotle National runner-up, COP Signature Series champion' ),
-			array( 'Gillion Academy', 'Springfield, Va.', '20-11', 'Grind Session World quarterfinalist' ),
-		),
+		'key'   => 'year25_signature',
+		'label' => cop_text( 'year25_bracket_signature', 'Signature Series' ),
+		'teams' => cop_rows( 'year25_signature', array(
+			array( 'name' => 'Prolific Prep',      'city' => 'Fort Lauderdale, Fla.', 'record' => '38-4',  'note' => 'Grind Session World champion' ),
+			array( 'name' => 'CIA-Bella Vista',    'city' => 'Phoenix, Ariz.',         'record' => '24-4',  'note' => 'Chipotle National champion, EYBL Scholastic League champion' ),
+			array( 'name' => 'Montverde Academy',  'city' => 'Montverde, Fla.',        'record' => '23-7',  'note' => 'Chipotle National runner-up, COP Signature Series champion' ),
+			array( 'name' => 'Gillion Academy',    'city' => 'Springfield, Va.',       'record' => '20-11', 'note' => 'Grind Session World quarterfinalist' ),
+		) ),
 	),
 	array(
-		'label' => 'Sunshine Series',
-		'teams' => array(
-			array( 'St. Thomas Aquinas HS', 'Fort Lauderdale, Fla.', '28-4', 'FHSAA Class 6A state champion' ),
-			array( 'Victory Christian Academy', 'Lakeland, Fla.', '25-7', 'FHSAA Class 1A state runner-up' ),
-			array( 'Notre Dame HS', 'West Haven, Conn.', '22-4', 'CIAC Div. I state semifinalist, COP Sunshine Series champion' ),
-			array( 'Olympia HS', 'Orlando, Fla.', '17-12', 'FHSAA Class 7A-Reg. 2 runner-up' ),
-		),
+		'key'   => 'year25_sunshine',
+		'label' => cop_text( 'year25_bracket_sunshine', 'Sunshine Series' ),
+		'teams' => cop_rows( 'year25_sunshine', array(
+			array( 'name' => 'St. Thomas Aquinas HS',    'city' => 'Fort Lauderdale, Fla.', 'record' => '28-4',  'note' => 'FHSAA Class 6A state champion' ),
+			array( 'name' => 'Victory Christian Academy','city' => 'Lakeland, Fla.',         'record' => '25-7',  'note' => 'FHSAA Class 1A state runner-up' ),
+			array( 'name' => 'Notre Dame HS',             'city' => 'West Haven, Conn.',      'record' => '22-4',  'note' => 'CIAC Div. I state semifinalist, COP Sunshine Series champion' ),
+			array( 'name' => 'Olympia HS',                'city' => 'Orlando, Fla.',          'record' => '17-12', 'note' => 'FHSAA Class 7A-Reg. 2 runner-up' ),
+		) ),
 	),
 	array(
-		'label' => 'Thimlar Tribute',
-		'teams' => array(
-			array( 'Barron Collier HS', 'Naples, Fla.', '12-14', 'FHSAA Class 4A-Reg. 4 quarterfinalist' ),
-			array( 'Bishop Verot HS', 'Fort Myers, Fla.', '11-17', 'FHSAA Class 3A-Reg. 3 quarterfinalist' ),
-		),
+		'key'   => 'year25_thimlar',
+		'label' => cop_text( 'year25_bracket_thimlar', 'Thimlar Tribute' ),
+		'teams' => cop_rows( 'year25_thimlar', array(
+			array( 'name' => 'Barron Collier HS', 'city' => 'Naples, Fla.',     'record' => '12-14', 'note' => 'FHSAA Class 4A-Reg. 4 quarterfinalist' ),
+			array( 'name' => 'Bishop Verot HS',   'city' => 'Fort Myers, Fla.', 'record' => '11-17', 'note' => 'FHSAA Class 3A-Reg. 3 quarterfinalist' ),
+		) ),
 	),
 );
 
@@ -85,17 +91,17 @@ foreach ( $cop_brackets as $b ) {
 		<?php foreach ( $cop_brackets as $bracket ) : ?>
 			<div class="cop-year__bracket">
 				<?php cop_section_header( array( 'title' => $bracket['label'] ) ); ?>
-				<div class="cop-year__teams">
-					<?php foreach ( $bracket['teams'] as $t ) :
-						list( $name, $city, $record, $note ) = $t;
-						?>
-						<div class="cop-year__team">
+				<div class="cop-year__teams"
+				     data-cop-rows="<?php echo esc_attr( $bracket['key'] ); ?>"
+				     data-cop-schema="<?php echo esc_attr( $cop_teams_schema ); ?>">
+					<?php foreach ( $bracket['teams'] as $idx => $t ) : ?>
+						<div class="cop-year__team" data-cop-row-index="<?php echo $idx; ?>">
 							<div class="cop-year__team-head">
-								<span class="cop-year__team-name"><?php echo esc_html( $name ); ?></span>
-								<span class="cop-year__team-record"><?php echo esc_html( $record ); ?></span>
+								<span class="cop-year__team-name" data-cop-field="name"><?php echo esc_html( $t['name'] ); ?></span>
+								<span class="cop-year__team-record" data-cop-field="record"><?php echo esc_html( $t['record'] ); ?></span>
 							</div>
-							<span class="cop-year__team-city"><?php echo esc_html( $city ); ?></span>
-							<span class="cop-year__team-note"><?php echo esc_html( $note ); ?></span>
+							<span class="cop-year__team-city" data-cop-field="city"><?php echo esc_html( $t['city'] ); ?></span>
+							<span class="cop-year__team-note" data-cop-field="note"><?php echo esc_html( $t['note'] ); ?></span>
 						</div>
 					<?php endforeach; ?>
 				</div>
