@@ -213,24 +213,24 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Joe Johnson', 'Kevin Love',
 		<?php cop_section_header( array( 'eyebrow' => 'The record', 'title' => 'By the numbers' ) ); ?>
 		<div class="cop-about-nums">
 			<div class="cop-about-num">
-				<span class="cop-about-num__big">230</span>
-				<span class="cop-about-num__label">NBA draft picks</span>
-				<span class="cop-about-num__note">Since 1982 — 148 in the first round, 71 inside the top 10.</span>
+				<span class="cop-about-num__big"><?php echo cop_text( 'about_stat_picks_big', '230' ); ?></span>
+				<span class="cop-about-num__label"><?php echo cop_text( 'about_stat_picks_label', 'NBA draft picks' ); ?></span>
+				<span class="cop-about-num__note"><?php echo cop_text( 'about_stat_picks_note', 'Since 1982 &#8212; 148 in the first round, 71 inside the top 10.' ); ?></span>
 			</div>
 			<div class="cop-about-num">
-				<span class="cop-about-num__big">9</span>
-				<span class="cop-about-num__label">No. 1 overall picks</span>
-				<span class="cop-about-num__note">Brown '01, Wall '10, Bennett '13, Wiggins '14, Simmons '16, Ayton '18, Cunningham '21, Banchero '22, Flagg '26.</span>
+				<span class="cop-about-num__big"><?php echo cop_text( 'about_stat_no1_big', '9' ); ?></span>
+				<span class="cop-about-num__label"><?php echo cop_text( 'about_stat_no1_label', 'No. 1 overall picks' ); ?></span>
+				<span class="cop-about-num__note"><?php echo cop_text( 'about_stat_no1_note', "Brown &#8217;01, Wall &#8217;10, Bennett &#8217;13, Wiggins &#8217;14, Simmons &#8217;16, Ayton &#8217;18, Cunningham &#8217;21, Banchero &#8217;22, Flagg &#8217;26." ); ?></span>
 			</div>
 			<div class="cop-about-num">
-				<span class="cop-about-num__big">6</span>
-				<span class="cop-about-num__label">Montverde Academy titles</span>
-				<span class="cop-about-num__note">Most all-time — 2012, '13, '16, '19, '21, '23.</span>
+				<span class="cop-about-num__big"><?php echo cop_text( 'about_stat_titles_big', '6' ); ?></span>
+				<span class="cop-about-num__label"><?php echo cop_text( 'about_stat_titles_label', 'Montverde Academy titles' ); ?></span>
+				<span class="cop-about-num__note"><?php echo cop_text( 'about_stat_titles_note', "Most all-time &#8212; 2012, &#8217;13, &#8217;16, &#8217;19, &#8217;21, &#8217;23." ); ?></span>
 			</div>
 			<div class="cop-about-num">
 				<span class="cop-about-num__big"><?php echo esc_html( preg_replace( '/[^0-9A-Za-z ]/', '', $cop_milestone ) ); ?></span>
-				<span class="cop-about-num__label">Annual tournament in 2026</span>
-				<span class="cop-about-num__note">First played in 1973; the 2020 Classic was canceled.</span>
+				<span class="cop-about-num__label"><?php echo cop_text( 'about_stat_annual_label', 'Annual tournament in 2026' ); ?></span>
+				<span class="cop-about-num__note"><?php echo cop_text( 'about_stat_annual_note', 'First played in 1973; the 2020 Classic was canceled.' ); ?></span>
 			</div>
 		</div>
 
@@ -291,12 +291,12 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Joe Johnson', 'Kevin Love',
 
 			<?php
 			$cop_alumni_groups = array(
-				array( 'heading' => 'Eastern Conference (47)', 'players' => $cop_alumni_east ),
-				array( 'heading' => 'Western Conference (38)', 'players' => $cop_alumni_west ),
+				array( 'heading' => cop_text( 'about_conf_east_heading', 'Eastern Conference (47)' ), 'players' => $cop_alumni_east ),
+				array( 'heading' => cop_text( 'about_conf_west_heading', 'Western Conference (38)' ), 'players' => $cop_alumni_west ),
 			);
 			foreach ( $cop_alumni_groups as $cop_group ) : ?>
 				<div class="cop-alumni-conf">
-					<h3 class="cop-alumni-conf__heading"><?php echo esc_html( $cop_group['heading'] ); ?></h3>
+					<h3 class="cop-alumni-conf__heading"><?php echo $cop_group['heading']; // already sanitised by cop_text() ?></h3>
 					<div class="cop-alumni-grid">
 						<?php foreach ( $cop_group['players'] as $a ) :
 							$search_text = esc_attr( strtolower( $a['name'] . ' ' . $a['then'] . ' ' . $a['now'] ) );
@@ -320,11 +320,11 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Joe Johnson', 'Kevin Love',
 				</div>
 			<?php endforeach; ?>
 
-			<p class="cop-alumni-legend"><?php echo esc_html( $cop_alumni_legend ); ?></p>
+			<p class="cop-alumni-legend"><?php echo cop_text( 'about_alumni_legend', 'Players marked &#8220;Scheduled for 2020 City of Palms&#8221; were set to play in the canceled 2020 Classic and are not counted in the 85.' ); ?></p>
 
 			<div class="cop-alumni-also">
-				<span class="cop-alumni-also__title">Also played here</span>
-				<p class="cop-alumni-also__note">Named by the tournament and CBS Sports as Classic alumni; current club not in our data, so they're listed without one rather than guessed.</p>
+				<span class="cop-alumni-also__title"><?php echo cop_text( 'about_also_played_title', 'Also played here' ); ?></span>
+				<p class="cop-alumni-also__note"><?php echo cop_text( 'about_also_played_note', 'Named by the tournament and CBS Sports as Classic alumni; current club not in our data, so they&#8217;re listed without one rather than guessed.' ); ?></p>
 				<p class="cop-alumni-also__list"><?php echo esc_html( implode( ' · ', $cop_also_played_here ) ); ?></p>
 			</div>
 
@@ -339,10 +339,10 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Joe Johnson', 'Kevin Love',
 		<div class="cop-about-cta" id="media">
 			<?php echo cop_icon( 'mail', 20, 'cop-about-cta__icon' ); ?>
 			<div class="cop-about-cta__text">
-				<span class="cop-about-cta__title">Media inquiries</span>
-				<span class="cop-about-cta__note">For press credentials, interviews and media requests, contact Donnie.</span>
+				<span class="cop-about-cta__title"><?php echo cop_text( 'about_media_title', 'Media inquiries' ); ?></span>
+				<span class="cop-about-cta__note"><?php echo cop_text( 'about_media_note', 'For press credentials, interviews and media requests, contact Donnie.' ); ?></span>
 			</div>
-			<a class="cop-btn-secondary" href="mailto:donnie@cityofpalmsclassic.com">donnie@cityofpalmsclassic.com</a>
+			<a class="cop-btn-secondary" href="mailto:donnie@cityofpalmsclassic.com"><?php echo cop_text( 'about_media_email', 'donnie@cityofpalmsclassic.com' ); ?></a>
 		</div>
 
 	</div>
