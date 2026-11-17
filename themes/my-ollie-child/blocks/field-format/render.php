@@ -11,28 +11,28 @@ defined( 'ABSPATH' ) || exit;
 $cop_series_meta = array(
 	'classic'   => array(
 		'name'  => 'Classic Bracket',
-		'blurb' => 'The 16-team single-elimination championship bracket.',
+		'blurb' => cop_text( 'field_classic_blurb', 'The 16-team single-elimination championship bracket.' ),
 		'day'   => '',
 	),
 	'signature' => array(
 		'name'  => 'Signature Series',
-		'blurb' => 'Four national prep programs in a standalone bracket.',
+		'blurb' => cop_text( 'field_signature_blurb', 'Four national prep programs in a standalone bracket.' ),
 		'day'   => '',
 	),
 	'sunshine'  => array(
 		'name'  => 'Sunshine Series',
-		'blurb' => 'Four-team series alongside the main draw.',
+		'blurb' => cop_text( 'field_sunshine_blurb', 'Four-team series alongside the main draw.' ),
 		'day'   => '',
 	),
 	'tipoff'    => array(
 		'name'  => 'COP Tipoff',
-		'blurb' => 'Opening-day local matchup.',
-		'day'   => 'Friday, Dec. 18',
+		'blurb' => cop_text( 'field_tipoff_blurb', 'Opening-day local matchup.' ),
+		'day'   => cop_text( 'field_tipoff_day', 'Friday, Dec. 18' ),
 	),
 	'thimlar'   => array(
 		'name'  => 'Thimlar Tribute',
-		'blurb' => 'Tribute game honoring Southwest Florida basketball.',
-		'day'   => 'Sunday, Dec. 20',
+		'blurb' => cop_text( 'field_thimlar_blurb', 'Tribute game honoring Southwest Florida basketball.' ),
+		'day'   => cop_text( 'field_thimlar_day', 'Sunday, Dec. 20' ),
 	),
 );
 $cop_series_order = array( 'classic', 'signature', 'sunshine', 'tipoff', 'thimlar' );
@@ -84,10 +84,10 @@ $cop_year_label = $cop_year_term ? esc_html( $cop_year_term->name ) : '2026';
 				$gold  = ( 'classic' === $slug );
 				?>
 				<a class="cop-format-card<?php echo $gold ? ' cop-format-card--gold' : ''; ?>" href="<?php echo esc_url( home_url( '/bracket/#bracket-' . $slug ) ); ?>">
-					<span class="cop-format-card__label"><?php echo $meta['day'] ? esc_html( $meta['day'] ) : 'Series'; ?></span>
+					<span class="cop-format-card__label"><?php echo $meta['day'] ? $meta['day'] : 'Series'; // cop_text() already sanitised ?></span>
 					<span class="cop-format-card__name"><?php echo esc_html( $meta['name'] ); ?></span>
 					<span class="cop-format-card__count<?php echo $gold ? ' cop-format-card__count--gold' : ''; ?>"><?php echo (int) $count; ?></span>
-					<span class="cop-format-card__blurb"><?php echo esc_html( $meta['blurb'] ); ?></span>
+					<span class="cop-format-card__blurb"><?php echo $meta['blurb']; // cop_text() already sanitised ?></span>
 				</a>
 			<?php endforeach; ?>
 		</div>
@@ -97,7 +97,7 @@ $cop_year_label = $cop_year_term ? esc_html( $cop_year_term->name ) : '2026';
 			cop_tag( get_field( 'date_label', 'option' ) ?: 'Dec. 18–23, 2026', 'calendar' );
 			cop_tag( 'Suncoast Credit Union Arena', 'map-pin' );
 			?>
-			<span class="cop-format-footnote">See every matchup in the full schedule.</span>
+			<span class="cop-format-footnote"><?php echo cop_text( 'field_format_footnote', 'See every matchup in the full schedule.' ); ?></span>
 		</div>
 	</div>
 </section>
