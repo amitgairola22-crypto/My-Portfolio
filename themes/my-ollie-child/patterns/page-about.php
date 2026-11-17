@@ -19,7 +19,7 @@ $cop_milestone  = get_field( 'milestone', 'option' ) ?: '53rd Annual';
 $cop_date_label = get_field( 'date_label', 'option' ) ?: 'Dec. 18–23, 2026';
 $cop_location   = get_field( 'location_label', 'option' ) ?: 'Fort Myers, Florida';
 
-$cop_number_one_picks = array(
+$cop_number_one_picks = cop_rows( 'picks', array(
 	array( 'name' => 'Kwame Brown', 'year' => '2001', 'school' => 'Glynn Academy (Brunswick, Ga.)' ),
 	array( 'name' => 'John Wall', 'year' => '2010', 'school' => 'Word of God Christian Academy (Raleigh, N.C.)' ),
 	array( 'name' => 'Anthony Bennett', 'year' => '2013', 'school' => 'Findlay Prep (Henderson, Nev.)' ),
@@ -29,68 +29,68 @@ $cop_number_one_picks = array(
 	array( 'name' => 'Cade Cunningham', 'year' => '2021', 'school' => 'Montverde Academy (Fla.)' ),
 	array( 'name' => 'Paolo Banchero', 'year' => '2022', 'school' => "Seattle O'Dea (Wash.)" ),
 	array( 'name' => 'Cooper Flagg', 'year' => '2026', 'school' => 'Montverde Academy (Fla.)' ),
-);
+) );
 
-$cop_champions = array(
-	array( '1973', 'Immokalee (Fla.)', '3-0' ),
-	array( '1974', 'Fort Myers (Fla.)', '4-0' ),
-	array( '1975', 'Belle Glade Glades Central (Fla.)', '4-0' ),
-	array( '1976', 'Pompano Beach High (Fla.)', '4-0' ),
-	array( '1977', 'Pompano Beach High (Fla.)', '4-0' ),
-	array( '1978', 'Okeechobee (Fla.)', '3-0' ),
-	array( '1979', 'Fort Myers Cypress Lake (Fla.)', '3-0' ),
-	array( '1980', 'Fort Myers Cypress Lake (Fla.)', '4-0' ),
-	array( '1981', 'Fort Myers Cypress Lake (Fla.)', '4-0' ),
-	array( '1982', 'Fort Myers (Fla.)', '4-0' ),
-	array( '1983', 'Fort Myers Cypress Lake (Fla.)', '3-0' ),
-	array( '1984', 'Fort Myers Cypress Lake (Fla.)', '4-0' ),
-	array( '1985', 'Fort Myers (Fla.)', '4-0' ),
-	array( '1986', 'Jacksonville Forrest (Fla.)', '4-0' ),
-	array( '1987', 'Miami Jackson (Fla.)', '4-0' ),
-	array( '1988', 'Miami Carol City (Fla.)', '4-0' ),
-	array( '1989', 'Falls Church Flint Hill (Va.)', '4-0' ),
-	array( '1990', 'St. Petersburg Gibbs (Fla.)', '4-0' ),
-	array( '1991', 'Miami Senior (Fla.)', '4-0' ),
-	array( '1992', 'Washington Dunbar (D.C.)', '4-0' ),
-	array( '1993', 'Los Angeles Crenshaw (Calif.)', '4-0' ),
-	array( '1994', 'New Orleans St. Augustine (La.)', '4-0' ),
-	array( '1995', 'Compton Dominguez (Calif.)', '4-0' ),
-	array( '1996', 'Lexington Catholic (Ky.)', '3-0' ),
-	array( '1996', 'Miami Senior (Fla.)', '3-0' ),
-	array( '1997', 'Baton Rouge Parkview Baptist (La.)', '4-0' ),
-	array( '1998', 'Georgetown Scott County (Ky.)', '4-0' ),
-	array( '1999', 'Louisville Ballard (Ky.)', '4-0' ),
-	array( '2000', 'Los Angeles Westchester (Calif.)', '5-0' ),
-	array( '2001', 'Los Angeles Westchester (Calif.)', '4-0' ),
-	array( '2002', 'Manhattan Rice (N.Y.)', '4-0' ),
-	array( '2003', 'Los Angeles Westchester (Calif.)', '5-0' ),
-	array( '2004', 'Niagara Falls (N.Y.)', '4-0' ),
-	array( '2005', 'Nashville Brentwood Academy (Tenn.)', '4-0' ),
-	array( '2006', 'Santa Ana Mater Dei (Calif.)', '5-0' ),
-	array( '2007', "Newark St. Benedict's (N.J.)", '4-0' ),
-	array( '2008', 'Santa Ana Mater Dei (Calif.)', '5-0' ),
-	array( '2009', 'Paterson Catholic (N.J.)', '4-0' ),
-	array( '2010', 'Elizabeth St. Patrick (N.J.)', '3-0' ),
-	array( '2011', 'Plano Prestonwood Christian (Texas)', '4-0' ),
-	array( '2012', 'Montverde Academy (Fla.)', '4-0' ),
-	array( '2013', 'Montverde Academy (Fla.)', '4-0' ),
-	array( '2014', 'Marietta Wheeler (Ga.)', '4-0' ),
-	array( '2015', 'Chino Hills (Calif.)', '4-0' ),
-	array( '2016', 'Montverde Academy (Fla.)', '3-0' ),
-	array( '2017', 'Davie University School (Fla.)', '4-0' ),
-	array( '2018', 'Powder Springs McEachern (Ga.)', '4-0' ),
-	array( '2019', 'Montverde Academy (Fla.)', '4-0' ),
-	array( '2020', null, null ),
-	array( '2021', 'Montverde Academy (Fla.)', '4-0' ),
-	array( '2022', 'Philadelphia Imhotep (Pa.)', '4-0' ),
-	array( '2023', 'Montverde Academy (Fla.)', '4-0' ),
-	array( '2024', 'Miami Columbus (Fla.)', '4-0' ),
-);
+$cop_champions = cop_rows( 'champions', array(
+	array( 'year' => '1973', 'team' => 'Immokalee (Fla.)',                      'record' => '3-0' ),
+	array( 'year' => '1974', 'team' => 'Fort Myers (Fla.)',                      'record' => '4-0' ),
+	array( 'year' => '1975', 'team' => 'Belle Glade Glades Central (Fla.)',      'record' => '4-0' ),
+	array( 'year' => '1976', 'team' => 'Pompano Beach High (Fla.)',              'record' => '4-0' ),
+	array( 'year' => '1977', 'team' => 'Pompano Beach High (Fla.)',              'record' => '4-0' ),
+	array( 'year' => '1978', 'team' => 'Okeechobee (Fla.)',                      'record' => '3-0' ),
+	array( 'year' => '1979', 'team' => 'Fort Myers Cypress Lake (Fla.)',         'record' => '3-0' ),
+	array( 'year' => '1980', 'team' => 'Fort Myers Cypress Lake (Fla.)',         'record' => '4-0' ),
+	array( 'year' => '1981', 'team' => 'Fort Myers Cypress Lake (Fla.)',         'record' => '4-0' ),
+	array( 'year' => '1982', 'team' => 'Fort Myers (Fla.)',                      'record' => '4-0' ),
+	array( 'year' => '1983', 'team' => 'Fort Myers Cypress Lake (Fla.)',         'record' => '3-0' ),
+	array( 'year' => '1984', 'team' => 'Fort Myers Cypress Lake (Fla.)',         'record' => '4-0' ),
+	array( 'year' => '1985', 'team' => 'Fort Myers (Fla.)',                      'record' => '4-0' ),
+	array( 'year' => '1986', 'team' => 'Jacksonville Forrest (Fla.)',            'record' => '4-0' ),
+	array( 'year' => '1987', 'team' => 'Miami Jackson (Fla.)',                   'record' => '4-0' ),
+	array( 'year' => '1988', 'team' => 'Miami Carol City (Fla.)',                'record' => '4-0' ),
+	array( 'year' => '1989', 'team' => 'Falls Church Flint Hill (Va.)',          'record' => '4-0' ),
+	array( 'year' => '1990', 'team' => 'St. Petersburg Gibbs (Fla.)',            'record' => '4-0' ),
+	array( 'year' => '1991', 'team' => 'Miami Senior (Fla.)',                    'record' => '4-0' ),
+	array( 'year' => '1992', 'team' => 'Washington Dunbar (D.C.)',               'record' => '4-0' ),
+	array( 'year' => '1993', 'team' => 'Los Angeles Crenshaw (Calif.)',          'record' => '4-0' ),
+	array( 'year' => '1994', 'team' => 'New Orleans St. Augustine (La.)',        'record' => '4-0' ),
+	array( 'year' => '1995', 'team' => 'Compton Dominguez (Calif.)',             'record' => '4-0' ),
+	array( 'year' => '1996', 'team' => 'Lexington Catholic (Ky.)',               'record' => '3-0' ),
+	array( 'year' => '1996', 'team' => 'Miami Senior (Fla.)',                    'record' => '3-0' ),
+	array( 'year' => '1997', 'team' => 'Baton Rouge Parkview Baptist (La.)',     'record' => '4-0' ),
+	array( 'year' => '1998', 'team' => 'Georgetown Scott County (Ky.)',          'record' => '4-0' ),
+	array( 'year' => '1999', 'team' => 'Louisville Ballard (Ky.)',               'record' => '4-0' ),
+	array( 'year' => '2000', 'team' => 'Los Angeles Westchester (Calif.)',       'record' => '5-0' ),
+	array( 'year' => '2001', 'team' => 'Los Angeles Westchester (Calif.)',       'record' => '4-0' ),
+	array( 'year' => '2002', 'team' => 'Manhattan Rice (N.Y.)',                  'record' => '4-0' ),
+	array( 'year' => '2003', 'team' => 'Los Angeles Westchester (Calif.)',       'record' => '5-0' ),
+	array( 'year' => '2004', 'team' => 'Niagara Falls (N.Y.)',                   'record' => '4-0' ),
+	array( 'year' => '2005', 'team' => 'Nashville Brentwood Academy (Tenn.)',    'record' => '4-0' ),
+	array( 'year' => '2006', 'team' => 'Santa Ana Mater Dei (Calif.)',           'record' => '5-0' ),
+	array( 'year' => '2007', 'team' => "Newark St. Benedict's (N.J.)",           'record' => '4-0' ),
+	array( 'year' => '2008', 'team' => 'Santa Ana Mater Dei (Calif.)',           'record' => '5-0' ),
+	array( 'year' => '2009', 'team' => 'Paterson Catholic (N.J.)',               'record' => '4-0' ),
+	array( 'year' => '2010', 'team' => 'Elizabeth St. Patrick (N.J.)',           'record' => '3-0' ),
+	array( 'year' => '2011', 'team' => 'Plano Prestonwood Christian (Texas)',    'record' => '4-0' ),
+	array( 'year' => '2012', 'team' => 'Montverde Academy (Fla.)',               'record' => '4-0' ),
+	array( 'year' => '2013', 'team' => 'Montverde Academy (Fla.)',               'record' => '4-0' ),
+	array( 'year' => '2014', 'team' => 'Marietta Wheeler (Ga.)',                 'record' => '4-0' ),
+	array( 'year' => '2015', 'team' => 'Chino Hills (Calif.)',                   'record' => '4-0' ),
+	array( 'year' => '2016', 'team' => 'Montverde Academy (Fla.)',               'record' => '3-0' ),
+	array( 'year' => '2017', 'team' => 'Davie University School (Fla.)',         'record' => '4-0' ),
+	array( 'year' => '2018', 'team' => 'Powder Springs McEachern (Ga.)',         'record' => '4-0' ),
+	array( 'year' => '2019', 'team' => 'Montverde Academy (Fla.)',               'record' => '4-0' ),
+	array( 'year' => '2020', 'team' => '',                                       'record' => '' ),
+	array( 'year' => '2021', 'team' => 'Montverde Academy (Fla.)',               'record' => '4-0' ),
+	array( 'year' => '2022', 'team' => 'Philadelphia Imhotep (Pa.)',             'record' => '4-0' ),
+	array( 'year' => '2023', 'team' => 'Montverde Academy (Fla.)',               'record' => '4-0' ),
+	array( 'year' => '2024', 'team' => 'Miami Columbus (Fla.)',                  'record' => '4-0' ),
+) );
 
 /* NBA alumni — updated November 9, 2026 from client's current player list.
  * Eastern Conference (47 counted) + Western Conference (38 counted + 4 shown
  * from the canceled 2020 Classic, marked with note). Total cards: 89. */
-$cop_alumni_east = array(
+$cop_alumni_east = cop_rows( 'alumni_east', array(
 	array( 'name' => 'Bam Adebayo',              'then' => 'High Point Christian NC',         'now' => 'Miami Heat · East',                 'note' => '' ),
 	array( 'name' => 'Grayson Allen',             'then' => 'Jacksonville Providence FL',      'now' => 'Charlotte Hornets · East',          'note' => '' ),
 	array( 'name' => 'Nickeil Alexander-Walker',  'then' => 'Hamilton Heights TN',             'now' => 'Atlanta Hawks · East',              'note' => '' ),
@@ -138,9 +138,9 @@ $cop_alumni_east = array(
 	array( 'name' => 'Aaron Wiggins',             'then' => 'High Point Wesleyan Christian NC', 'now' => 'Atlanta Hawks · East',             'note' => '' ),
 	array( 'name' => 'Andrew Wiggins',            'then' => 'Huntington Prep WV',              'now' => 'Miami Heat · East',                 'note' => '' ),
 	array( 'name' => 'James Wiseman',             'then' => 'Memphis East TN',                 'now' => 'New York Knicks · East',            'note' => '' ),
-);
+) );
 
-$cop_alumni_west = array(
+$cop_alumni_west = cop_rows( 'alumni_west', array(
 	array( 'name' => 'Darius Acuff, Jr.',         'then' => 'IMG Academy FL',                  'now' => 'Sacramento Kings · West',           'note' => 'NBA rookie' ),
 	array( 'name' => 'Ace Bailey',                'then' => 'Powder Springs McEachern GA',     'now' => 'Utah Jazz · West',                  'note' => '' ),
 	array( 'name' => 'LaMelo Ball',               'then' => 'Chino Hills CA',                  'now' => 'Minnesota Timberwolves · West',      'note' => '' ),
@@ -183,7 +183,7 @@ $cop_alumni_west = array(
 	array( 'name' => 'Bruce Thornton',            'then' => 'Alpharetta Milton GA',            'now' => 'Houston Rockets · West',            'note' => 'NBA rookie' ),
 	array( 'name' => 'Trendon Watford',           'then' => 'Mountain Brook AL',               'now' => 'New Orleans Pelicans · West',        'note' => '' ),
 	array( 'name' => 'Mark Williams',             'then' => 'IMG Academy FL',                  'now' => 'Phoenix Suns · West',               'note' => '' ),
-);
+) );
 
 $cop_alumni_legend = "Players marked \u{201c}Scheduled for 2020 City of Palms\u{201d} were set to play in the canceled 2020 Classic and are not counted in the 85.";
 
@@ -236,33 +236,39 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Joe Johnson', 'Kevin Love',
 		</div>
 
 		<?php cop_section_header( array( 'eyebrow' => 'No. 1 overall', 'title' => 'Nine top picks' ) ); ?>
-		<div class="cop-about-picks">
-			<?php foreach ( $cop_number_one_picks as $p ) : ?>
-				<div class="cop-about-pick">
+		<div class="cop-about-picks"
+		     data-cop-rows="picks"
+		     data-cop-schema='[{"name":"name","label":"Player"},{"name":"year","label":"Draft Year"},{"name":"school","label":"School"}]'>
+			<?php foreach ( $cop_number_one_picks as $idx => $p ) : ?>
+				<div class="cop-about-pick" data-cop-row-index="<?php echo $idx; ?>">
 					<?php echo cop_icon( 'trophy', 16, 'cop-about-pick__icon' ); ?>
 					<div class="cop-about-pick__text">
-						<span class="cop-about-pick__name"><?php echo esc_html( $p['name'] ); ?> <span class="cop-about-pick__year"><?php echo esc_html( $p['year'] ); ?></span></span>
-						<span class="cop-about-pick__school"><?php echo esc_html( $p['school'] ); ?></span>
+						<span class="cop-about-pick__name"><span data-cop-field="name"><?php echo esc_html( $p['name'] ); ?></span> <span class="cop-about-pick__year" data-cop-field="year"><?php echo esc_html( $p['year'] ); ?></span></span>
+						<span class="cop-about-pick__school" data-cop-field="school"><?php echo esc_html( $p['school'] ); ?></span>
 					</div>
 				</div>
 			<?php endforeach; ?>
 		</div>
 
 		<?php cop_section_header( array( 'eyebrow' => 'Every champion since 1973', 'title' => 'The Classic, year by year' ) ); ?>
-		<div class="cop-about-champs">
-			<?php foreach ( $cop_champions as $c ) :
-				list( $year, $team, $record ) = $c;
+		<div class="cop-about-champs"
+		     data-cop-rows="champions"
+		     data-cop-schema='[{"name":"year","label":"Year"},{"name":"team","label":"Champion"},{"name":"record","label":"Record"}]'>
+			<?php foreach ( $cop_champions as $idx => $c ) :
+				$year   = $c['year']   ?? '';
+				$team   = $c['team']   ?? '';
+				$record = $c['record'] ?? '';
 				?>
 				<?php if ( $team ) : ?>
-					<div class="cop-about-champ">
-						<span class="cop-about-champ__year"><?php echo esc_html( $year ); ?></span>
-						<span class="cop-about-champ__team"><?php echo esc_html( $team ); ?></span>
-						<span class="cop-about-champ__record"><?php echo esc_html( $record ); ?></span>
+					<div class="cop-about-champ" data-cop-row-index="<?php echo $idx; ?>">
+						<span class="cop-about-champ__year" data-cop-field="year"><?php echo esc_html( $year ); ?></span>
+						<span class="cop-about-champ__team" data-cop-field="team"><?php echo esc_html( $team ); ?></span>
+						<span class="cop-about-champ__record" data-cop-field="record"><?php echo esc_html( $record ); ?></span>
 					</div>
 				<?php else : ?>
-					<div class="cop-about-champ cop-about-champ--canceled">
-						<span class="cop-about-champ__year"><?php echo esc_html( $year ); ?></span>
-						<span class="cop-about-champ__team">Tournament canceled (COVID-19)</span>
+					<div class="cop-about-champ cop-about-champ--canceled" data-cop-row-index="<?php echo $idx; ?>">
+						<span class="cop-about-champ__year" data-cop-field="year"><?php echo esc_html( $year ); ?></span>
+						<span class="cop-about-champ__team" data-cop-field="team">Tournament canceled (COVID-19)</span>
 					</div>
 				<?php endif; ?>
 			<?php endforeach; ?>
@@ -292,28 +298,31 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Joe Johnson', 'Kevin Love',
 
 			<?php
 			$cop_alumni_groups = array(
-				array( 'heading' => cop_text( 'about_conf_east_heading', 'Eastern Conference (47)' ), 'players' => $cop_alumni_east ),
-				array( 'heading' => cop_text( 'about_conf_west_heading', 'Western Conference (38)' ), 'players' => $cop_alumni_west ),
+				array( 'key' => 'alumni_east', 'heading' => cop_text( 'about_conf_east_heading', 'Eastern Conference (47)' ), 'players' => $cop_alumni_east ),
+				array( 'key' => 'alumni_west', 'heading' => cop_text( 'about_conf_west_heading', 'Western Conference (38)' ), 'players' => $cop_alumni_west ),
 			);
+			$cop_alumni_schema = '[{"name":"name","label":"Player"},{"name":"then","label":"Then (school)"},{"name":"now","label":"Now (team)"},{"name":"note","label":"Note"}]';
 			foreach ( $cop_alumni_groups as $cop_group ) : ?>
 				<div class="cop-alumni-conf">
 					<h3 class="cop-alumni-conf__heading"><?php echo $cop_group['heading']; // already sanitised by cop_text() ?></h3>
-					<div class="cop-alumni-grid">
-						<?php foreach ( $cop_group['players'] as $a ) :
+					<div class="cop-alumni-grid"
+					     data-cop-rows="<?php echo esc_attr( $cop_group['key'] ); ?>"
+					     data-cop-schema="<?php echo esc_attr( $cop_alumni_schema ); ?>">
+						<?php foreach ( $cop_group['players'] as $idx => $a ) :
 							$search_text = esc_attr( strtolower( $a['name'] . ' ' . $a['then'] . ' ' . $a['now'] ) );
 							?>
-							<div class="cop-alumni-card" data-search="<?php echo $search_text; ?>">
-								<span class="cop-alumni-card__name"><?php echo esc_html( $a['name'] ); ?></span>
+							<div class="cop-alumni-card" data-search="<?php echo $search_text; ?>" data-cop-row-index="<?php echo $idx; ?>">
+								<span class="cop-alumni-card__name" data-cop-field="name"><?php echo esc_html( $a['name'] ); ?></span>
 								<div class="cop-alumni-card__row">
 									<span class="cop-alumni-card__kicker">Then</span>
-									<span class="cop-alumni-card__value"><?php echo esc_html( $a['then'] ); ?></span>
+									<span class="cop-alumni-card__value" data-cop-field="then"><?php echo esc_html( $a['then'] ); ?></span>
 								</div>
 								<div class="cop-alumni-card__row">
 									<span class="cop-alumni-card__kicker">Now</span>
-									<span class="cop-alumni-card__value"><?php echo esc_html( $a['now'] ); ?></span>
+									<span class="cop-alumni-card__value" data-cop-field="now"><?php echo esc_html( $a['now'] ); ?></span>
 								</div>
 								<?php if ( $a['note'] ) : ?>
-									<span class="cop-alumni-card__note"><?php echo esc_html( $a['note'] ); ?></span>
+									<span class="cop-alumni-card__note" data-cop-field="note"><?php echo esc_html( $a['note'] ); ?></span>
 								<?php endif; ?>
 							</div>
 						<?php endforeach; ?>

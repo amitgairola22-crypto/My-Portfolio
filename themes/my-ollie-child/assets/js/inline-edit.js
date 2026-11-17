@@ -104,6 +104,8 @@
 						editMode = data.data.edit_mode;
 						applyEditMode( editMode );
 						updateToggleUI( editMode );
+						/* Notify rows engine of toggle */
+						document.dispatchEvent( new CustomEvent( 'cop:edit-mode-changed', { detail: { on: editMode } } ) );
 					} );
 			} );
 		}
@@ -151,32 +153,70 @@
 			bar.classList.add( 'is-error' );
 		}
 
+		/* ── Listen for rows engine marking dirty ── */
+		document.addEventListener( 'cop:rows-dirty', function () {
+			if ( ! isDirty ) markDirty();
+		} );
+
 		/* ── Save ── */
 		saveBtn.addEventListener( 'click', function () {
-			var keys = Object.keys( changes );
-			if ( ! isDirty || ! keys.length ) return;
+			var textKeys = Object.keys( changes );
+			var rowsData = ( window.COP_ROWS && window.COP_ROWS.isDirty ) ? window.COP_ROWS.rowChanges : {};
+			var rowKeys  = Object.keys( rowsData );
+
+			if ( ! isDirty || ( ! textKeys.length && ! rowKeys.length ) ) return;
 
 			saveBtn.textContent = 'Saving…';
 			saveBtn.disabled    = true;
 			bar.classList.remove( 'is-error' );
 
-			var body = 'action=cop_save_text&nonce=' + encodeURIComponent( COP_EDIT.nonce );
-			keys.forEach( function ( k ) {
-				body += '&changes[' + encodeURIComponent( k ) + ']=' + encodeURIComponent( changes[ k ] );
+			/* Build all save promises */
+			var promises = [];
+
+			/* Text saves (batch) */
+			if ( textKeys.length ) {
+				var body = 'action=cop_save_text&nonce=' + encodeURIComponent( COP_EDIT.nonce );
+				textKeys.forEach( function ( k ) {
+					body += '&changes[' + encodeURIComponent( k ) + ']=' + encodeURIComponent( changes[ k ] );
+				} );
+				promises.push(
+					fetch( COP_EDIT.ajax_url, {
+						method:  'POST',
+						headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+						body:    body,
+					} ).then( function ( r ) { return r.json(); } )
+				);
+			}
+
+			/* Row saves (one request per changed key) */
+			rowKeys.forEach( function ( key ) {
+				var rowBody = 'action=cop_save_rows&nonce=' + encodeURIComponent( COP_EDIT.nonce )
+				            + '&key=' + encodeURIComponent( key )
+				            + '&rows=' + encodeURIComponent( JSON.stringify( rowsData[ key ] ) );
+				promises.push(
+					fetch( COP_EDIT.ajax_url, {
+						method:  'POST',
+						headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+						body:    rowBody,
+					} ).then( function ( r ) { return r.json(); } )
+				);
 			} );
 
-			fetch( COP_EDIT.ajax_url, {
-				method:  'POST',
-				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-				body:    body,
-			} )
-				.then( function ( r ) { return r.json(); } )
-				.then( function ( data ) {
-					if ( data.success ) {
-						keys.forEach( function ( k ) { delete changes[ k ]; } );
-						markSaved( data.data.count );
+			Promise.all( promises )
+				.then( function ( results ) {
+					var allOk = results.every( function ( d ) { return d && d.success; } );
+					if ( allOk ) {
+						textKeys.forEach( function ( k ) { delete changes[ k ]; } );
+						if ( window.COP_ROWS ) {
+							window.COP_ROWS.isDirty    = false;
+							window.COP_ROWS.rowChanges = {};
+						}
+						var totalCount = results.reduce( function ( sum, d ) {
+							return sum + ( ( d.data && d.data.count ) ? d.data.count : 1 );
+						}, 0 );
+						markSaved( totalCount );
 					} else {
-						markError( data.data || null );
+						markError( 'Some saves failed — please try again' );
 					}
 				} )
 				.catch( function () { markError(); } );

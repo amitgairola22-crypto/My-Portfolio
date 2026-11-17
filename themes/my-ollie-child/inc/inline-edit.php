@@ -80,6 +80,13 @@ function cop_inline_edit_enqueue(): void {
 		filemtime( $dir . '/assets/js/inline-edit.js' ),
 		true
 	);
+	wp_enqueue_script(
+		'cop-inline-edit-rows',
+		$uri . '/assets/js/inline-edit-rows.js',
+		array( 'cop-inline-edit' ),
+		filemtime( $dir . '/assets/js/inline-edit-rows.js' ),
+		true
+	);
 	wp_localize_script( 'cop-inline-edit', 'COP_EDIT', array(
 		'ajax_url'  => admin_url( 'admin-ajax.php' ),
 		'nonce'     => wp_create_nonce( 'cop_inline_edit' ),
@@ -187,4 +194,84 @@ function cop_ajax_reset_text(): void {
 
 	delete_option( 'cop_text_' . $k );
 	wp_send_json_success( array( 'reset' => $k ) );
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+ * ROW ARRAYS — structured array editing (extends the text system)
+ * Usage in patterns:
+ *   $my_array = cop_rows( 'my_key', $my_default_array );
+ * Then on the container element add:
+ *   data-cop-rows="my_key"
+ *   data-cop-schema='[{"name":"year","label":"Year"},{"name":"team","label":"Team"}]'
+ * ════════════════════════════════════════════════════════════════════════ */
+
+/**
+ * Returns the stored row array for $key, or $default if none saved yet.
+ * Data is stored as JSON in wp_options under cop_rows_{key}.
+ */
+function cop_rows( string $key, array $default ): array {
+	$key    = sanitize_key( $key );
+	$stored = get_option( 'cop_rows_' . $key );
+	if ( $stored === false || $stored === '' ) {
+		return $default;
+	}
+	$decoded = json_decode( $stored, true );
+	return is_array( $decoded ) ? $decoded : $default;
+}
+
+/* ── AJAX: save a full row array ─────────────────────────────────────── */
+add_action( 'wp_ajax_cop_save_rows', 'cop_ajax_save_rows' );
+function cop_ajax_save_rows(): void {
+	check_ajax_referer( 'cop_inline_edit', 'nonce' );
+
+	if ( ! current_user_can( 'edit_posts' ) ) {
+		wp_send_json_error( 'Permission denied.', 403 );
+	}
+
+	$key  = sanitize_key( $_POST['key'] ?? '' );
+	$raw  = $_POST['rows'] ?? '';
+
+	if ( $key === '' ) {
+		wp_send_json_error( 'Missing key.' );
+	}
+	if ( ! is_string( $raw ) || $raw === '' ) {
+		wp_send_json_error( 'Missing rows.' );
+	}
+
+	$rows = json_decode( wp_unslash( $raw ), true );
+	if ( ! is_array( $rows ) ) {
+		wp_send_json_error( 'Invalid JSON.' );
+	}
+
+	/* Sanitize every field value in every row. */
+	$clean = array();
+	foreach ( $rows as $row ) {
+		if ( ! is_array( $row ) ) continue;
+		$clean_row = array();
+		foreach ( $row as $field => $val ) {
+			$clean_row[ sanitize_key( (string) $field ) ] = sanitize_text_field( (string) $val );
+		}
+		$clean[] = $clean_row;
+	}
+
+	update_option( 'cop_rows_' . $key, wp_json_encode( $clean ), false );
+	wp_send_json_success( array( 'key' => $key, 'count' => count( $clean ) ) );
+}
+
+/* ── AJAX: reset a row array to its PHP default ──────────────────────── */
+add_action( 'wp_ajax_cop_reset_rows', 'cop_ajax_reset_rows' );
+function cop_ajax_reset_rows(): void {
+	check_ajax_referer( 'cop_inline_edit', 'nonce' );
+
+	if ( ! current_user_can( 'edit_posts' ) ) {
+		wp_send_json_error( 'Permission denied.', 403 );
+	}
+
+	$key = sanitize_key( $_POST['key'] ?? '' );
+	if ( $key === '' ) {
+		wp_send_json_error( 'Missing key.' );
+	}
+
+	delete_option( 'cop_rows_' . $key );
+	wp_send_json_success( array( 'reset' => $key ) );
 }
