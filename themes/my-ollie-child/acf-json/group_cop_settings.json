@@ -1040,6 +1040,88 @@
                     }
                 }
             ]
+        },
+        {
+            "key": "field_set_tab_records",
+            "label": "Records",
+            "name": "tab_records",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": { "width": "", "class": "", "id": "" }
+        },
+        {
+            "key": "field_set_records",
+            "label": "Record categories",
+            "name": "record_categories",
+            "type": "repeater",
+            "instructions": "Sections shown in the Records tab on /about/#records and the /records/ page. Add a category heading (e.g. \"Most championship titles\"), then add one row per record holder. Leave empty to show a placeholder message.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": { "width": "", "class": "", "id": "" },
+            "layout": "block",
+            "button_label": "Add category",
+            "sub_fields": [
+                {
+                    "key": "field_rec_heading",
+                    "label": "Category heading",
+                    "name": "heading",
+                    "type": "text",
+                    "instructions": "e.g. \"Most championship titles\", \"Single-game scoring records\".",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": { "width": "", "class": "", "id": "" },
+                    "placeholder": "Most championship titles"
+                },
+                {
+                    "key": "field_rec_entries",
+                    "label": "Entries",
+                    "name": "entries",
+                    "type": "repeater",
+                    "instructions": "Each row in this category.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": { "width": "", "class": "", "id": "" },
+                    "layout": "table",
+                    "button_label": "Add record",
+                    "sub_fields": [
+                        {
+                            "key": "field_rec_holder",
+                            "label": "Record holder",
+                            "name": "holder",
+                            "type": "text",
+                            "instructions": "School or player name.",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": { "width": "40", "class": "", "id": "" },
+                            "placeholder": "Montverde Academy (Fla.)"
+                        },
+                        {
+                            "key": "field_rec_value",
+                            "label": "Record",
+                            "name": "value",
+                            "type": "text",
+                            "instructions": "The stat or record, e.g. \"6 titles\", \"87 pts\".",
+                            "required": 1,
+                            "conditional_logic": 0,
+                            "wrapper": { "width": "20", "class": "", "id": "" },
+                            "placeholder": "6 titles"
+                        },
+                        {
+                            "key": "field_rec_detail",
+                            "label": "Detail / years",
+                            "name": "detail",
+                            "type": "text",
+                            "instructions": "Years, context, or notes — shown muted.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": { "width": "40", "class": "", "id": "" },
+                            "placeholder": "2012, '13, '16, '19, '21, '23"
+                        }
+                    ]
+                }
+            ]
         }
     ],
     "location": [

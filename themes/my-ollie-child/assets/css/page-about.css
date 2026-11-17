@@ -450,3 +450,159 @@
 		grid-template-columns: 1fr;
 	}
 }
+
+/* ── Records tab ───────────────────────────────────────────────────── */
+
+.cop-records__category {
+	margin-bottom: 40px;
+}
+
+.cop-records__cat-heading {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--gold-500);
+	margin: 0 0 12px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid var(--border-subtle);
+}
+
+.cop-records__table {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--border-subtle);
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.cop-records__row {
+	display: grid;
+	grid-template-columns: 1fr auto auto;
+	gap: 24px;
+	align-items: center;
+	padding: 11px 16px;
+	background: var(--surface-card);
+	border-bottom: 1px solid var(--border-subtle);
+}
+
+.cop-records__row:last-child {
+	border-bottom: none;
+}
+
+.cop-records__row:nth-child(even) {
+	background: var(--surface-raised);
+}
+
+.cop-records__holder {
+	font-size: 14px;
+	color: var(--text-primary);
+	font-weight: 500;
+}
+
+.cop-records__value {
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--gold-500);
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+.cop-records__detail {
+	font-size: 12px;
+	color: var(--text-muted);
+	white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+	.cop-records__row {
+		grid-template-columns: 1fr auto;
+		grid-template-rows: auto auto;
+		gap: 4px 12px;
+	}
+	.cop-records__detail {
+		grid-column: 1 / -1;
+		white-space: normal;
+	}
+}
+
+/* ── Standalone /records/ page ─────────────────────────────────────── */
+
+.cop-records-hero {
+	background: var(--grad-chyron);
+	padding-top: 56px;
+}
+
+.cop-records-hero__container {
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 0 var(--gutter-desktop) 44px;
+	border-bottom: 1px solid var(--border-subtle);
+}
+
+.cop-records-hero .cop-hero__kicker {
+	justify-content: flex-start;
+	margin-bottom: 16px;
+}
+
+.cop-records-hero__title {
+	font-family: var(--font-display);
+	font-weight: 700;
+	font-size: clamp(40px, 6vw, 72px);
+	line-height: 0.95;
+	text-transform: uppercase;
+	color: var(--gold-500);
+	margin: 0 0 20px;
+}
+
+.cop-records-hero__title span {
+	color: var(--text-primary);
+}
+
+.cop-records-hero__lede {
+	font-size: 16px;
+	color: var(--text-secondary);
+	max-width: 56ch;
+	margin: 0;
+}
+
+.cop-records-body {
+	padding: 48px 0;
+}
+
+.cop-records-body__container {
+	max-width: var(--container-max);
+	margin: 0 auto;
+	padding: 0 var(--gutter-desktop);
+}
+
+.cop-records-cta {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 20px 24px;
+	background: var(--surface-card);
+	border: 1px solid var(--border-subtle);
+	border-radius: 6px;
+	margin-top: 48px;
+}
+
+.cop-records-cta__icon { flex-shrink: 0; color: var(--gold-500); }
+
+.cop-records-cta__text {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.cop-records-cta__title {
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--text-primary);
+}
+
+.cop-records-cta__note {
+	font-size: 13px;
+	color: var(--text-muted);
+}

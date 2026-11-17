@@ -206,6 +206,7 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Joe Johnson', 'Kevin Love',
 		<div class="cop-about-tabs" role="tablist">
 			<button type="button" class="cop-about-tab cop-about-tab--active" data-tab="history" role="tab" aria-selected="true">History</button>
 			<button type="button" class="cop-about-tab" data-tab="alumni" role="tab" aria-selected="false">Where are they now <span class="cop-about-tab__count">85</span></button>
+			<button type="button" class="cop-about-tab" data-tab="records" role="tab" aria-selected="false">Records</button>
 		</div>
 
 		<div class="cop-about-panel" data-tab="history">
@@ -327,6 +328,20 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Joe Johnson', 'Kevin Love',
 				<p class="cop-alumni-also__note"><?php echo cop_text( 'about_also_played_note', 'Named by the tournament and CBS Sports as Classic alumni; current club not in our data, so they&#8217;re listed without one rather than guessed.' ); ?></p>
 				<p class="cop-alumni-also__list"><?php echo esc_html( implode( ' · ', $cop_also_played_here ) ); ?></p>
 			</div>
+
+		</div>
+
+		<div class="cop-about-panel cop-about-panel--records" data-tab="records" hidden>
+
+			<?php
+			// Render the /records/ page Gutenberg content inline.
+			// The client manages this content in wp-admin → Pages → Records.
+			$cop_records_page = get_page_by_path( 'records' );
+			if ( $cop_records_page && ! empty( trim( $cop_records_page->post_content ) ) ) :
+				echo apply_filters( 'the_content', $cop_records_page->post_content );
+			else : ?>
+				<p class="cop-schedule-empty">Records are being compiled. <a href="<?php echo esc_url( home_url( '/records/' ) ); ?>">View records page</a></p>
+			<?php endif; ?>
 
 		</div>
 
