@@ -195,8 +195,8 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Joe Johnson', 'Kevin Love',
 			<span class="cop-hero__kicker-line"></span>
 			<span><?php echo esc_html( $cop_milestone . ' · ' . $cop_location ); ?></span>
 		</div>
-		<h1 class="cop-about-hero__title">Five decades of<br /><span>the next ones</span></h1>
-		<p class="cop-about-hero__lede">Before the draft calls their names, they come through Fort Myers. The Classic has sent 230 players to the NBA draft since 1982 — nine of them the No. 1 overall pick.</p>
+		<h1 class="cop-about-hero__title"><?php echo cop_text( 'about_hero_title', 'Five decades of<br /><span>the next ones</span>' ); ?></h1>
+		<p class="cop-about-hero__lede"><?php echo cop_text( 'about_hero_lede', 'Before the draft calls their names, they come through Fort Myers. The Classic has sent 230 players to the NBA draft since 1982 &#8212; nine of them the No. 1 overall pick.' ); ?></p>
 	</div>
 </section>
 
@@ -270,8 +270,8 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Joe Johnson', 'Kevin Love',
 		<div class="cop-about-cta">
 			<?php echo cop_icon( 'users', 20, 'cop-about-cta__icon' ); ?>
 			<div class="cop-about-cta__text">
-				<span class="cop-about-cta__title">The full alumni archive</span>
-				<span class="cop-about-cta__note">All-tournament teams, retired numbers and the complete NBA draft list are being verified for the Alumni &amp; Legacy page.</span>
+				<span class="cop-about-cta__title"><?php echo cop_text( 'about_alumni_cta_title', 'The full alumni archive' ); ?></span>
+				<span class="cop-about-cta__note"><?php echo cop_text( 'about_alumni_cta_note', 'All-tournament teams, retired numbers and the complete NBA draft list are being verified for the Alumni &amp; Legacy page.' ); ?></span>
 			</div>
 			<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/about/#alumni' ) ); ?>">Alumni &amp; Legacy <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
 		</div>
@@ -281,8 +281,8 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Joe Johnson', 'Kevin Love',
 		<div class="cop-about-panel" data-tab="alumni" hidden>
 
 			<?php cop_section_header( array( 'eyebrow' => 'NBA alumni', 'title' => 'Where are they now' ) ); ?>
-			<p class="cop-about-alumni-lede">As of November 2026, 85 former City of Palms Classic players are on NBA rosters: 47 in the Eastern Conference and 38 in the Western Conference.</p>
-			<p class="cop-about-alumni-lede">Each card shows the school that brought them to Fort Myers and where they play now.</p>
+			<p class="cop-about-alumni-lede"><?php echo cop_text( 'about_alumni_lede_1', 'As of November 2026, 85 former City of Palms Classic players are on NBA rosters: 47 in the Eastern Conference and 38 in the Western Conference.' ); ?></p>
+			<p class="cop-about-alumni-lede"><?php echo cop_text( 'about_alumni_lede_2', 'Each card shows the school that brought them to Fort Myers and where they play now.' ); ?></p>
 
 			<div class="cop-alumni-search">
 				<?php echo cop_icon( 'search', 16, 'cop-alumni-search__icon' ); ?>

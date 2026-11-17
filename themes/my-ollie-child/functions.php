@@ -12,6 +12,7 @@ require_once get_stylesheet_directory() . '/inc/update-directions-columns-2026.p
 require_once get_stylesheet_directory() . '/inc/migrate-sponsors-page-template.php';
 require_once get_stylesheet_directory() . '/inc/tournament-admin.php';
 require_once get_stylesheet_directory() . '/inc/rest-api.php';
+require_once get_stylesheet_directory() . '/inc/inline-edit.php';
 
 // The imported 2015-2021 News archive (122 real posts from the client's
 // old blog) has old social-media/video links scattered through it — any

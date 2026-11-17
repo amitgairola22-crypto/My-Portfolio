@@ -1,0 +1,154 @@
+/* Front-end inline text editing — visible to logged-in editors only.
+   Uses brand tokens. Never affects non-editor page views. */
+
+/* ── Editable text indicators ───────────────────────────────────────── */
+
+[data-cop-key] {
+	outline: 2px dashed transparent;
+	outline-offset: 3px;
+	border-radius: 2px;
+	cursor: text;
+	transition: outline-color 0.15s ease, background-color 0.15s ease;
+}
+
+[data-cop-key]:hover {
+	outline-color: var(--gold-500, #E0A72C);
+}
+
+[data-cop-key]:focus {
+	outline: 2px solid var(--gold-400, #EDBC55);
+	outline-offset: 3px;
+	background-color: rgba(224, 167, 44, 0.07);
+}
+
+/* ── Save bar ───────────────────────────────────────────────────────── */
+
+.cop-edit-bar {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	z-index: 999999;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 20px 10px 16px;
+	background: var(--n-950, #171410);
+	border-top: 1px solid var(--n-800, #2A2520);
+	box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5);
+	font-family: inherit;
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--n-200, #E8E5DE);
+	transform: translateY(100%);
+	transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+	            background-color 0.2s ease;
+	pointer-events: none;
+}
+
+.cop-edit-bar.is-visible,
+.cop-edit-bar.is-saved,
+.cop-edit-bar.is-error {
+	transform: translateY(0);
+	pointer-events: auto;
+}
+
+.cop-edit-bar.is-saved {
+	background: var(--n-900, #1E1A16);
+}
+
+.cop-edit-bar.is-error {
+	border-top-color: var(--accent-500, #FF3B1F);
+}
+
+/* Coloured left-edge indicator */
+.cop-edit-bar__indicator {
+	flex-shrink: 0;
+	width: 4px;
+	height: 32px;
+	border-radius: 2px;
+	background: var(--gold-500, #E0A72C);
+	transition: background-color 0.2s ease;
+}
+
+.cop-edit-bar.is-saved   .cop-edit-bar__indicator { background: #2ea84a; }
+.cop-edit-bar.is-error   .cop-edit-bar__indicator { background: var(--accent-500, #FF3B1F); }
+
+.cop-edit-bar__msg {
+	flex: 1;
+	color: var(--n-400, #9B9690);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.cop-edit-bar.is-saved .cop-edit-bar__msg { color: #2ea84a; }
+.cop-edit-bar.is-error .cop-edit-bar__msg { color: var(--accent-500, #FF3B1F); }
+
+.cop-edit-bar__actions {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	flex-shrink: 0;
+}
+
+/* Save button — matches .cop-btn-gold */
+.cop-edit-bar__save {
+	background: var(--gold-500, #E0A72C);
+	color: var(--n-950, #171410);
+	border: none;
+	border-radius: 3px;
+	padding: 0 18px;
+	height: 36px;
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	cursor: pointer;
+	transition: background-color 0.15s ease, opacity 0.15s ease;
+	white-space: nowrap;
+}
+
+.cop-edit-bar__save:hover:not(:disabled) {
+	background: var(--gold-400, #EDBC55);
+}
+
+.cop-edit-bar__save:disabled {
+	opacity: 0.55;
+	cursor: default;
+}
+
+/* Discard button */
+.cop-edit-bar__discard {
+	background: transparent;
+	border: 1px solid var(--n-700, #3A3530);
+	color: var(--n-400, #9B9690);
+	border-radius: 3px;
+	padding: 0 14px;
+	height: 36px;
+	font-size: 12px;
+	cursor: pointer;
+	transition: border-color 0.15s ease, color 0.15s ease;
+	white-space: nowrap;
+}
+
+.cop-edit-bar__discard:hover {
+	border-color: var(--n-500, #6E6860);
+	color: var(--n-200, #E8E5DE);
+}
+
+/* ── Narrow viewport adjustments ───────────────────────────────────── */
+@media (max-width: 540px) {
+	.cop-edit-bar {
+		flex-wrap: wrap;
+		padding: 10px 14px;
+	}
+	.cop-edit-bar__msg {
+		width: 100%;
+		flex: none;
+	}
+	.cop-edit-bar__actions {
+		width: 100%;
+		justify-content: flex-end;
+	}
+}

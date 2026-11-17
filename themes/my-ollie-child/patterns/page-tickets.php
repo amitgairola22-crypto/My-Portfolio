@@ -126,7 +126,7 @@ $cop_bags = array(
 			<div class="cop-tix-head">
 				<div class="cop-tix-head__copy">
 					<h1 class="cop-tix-head__title">Tickets</h1>
-					<p class="cop-tix-head__lede">December 18–23, 2026 at Suncoast Credit Union Arena in Fort Myers. Passes cover all six days or the championship weekend of December 21–23; single-day tickets go on sale September 14.</p>
+					<p class="cop-tix-head__lede"><?php echo cop_text( 'tickets_hero_lede', 'December 18&#8211;23, 2026 at Suncoast Credit Union Arena in Fort Myers. Passes cover all six days or the championship weekend of December 21&#8211;23; single-day tickets go on sale September 14.' ); ?></p>
 				</div>
 				<div class="cop-tix-card cop-tix-card--inset cop-tix-onsale">
 					<span class="cop-tix-label">On sale</span>
@@ -171,8 +171,8 @@ $cop_bags = array(
 		<div class="cop-tix-card cop-tix-parking">
 			<?php echo cop_icon( 'car', 20, 'cop-tix-parking__icon' ); ?>
 			<div class="cop-tix-parking__text">
-				<span class="cop-tix-parking__title">Parking pass</span>
-				<span class="cop-tix-parking__note">$60 plus a $6 service charge. Sold separately unless noted with your pass.</span>
+				<span class="cop-tix-parking__title"><?php echo cop_text( 'tickets_parking_title', 'Parking pass' ); ?></span>
+				<span class="cop-tix-parking__note"><?php echo cop_text( 'tickets_parking_note', '$60 plus a $6 service charge. Sold separately unless noted with your pass.' ); ?></span>
 			</div>
 			<a class="cop-btn-secondary cop-btn--sm cop-tix-parking__cta" href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer">Add parking <?php echo cop_icon( 'arrow-up-right', 13 ); ?></a>
 		</div>
@@ -195,7 +195,7 @@ $cop_bags = array(
 			</div>
 			<div class="cop-tix-card cop-tix-hours">
 				<?php echo cop_icon( 'clock', 18 ); ?>
-				<span><strong>Box office hours</strong> <span class="cop-tix-hours__sep">|</span> Tuesday to Friday, 10 a.m. to 5 p.m. — and one hour before the first game each day.</span>
+				<span><strong>Box office hours</strong> <span class="cop-tix-hours__sep">|</span> <?php echo cop_text( 'tickets_boxoffice_hours', 'Tuesday to Friday, 10 a.m. to 5 p.m. &#8212; and one hour before the first game each day.' ); ?></span>
 			</div>
 		</div>
 
@@ -216,7 +216,7 @@ $cop_bags = array(
 				</div>
 				<div class="cop-tix-card cop-tix-help">
 					<span class="cop-tix-label">Need help buying?</span>
-					<span class="cop-tix-help__text">Mary Schaack can walk you through the purchase process.</span>
+					<span class="cop-tix-help__text"><?php echo cop_text( 'tickets_help_text', 'Mary Schaack can walk you through the purchase process.' ); ?></span>
 					<a class="cop-tix-help__row" href="mailto:mary@cityofpalmsclassic.com"><?php echo cop_icon( 'mail', 13, 'cop-tix-help__icon' ); ?>mary@cityofpalmsclassic.com</a>
 					<span class="cop-tix-help__row"><?php echo cop_icon( 'phone', 13, 'cop-tix-help__icon' ); ?>(815) 210-5182</span>
 				</div>
@@ -227,7 +227,7 @@ $cop_bags = array(
 		<div class="cop-tix-card cop-tix-bagpolicy">
 			<div class="cop-tix-bagpolicy__warn">
 				<?php echo cop_icon( 'triangle-alert', 18, 'cop-tix-bagpolicy__warn-icon' ); ?>
-				<p>The arena enforces a clear bag policy and <strong>will not allow entry</strong> if it is not followed. Fans are strongly encouraged not to bring bags at all.</p>
+				<p><?php echo cop_text( 'tickets_bagpolicy_text', 'The arena enforces a clear bag policy and <strong>will not allow entry</strong> if it is not followed. Fans are strongly encouraged not to bring bags at all.' ); ?></p>
 			</div>
 			<div class="cop-tix-bags">
 				<?php foreach ( $cop_bags as $b ) : ?>
@@ -239,8 +239,8 @@ $cop_bags = array(
 
 		<div class="cop-tix-card cop-tix-email" data-theme="light">
 			<div class="cop-tix-email__copy">
-				<span class="cop-tix-email__title">Stay informed</span>
-				<p>Single-day pricing, on-sale reminders and the bracket draw, sent when they're announced.</p>
+				<span class="cop-tix-email__title"><?php echo cop_text( 'tickets_email_title', 'Stay informed' ); ?></span>
+				<p><?php echo cop_text( 'tickets_email_lede', "Single-day pricing, on-sale reminders and the bracket draw, sent when they&#8217;re announced." ); ?></p>
 			</div>
 			<div class="cop-tix-email__form">
 				<?php
