@@ -98,6 +98,6 @@ if ( $cop_champion_game && get_field( 'status', $cop_champion_game->ID ) === 'fi
 			</div>
 		</div>
 
-		<p class="cop-path-title__note">Bars show published results only — a team appears in a later round because it actually won. Pairings that haven't been played yet show the feed description until both results are in.</p>
+		<p class="cop-path-title__note"><?php echo cop_text( 'path_to_title_note', 'Bars show published results only &#8212; a team appears in a later round because it actually won. Pairings that haven&#8217;t been played yet show the feed description until both results are in.' ); ?></p>
 	</div>
 </section>

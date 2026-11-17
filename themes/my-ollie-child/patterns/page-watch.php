@@ -77,8 +77,8 @@ usort( $cop_tv_games, function ( $a, $b ) {
 		<div class="cop-recruits-cta">
 			<?php echo cop_icon( 'map-pin', 20, 'cop-recruits-cta__icon' ); ?>
 			<div class="cop-recruits-cta__text">
-				<span class="cop-recruits-cta__title">Suncoast Credit Union Arena</span>
-				<span class="cop-recruits-cta__note">Every game of the Classic, Signature, Sunshine, Tipoff and Thimlar brackets is played live, in person, all six days.</span>
+				<span class="cop-recruits-cta__title"><?php echo cop_text( 'watch_arena_title', 'Suncoast Credit Union Arena' ); ?></span>
+				<span class="cop-recruits-cta__note"><?php echo cop_text( 'watch_arena_note', 'Every game of the Classic, Signature, Sunshine, Tipoff and Thimlar brackets is played live, in person, all six days.' ); ?></span>
 			</div>
 			<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/scores/' ) ); ?>">Full schedule <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
 		</div>

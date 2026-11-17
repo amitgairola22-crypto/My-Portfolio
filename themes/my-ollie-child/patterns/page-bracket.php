@@ -20,8 +20,8 @@ $cop_date_label = get_field( 'date_label', 'option' ) ?: 'Dec. 18–23, 2026';
 			<span class="cop-hero__kicker-line"></span>
 			<span><?php echo esc_html( $cop_milestone . ' · ' . $cop_date_label ); ?></span>
 		</div>
-		<h1 class="cop-bracket-page__title">Bracket</h1>
-		<p class="cop-bracket-page__lede">All 38 Classic games, plus the Sunshine and Signature Series — tap any slot to open that game. Games without drawn teams yet show who they're waiting on (e.g. "Gm 3 winner vs. Gm 4 winner") and fill in automatically once the feeding game is final.</p>
+		<h1 class="cop-bracket-page__title"><?php echo cop_text( 'bracket_hero_title', 'Bracket' ); ?></h1>
+		<p class="cop-bracket-page__lede"><?php echo cop_text( 'bracket_hero_lede', 'All 38 Classic games, plus the Sunshine and Signature Series &#8212; tap any slot to open that game. Games without drawn teams yet show who they&#8217;re waiting on (e.g. &#8220;Gm 3 winner vs. Gm 4 winner&#8221;) and fill in automatically once the feeding game is final.' ); ?></p>
 
 		<?php echo do_blocks( '<!-- wp:cop/bracket-tree /-->' ); // phpcs:ignore ?>
 	</div>

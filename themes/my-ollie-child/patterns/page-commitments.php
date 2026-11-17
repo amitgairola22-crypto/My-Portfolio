@@ -125,8 +125,8 @@ $cop_hero_disclaimer = get_field( 'disclaimer', $cop_page_id ) ?: 'All commitmen
 		<div class="cop-recruits-cta">
 			<?php echo cop_icon( 'star', 20, 'cop-recruits-cta__icon' ); ?>
 			<div class="cop-recruits-cta__text">
-				<span class="cop-recruits-cta__title">Top players in the 2026 field</span>
-				<span class="cop-recruits-cta__note">Each program's own recruit list for this year's Classic, Signature, Sunshine, Tipoff and Thimlar brackets.</span>
+				<span class="cop-recruits-cta__title"><?php echo cop_text( 'commitments_cta_title', 'Top players in the 2026 field' ); ?></span>
+				<span class="cop-recruits-cta__note"><?php echo cop_text( 'commitments_cta_note', "Each program&#8217;s own recruit list for this year&#8217;s Classic, Signature, Sunshine, Tipoff and Thimlar brackets." ); ?></span>
 			</div>
 			<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/recruits/' ) ); ?>">Recruits <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
 		</div>

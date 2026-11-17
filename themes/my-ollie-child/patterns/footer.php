@@ -76,10 +76,9 @@ dynamic blocks in here, so unlike the header this doesn't need splitting. -->
 	<div class="cop-footer-grid">
 		<div class="cop-footer-brand">
 			<img src="<?php echo esc_url( $cop_logo_src ); ?>" alt="City of Palms Classic" height="72" />
-			<p><?php echo esc_html( sprintf(
-				/* translators: %s: location label, e.g. "Fort Myers, Florida" */
-				__( 'Suncoast Credit Union Arena, Florida SouthWestern State College · %s. Presented by Classic Basketball Inc.', 'my-ollie-child' ),
-				$cop_location
+			<p><?php echo cop_text( 'footer_venue_address', sprintf(
+				'Suncoast Credit Union Arena, Florida SouthWestern State College &middot; %s. Presented by Classic Basketball Inc.',
+				esc_html( $cop_location )
 			) ); ?></p>
 		</div>
 

@@ -56,9 +56,9 @@ $cop_supporting = get_posts( array(
 
 		<div class="cop-wall__cta">
 			<div class="cop-wall__cta-copy">
-				<span class="cop-wall__cta-kicker">Join our team</span>
-				<h2 class="cop-wall__cta-title"><a href="<?php echo esc_url( home_url( '/sponsors/' ) ); ?>">Become a sponsor</a></h2>
-				<p class="cop-wall__cta-text">The Classic draws national coverage — ESPN, USA Today, MaxPreps — plus a week of local radio and broadcast promotion. Start an exclusive partnership with the #1 high school basketball tournament in the country.</p>
+				<span class="cop-wall__cta-kicker"><?php echo cop_text( 'sponsor_wall_cta_kicker', 'Join our team' ); ?></span>
+				<h2 class="cop-wall__cta-title"><a href="<?php echo esc_url( home_url( '/sponsors/' ) ); ?>"><?php echo cop_text( 'sponsor_wall_cta_title', 'Become a sponsor' ); ?></a></h2>
+				<p class="cop-wall__cta-text"><?php echo cop_text( 'sponsor_wall_cta_text', 'The Classic draws national coverage &#8212; ESPN, USA Today, MaxPreps &#8212; plus a week of local radio and broadcast promotion. Start an exclusive partnership with the #1 high school basketball tournament in the country.' ); ?></p>
 				<div class="cop-wall__cta-actions">
 					<a class="cop-btn-gold" href="<?php echo esc_url( home_url( '/wp-content/uploads/2026/11/2026SponsorshipDeck.pdf' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php echo cop_icon( 'file-text', 16 ); ?> Sponsorship deck</a>
 					<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Talk to us <?php echo cop_icon( 'chevron-right', 15 ); ?></a>

@@ -13,15 +13,17 @@ $cop_location = get_field( 'location_label', 'option' ) ?: 'Fort Myers, Florida'
 
 $cop_trip = array(
 	array(
+		'key'   => 'getting',
 		'icon'  => 'plane',
 		'title' => 'Getting here',
 		'lines' => array(
-			'Southwest Florida International (RSW) — about 20 minutes from the arena.',
+			'Southwest Florida International (RSW) &#8212; about 20 minutes from the arena.',
 			'I-75 and US-41 both reach the Florida SouthWestern State College campus.',
-			"Rideshare and taxi drop-off at the arena's main entrance.",
+			'Rideshare and taxi drop-off at the arena&#8217;s main entrance.',
 		),
 	),
 	array(
+		'key'   => 'hotel',
 		'icon'  => 'bed',
 		'title' => 'Where to stay',
 		'lines' => array(
@@ -31,20 +33,22 @@ $cop_trip = array(
 		),
 	),
 	array(
+		'key'   => 'arena',
 		'icon'  => 'map-pin',
 		'title' => 'The arena',
 		'lines' => array(
-			'Suncoast Credit Union Arena, ' . $cop_location . '.',
-			'On the Florida SouthWestern State College campus — on-site parking.',
-			"Doors open 60 minutes before the day's first tip.",
+			'Suncoast Credit Union Arena, ' . esc_html( $cop_location ) . '.',
+			'On the Florida SouthWestern State College campus &#8212; on-site parking.',
+			'Doors open 60 minutes before the day&#8217;s first tip.',
 		),
 	),
 	array(
+		'key'   => 'while',
 		'icon'  => 'sun',
-		'title' => "While you're here",
+		'title' => "While you&#8217;re here",
 		'lines' => array(
-			'The Beaches of Fort Myers & Sanibel — Gulf beaches 30 minutes west.',
-			"Doc Ford's Rum Bar & Grille and Broadway Palm Dinner Theatre, both tournament partners.",
+			'The Beaches of Fort Myers &amp; Sanibel &#8212; Gulf beaches 30 minutes west.',
+			'Doc Ford&#8217;s Rum Bar &amp; Grille and Broadway Palm Dinner Theatre, both tournament partners.',
 			'HeadPinz Entertainment Center for teams and families between games.',
 		),
 	),
@@ -66,10 +70,10 @@ $cop_trip = array(
 			<?php foreach ( $cop_trip as $c ) : ?>
 				<article class="cop-trip__card">
 					<?php echo cop_icon( $c['icon'], 22, 'cop-trip__icon' ); ?>
-					<h3 class="cop-trip__title"><?php echo esc_html( $c['title'] ); ?></h3>
+					<h3 class="cop-trip__title"><?php echo cop_text( 'trip_' . $c['key'] . '_title', $c['title'] ); ?></h3>
 					<ul class="cop-trip__list">
-						<?php foreach ( $c['lines'] as $line ) : ?>
-							<li><?php echo wp_kses_post( $line ); ?></li>
+						<?php foreach ( $c['lines'] as $i => $line ) : ?>
+							<li><?php echo cop_text( 'trip_' . $c['key'] . '_line' . ( $i + 1 ), $line ); ?></li>
 						<?php endforeach; ?>
 					</ul>
 				</article>

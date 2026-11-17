@@ -138,8 +138,8 @@ $cop_hero_lede   = get_field( 'hero_lede', $cop_page_id ) ?: sprintf(
 		<div class="cop-recruits-cta">
 			<?php echo cop_icon( 'graduation-cap', 20, 'cop-recruits-cta__icon' ); ?>
 			<div class="cop-recruits-cta__text">
-				<span class="cop-recruits-cta__title">Division I commitments &amp; signings</span>
-				<span class="cop-recruits-cta__note">The tournament's own national commitments tracker — every senior who has signed or verbally committed.</span>
+				<span class="cop-recruits-cta__title"><?php echo cop_text( 'recruits_cta_title', 'Division I commitments &amp; signings' ); ?></span>
+				<span class="cop-recruits-cta__note"><?php echo cop_text( 'recruits_cta_note', "The tournament&#8217;s own national commitments tracker &#8212; every senior who has signed or verbally committed." ); ?></span>
 			</div>
 			<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/recruits/commitments/' ) ); ?>">Commitments <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
 		</div>

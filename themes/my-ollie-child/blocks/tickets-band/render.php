@@ -16,8 +16,8 @@ $cop_tickets_url  = home_url( '/tickets/' );
 	<div class="cop-tickets__container">
 		<div class="cop-tickets-band">
 			<div class="cop-tickets-band__copy">
-				<span class="cop-tickets-band__kicker">On sale now</span>
-				<h2 class="cop-tickets-band__title">Get your seats</h2>
+				<span class="cop-tickets-band__kicker"><?php echo cop_text( 'tickets_band_kicker', 'On sale now' ); ?></span>
+				<h2 class="cop-tickets-band__title"><?php echo cop_text( 'tickets_band_title', 'Get your seats' ); ?></h2>
 				<p class="cop-tickets-band__text">
 					<?php if ( $cop_advance ) : ?>
 						Advance sales run <?php echo esc_html( $cop_advance ); ?>.
@@ -25,7 +25,7 @@ $cop_tickets_url  = home_url( '/tickets/' );
 					<?php if ( $cop_single_onsale ) : ?>
 						Single-day tickets go on sale <?php echo esc_html( $cop_single_onsale ); ?> —
 					<?php endif; ?>
-					the six-day pass is the only way to guarantee every session.
+					<?php echo cop_text( 'tickets_band_text_suffix', 'the six-day pass is the only way to guarantee every session.' ); ?>
 				</p>
 				<div class="cop-tickets-band__actions">
 					<a class="cop-btn-gold" href="<?php echo esc_url( $cop_tickets_url ); ?>"><?php echo cop_icon( 'ticket', 16 ); ?> Buy tickets</a>
