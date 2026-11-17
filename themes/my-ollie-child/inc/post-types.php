@@ -70,7 +70,7 @@ function cop_register_post_types() {
 		'show_in_rest' => true,
 		'has_archive'  => false,
 		'rewrite'      => array( 'slug' => 'sponsors' ),
-		'supports'     => array( 'title', 'thumbnail' ),
+		'supports'     => array( 'title', 'thumbnail', 'page-attributes' ),
 		'menu_icon'    => 'dashicons-megaphone',
 	) );
 
