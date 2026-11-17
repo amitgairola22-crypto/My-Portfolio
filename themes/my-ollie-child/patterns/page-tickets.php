@@ -63,7 +63,7 @@ $cop_passes_fallback = array(
 );
 
 $cop_passes_acf = get_field( 'ticket_passes', 'option' );
-if ( $cop_passes_acf ) {
+if ( is_array( $cop_passes_acf ) && ! empty( $cop_passes_acf ) ) {
 	$cop_passes = array_map( function ( $row ) {
 		return array(
 			'name'     => $row['name'] ?? '',

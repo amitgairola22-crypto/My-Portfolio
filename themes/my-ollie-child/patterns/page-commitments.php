@@ -58,7 +58,7 @@ $cop_commits_fallback = array(
 	array( '5-11', 'SR', 'Miles Sadler', 'CIA-Bella Vista (Ariz.)', 'West Virginia' ),
 );
 
-$cop_commits = $cop_commits_acf
+$cop_commits = ( is_array( $cop_commits_acf ) && ! empty( $cop_commits_acf ) )
 	? array_map( function ( $row ) {
 		return array( $row['height'], $row['class_year'], $row['player_name'], $row['high_school'], $row['college'] );
 	}, $cop_commits_acf )

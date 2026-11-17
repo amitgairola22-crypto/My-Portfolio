@@ -3,9 +3,8 @@
  * Title: Page — Records
  * Slug: cop/page-records
  * Description: The /records/ page — tournament all-time records driven by the
- *   "Records" tab in COP Settings (record_categories repeater). The same data
- *   also appears in the Records tab on /about/. Add categories and entries in
- *   wp-admin → COP Settings → Records.
+ *   Gutenberg post content of the /records/ WP page. Edit in wp-admin → Pages → Records.
+ *   The same content also appears in the Records tab on /about/.
  * Categories:
  * Viewport Width: 1200
  * Post Types: wp_template
@@ -14,9 +13,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$cop_milestone = get_field( 'milestone', 'option' ) ?: '53rd Annual';
-$cop_location  = get_field( 'location_label', 'option' ) ?: 'Fort Myers, Florida';
-$cop_records   = get_field( 'record_categories', 'option' );
+$cop_milestone    = get_field( 'milestone', 'option' ) ?: '53rd Annual';
+$cop_location     = get_field( 'location_label', 'option' ) ?: 'Fort Myers, Florida';
+$cop_records_page = get_page_by_path( 'records' );
 ?>
 <section class="cop-records-hero">
 	<div class="cop-records-hero__container">
@@ -32,25 +31,8 @@ $cop_records   = get_field( 'record_categories', 'option' );
 <section class="cop-records-body">
 	<div class="cop-records-body__container">
 
-		<?php if ( $cop_records ) : ?>
-			<?php foreach ( $cop_records as $cop_cat ) : ?>
-				<div class="cop-records__category">
-					<h2 class="cop-records__cat-heading"><?php echo esc_html( $cop_cat['heading'] ); ?></h2>
-					<?php if ( ! empty( $cop_cat['entries'] ) ) : ?>
-						<div class="cop-records__table">
-							<?php foreach ( $cop_cat['entries'] as $cop_entry ) : ?>
-								<div class="cop-records__row">
-									<span class="cop-records__holder"><?php echo esc_html( $cop_entry['holder'] ); ?></span>
-									<span class="cop-records__value"><?php echo esc_html( $cop_entry['value'] ); ?></span>
-									<?php if ( ! empty( $cop_entry['detail'] ) ) : ?>
-										<span class="cop-records__detail"><?php echo esc_html( $cop_entry['detail'] ); ?></span>
-									<?php endif; ?>
-								</div>
-							<?php endforeach; ?>
-						</div>
-					<?php endif; ?>
-				</div>
-			<?php endforeach; ?>
+		<?php if ( $cop_records_page && ! empty( trim( $cop_records_page->post_content ) ) ) : ?>
+			<?php echo apply_filters( 'the_content', $cop_records_page->post_content ); ?>
 		<?php else : ?>
 			<p class="cop-schedule-empty">Records are being compiled. Check back soon.</p>
 		<?php endif; ?>
