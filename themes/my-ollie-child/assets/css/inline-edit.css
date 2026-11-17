@@ -142,6 +142,54 @@
 	color: var(--n-200, #E8E5DE);
 }
 
+/* Inline discard confirmation */
+.cop-edit-bar__confirm {
+	display: none;
+	gap: 8px;
+	align-items: center;
+	flex-shrink: 0;
+}
+
+.cop-edit-bar.is-confirming .cop-edit-bar__actions    { display: none; }
+.cop-edit-bar.is-confirming .cop-edit-bar__confirm    { display: flex; }
+.cop-edit-bar.is-confirming .cop-edit-bar__indicator  { background: var(--accent-500, #FF3B1F); }
+.cop-edit-bar.is-confirming .cop-edit-bar__msg        { color: var(--n-200, #E8E5DE); }
+
+.cop-edit-bar__confirm-yes {
+	background: var(--accent-500, #FF3B1F);
+	color: #fff;
+	border: none;
+	border-radius: 3px;
+	padding: 0 14px;
+	height: 36px;
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	cursor: pointer;
+	transition: background-color 0.15s ease;
+	white-space: nowrap;
+}
+.cop-edit-bar__confirm-yes:hover { background: #c9280f; }
+
+.cop-edit-bar__confirm-cancel {
+	background: transparent;
+	border: 1px solid var(--n-700, #3A3530);
+	color: var(--n-400, #9B9690);
+	border-radius: 3px;
+	padding: 0 14px;
+	height: 36px;
+	font-size: 12px;
+	font-family: inherit;
+	cursor: pointer;
+	transition: border-color 0.15s ease, color 0.15s ease;
+	white-space: nowrap;
+}
+.cop-edit-bar__confirm-cancel:hover {
+	border-color: var(--n-500, #6E6860);
+	color: var(--n-200, #E8E5DE);
+}
+
 /* ════════════════════════════════════════════════════════════════════════
  * ROW EDITING CONTROLS
  * ════════════════════════════════════════════════════════════════════════ */
@@ -347,7 +395,8 @@
 		width: 100%;
 		flex: none;
 	}
-	.cop-edit-bar__actions {
+	.cop-edit-bar__actions,
+	.cop-edit-bar__confirm {
 		width: 100%;
 		justify-content: flex-end;
 	}

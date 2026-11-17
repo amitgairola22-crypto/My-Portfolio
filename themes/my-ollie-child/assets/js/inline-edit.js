@@ -27,12 +27,38 @@
 			'<div class="cop-edit-bar__actions">' +
 				'<button class="cop-edit-bar__discard" type="button">Discard</button>' +
 				'<button class="cop-edit-bar__save" type="button">Save Changes</button>' +
+			'</div>' +
+			'<div class="cop-edit-bar__confirm">' +
+				'<button class="cop-edit-bar__confirm-cancel" type="button">Keep editing</button>' +
+				'<button class="cop-edit-bar__confirm-yes" type="button">Yes, discard</button>' +
 			'</div>';
 		document.body.appendChild( bar );
 
-		var msgEl      = bar.querySelector( '.cop-edit-bar__msg' );
-		var saveBtn    = bar.querySelector( '.cop-edit-bar__save' );
-		var discardBtn = bar.querySelector( '.cop-edit-bar__discard' );
+		var msgEl        = bar.querySelector( '.cop-edit-bar__msg' );
+		var saveBtn      = bar.querySelector( '.cop-edit-bar__save' );
+		var discardBtn   = bar.querySelector( '.cop-edit-bar__discard' );
+		var confirmYes   = bar.querySelector( '.cop-edit-bar__confirm-yes' );
+		var confirmNo    = bar.querySelector( '.cop-edit-bar__confirm-cancel' );
+		var pendingConfirm = null;
+
+		function askDiscard( onConfirm ) {
+			pendingConfirm       = onConfirm;
+			msgEl.textContent    = 'Discard all unsaved changes?';
+			bar.classList.add( 'is-confirming' );
+		}
+
+		function cancelDiscard() {
+			pendingConfirm = null;
+			bar.classList.remove( 'is-confirming' );
+			if ( isDirty ) msgEl.textContent = 'You have unsaved changes';
+		}
+
+		confirmYes.addEventListener( 'click', function () {
+			var fn = pendingConfirm;
+			pendingConfirm = null;
+			if ( fn ) fn();
+		} );
+		confirmNo.addEventListener( 'click', cancelDiscard );
 
 		/* ── Apply / remove edit mode ── */
 		function applyEditMode( on ) {
@@ -84,30 +110,36 @@
 		if ( toggleLink ) {
 			toggleLink.addEventListener( 'click', function ( e ) {
 				e.preventDefault();
-
 				if ( isDirty ) {
-					if ( ! window.confirm( 'You have unsaved changes. Discard and turn off editing?' ) ) return;
-					isDirty = false;
-					bar.classList.remove( 'is-visible', 'is-saved', 'is-error' );
-					Object.keys( changes ).forEach( function ( k ) { delete changes[ k ]; } );
-				}
-
-				var body = 'action=cop_toggle_edit_mode&nonce=' + encodeURIComponent( COP_EDIT.nonce );
-				fetch( COP_EDIT.ajax_url, {
-					method:  'POST',
-					headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-					body:    body,
-				} )
-					.then( function ( r ) { return r.json(); } )
-					.then( function ( data ) {
-						if ( ! data.success ) return;
-						editMode = data.data.edit_mode;
-						applyEditMode( editMode );
-						updateToggleUI( editMode );
-						/* Notify rows engine of toggle */
-						document.dispatchEvent( new CustomEvent( 'cop:edit-mode-changed', { detail: { on: editMode } } ) );
+					askDiscard( function () {
+						isDirty = false;
+						bar.classList.remove( 'is-visible', 'is-saved', 'is-error', 'is-confirming' );
+						Object.keys( changes ).forEach( function ( k ) { delete changes[ k ]; } );
+						if ( window.COP_ROWS ) window.COP_ROWS.isDirty = false;
+						doToggle();
 					} );
+					return;
+				}
+				doToggle();
 			} );
+		}
+
+		function doToggle() {
+			var body = 'action=cop_toggle_edit_mode&nonce=' + encodeURIComponent( COP_EDIT.nonce );
+			fetch( COP_EDIT.ajax_url, {
+				method:  'POST',
+				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+				body:    body,
+			} )
+				.then( function ( r ) { return r.json(); } )
+				.then( function ( data ) {
+					if ( ! data.success ) return;
+					editMode = data.data.edit_mode;
+					applyEditMode( editMode );
+					updateToggleUI( editMode );
+					/* Notify rows engine of toggle */
+					document.dispatchEvent( new CustomEvent( 'cop:edit-mode-changed', { detail: { on: editMode } } ) );
+				} );
 		}
 
 		function updateToggleUI( on ) {
@@ -224,9 +256,10 @@
 		/* ── Discard ── */
 		discardBtn.addEventListener( 'click', function () {
 			if ( ! isDirty ) return;
-			if ( window.confirm( 'Discard all unsaved changes and reload?' ) ) {
+			askDiscard( function () {
+				isDirty = false;
 				window.location.reload();
-			}
+			} );
 		} );
 
 		/* ── Warn on navigate with unsaved changes ── */
