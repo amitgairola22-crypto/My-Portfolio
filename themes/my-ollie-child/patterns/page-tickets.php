@@ -81,7 +81,7 @@ if ( is_array( $cop_passes_acf ) && ! empty( $cop_passes_acf ) ) {
 	$cop_passes = $cop_passes_fallback;
 }
 
-$cop_ways = array(
+$cop_ways = cop_rows( 'ways', array(
 	array(
 		'icon'   => 'globe',
 		'title'  => 'Online',
@@ -92,28 +92,28 @@ $cop_ways = array(
 		'icon'   => 'phone',
 		'title'  => 'By phone',
 		'body'   => 'Box office at 239-481-4849 or 1-800-440-7469.',
-		'action' => null,
+		'action' => '',
 	),
 	array(
 		'icon'   => 'building',
 		'title'  => 'In person',
 		'body'   => 'Suncoast Credit Union Arena box office starting November 1, or the Barbara B Mann box office.',
-		'action' => null,
+		'action' => '',
 	),
 	array(
 		'icon'   => 'graduation-cap',
 		'title'  => 'Students, day of game',
 		'body'   => '$10 student tickets at the arena box office on game day with valid ID. Price does not include box office processing fee.',
-		'action' => null,
+		'action' => '',
 	),
-);
+) );
 
-$cop_bags = array(
-	'Clear plastic, vinyl or PVC bags no larger than 12″ × 6″ × 12″',
-	'One-gallon clear plastic freezer bag (Ziploc or similar)',
-	'Small clutch bags about the size of a hand, up to 4.5″ × 6.5″, with or without a strap — allowed alongside one clear bag',
-	'Medically necessary items, after inspection',
-);
+$cop_bags = cop_rows( 'bags', array(
+	array( 'item' => 'Clear plastic, vinyl or PVC bags no larger than 12″ × 6″ × 12″' ),
+	array( 'item' => 'One-gallon clear plastic freezer bag (Ziploc or similar)' ),
+	array( 'item' => 'Small clutch bags about the size of a hand, up to 4.5″ × 6.5″, with or without a strap — allowed alongside one clear bag' ),
+	array( 'item' => 'Medically necessary items, after inspection' ),
+) );
 ?>
 <section class="cop-tix">
 	<div class="cop-tix__container">
@@ -179,15 +179,17 @@ $cop_bags = array(
 
 		<div class="cop-tix-ways-panel" data-theme="light">
 			<?php cop_section_header( array( 'eyebrow' => 'Four ways to buy', 'title' => 'How to get tickets' ) ); ?>
-			<div class="cop-tix-ways">
-				<?php foreach ( $cop_ways as $i => $w ) : ?>
-					<div class="cop-tix-card cop-tix-way">
+			<div class="cop-tix-ways"
+			     data-cop-rows="ways"
+			     data-cop-schema='[{"name":"icon","label":"Icon"},{"name":"title","label":"Title"},{"name":"body","label":"Body"},{"name":"action","label":"Button label"}]'>
+				<?php foreach ( $cop_ways as $idx => $w ) : ?>
+					<div class="cop-tix-card cop-tix-way" data-cop-row-index="<?php echo $idx; ?>">
 						<span class="cop-tix-way__icon"><?php echo cop_icon( $w['icon'], 18 ); ?></span>
 						<div class="cop-tix-way__body">
-							<div class="cop-tix-way__head"><span class="cop-tix-way__title"><?php echo esc_html( $w['title'] ); ?></span></div>
-							<p class="cop-tix-way__text"><?php echo wp_kses_post( $w['body'] ); ?></p>
+							<div class="cop-tix-way__head"><span class="cop-tix-way__title" data-cop-field="title"><?php echo esc_html( $w['title'] ); ?></span></div>
+							<p class="cop-tix-way__text" data-cop-field="body"><?php echo wp_kses_post( $w['body'] ); ?></p>
 							<?php if ( $w['action'] ) : ?>
-								<a class="cop-btn-ghost cop-tix-way__action" href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $w['action'] ); ?> <?php echo cop_icon( 'arrow-up-right', 14 ); ?></a>
+								<a class="cop-btn-ghost cop-tix-way__action" href="<?php echo esc_url( $cop_tickets_url ); ?>" target="_blank" rel="noopener noreferrer"><span data-cop-field="action"><?php echo esc_html( $w['action'] ); ?></span> <?php echo cop_icon( 'arrow-up-right', 14 ); ?></a>
 							<?php endif; ?>
 						</div>
 					</div>
@@ -229,9 +231,11 @@ $cop_bags = array(
 				<?php echo cop_icon( 'triangle-alert', 18, 'cop-tix-bagpolicy__warn-icon' ); ?>
 				<p><?php echo cop_text( 'tickets_bagpolicy_text', 'The arena enforces a clear bag policy and <strong>will not allow entry</strong> if it is not followed. Fans are strongly encouraged not to bring bags at all.' ); ?></p>
 			</div>
-			<div class="cop-tix-bags">
-				<?php foreach ( $cop_bags as $b ) : ?>
-					<div class="cop-tix-bags__item"><?php echo cop_icon( 'check', 13, 'cop-tix-bags__check' ); ?><span><?php echo esc_html( $b ); ?></span></div>
+			<div class="cop-tix-bags"
+			     data-cop-rows="bags"
+			     data-cop-schema='[{"name":"item","label":"Allowed bag"}]'>
+				<?php foreach ( $cop_bags as $idx => $b ) : ?>
+					<div class="cop-tix-bags__item" data-cop-row-index="<?php echo $idx; ?>"><?php echo cop_icon( 'check', 13, 'cop-tix-bags__check' ); ?><span data-cop-field="item"><?php echo esc_html( $b['item'] ?? $b ); ?></span></div>
 				<?php endforeach; ?>
 			</div>
 			<a class="cop-btn-ghost cop-tix-bagpolicy__link" href="<?php echo esc_url( $cop_prohibited_url ); ?>" target="_blank" rel="noopener noreferrer">Full list of prohibited items <?php echo cop_icon( 'arrow-up-right', 14 ); ?></a>

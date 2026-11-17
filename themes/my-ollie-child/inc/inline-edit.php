@@ -243,13 +243,15 @@ function cop_ajax_save_rows(): void {
 		wp_send_json_error( 'Invalid JSON.' );
 	}
 
-	/* Sanitize every field value in every row. */
+	/* Sanitize every field value in every row.
+	   wp_kses_post() allows safe HTML (links, em, strong, br) — needed
+	   for fields like cop_ways body that contain anchor tags. */
 	$clean = array();
 	foreach ( $rows as $row ) {
 		if ( ! is_array( $row ) ) continue;
 		$clean_row = array();
 		foreach ( $row as $field => $val ) {
-			$clean_row[ sanitize_key( (string) $field ) ] = sanitize_text_field( (string) $val );
+			$clean_row[ sanitize_key( (string) $field ) ] = wp_kses_post( (string) $val );
 		}
 		$clean[] = $clean_row;
 	}
