@@ -235,6 +235,17 @@
 	max-width: 60ch;
 }
 
+@media (max-width: 600px) {
+	.cop-about-cta .cop-btn-secondary {
+		width: 100%;
+		white-space: normal;
+		height: auto;
+		min-height: 44px;
+		padding: 10px 18px;
+		text-align: center;
+	}
+}
+
 /* History / Where are they now tabs */
 .cop-about-tabs {
 	display: flex;

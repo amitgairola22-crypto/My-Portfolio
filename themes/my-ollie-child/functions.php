@@ -125,10 +125,13 @@ function cop_enqueue_tokens() {
 
 add_action( 'after_setup_theme', 'cop_add_editor_tokens' );
 function cop_add_editor_tokens() {
+	// Only tokens.css belongs in the editor — it provides CSS custom properties
+	// (colours, spacing, typography scale) for block editing context.
+	// site-chrome.css and page-specific files are front-end layout CSS that
+	// must NOT load in TinyMCE: they inject into every admin TinyMCE instance
+	// (including Gravity Forms' confirmation settings page) and break GF's
+	// GF_Settings_Dependencies script initialisation.
 	add_editor_style( 'assets/css/tokens.css' );
-	add_editor_style( 'assets/css/site-chrome.css' );
-	add_editor_style( 'assets/css/page-contact.css' );
-	add_editor_style( 'assets/css/page-board.css' );
 }
 
 add_action( 'wp_enqueue_scripts', 'cop_enqueue_styles' );
