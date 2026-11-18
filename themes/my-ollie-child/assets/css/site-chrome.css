@@ -783,9 +783,9 @@
 
 @media (max-width: 782px) {
 	.site-main {
-		padding-top: var(--sp-6);
-		padding-bottom: var(--sp-8);
-		padding-inline: var(--gutter-mobile);
+		padding-top: var(--sp-6) !important;
+		padding-bottom: var(--sp-8) !important;
+		padding-inline: var(--gutter-mobile) !important;
 	}
 }
 
