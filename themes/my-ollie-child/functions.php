@@ -15,6 +15,17 @@ require_once get_stylesheet_directory() . '/inc/rest-api.php';
 require_once get_stylesheet_directory() . '/inc/inline-edit.php';
 require_once get_stylesheet_directory() . '/inc/create-records-page.php';
 
+// Ollie's woocommerce compatibility calls get_all_registered() at init/999
+// on every request — including admin — which executes every theme pattern PHP
+// file via output buffering. In admin this serves no purpose and corrupts state
+// that some plugin admin UIs (confirmed: Gravity Forms) depend on. Remove it
+// for admin requests only; frontend pattern scanning is unaffected.
+add_action( 'init', function () {
+	if ( is_admin() ) {
+		remove_action( 'init', 'Ollie\unregister_ollie_woocommerce_patterns', 999 );
+	}
+}, 1 );
+
 // The imported 2015-2021 News archive (122 real posts from the client's
 // old blog) has old social-media/video links scattered through it — any
 // that are now dead or slow would otherwise let WordPress's oEmbed
@@ -125,12 +136,6 @@ function cop_enqueue_tokens() {
 
 add_action( 'after_setup_theme', 'cop_add_editor_tokens' );
 function cop_add_editor_tokens() {
-	// Only tokens.css belongs in the editor — it provides CSS custom properties
-	// (colours, spacing, typography scale) for block editing context.
-	// site-chrome.css and page-specific files are front-end layout CSS that
-	// must NOT load in TinyMCE: they inject into every admin TinyMCE instance
-	// (including Gravity Forms' confirmation settings page) and break GF's
-	// GF_Settings_Dependencies script initialisation.
 	add_editor_style( 'assets/css/tokens.css' );
 }
 
