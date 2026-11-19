@@ -285,7 +285,7 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Joe Johnson', 'Kevin Love',
 
 		</div>
 
-		<div class="cop-about-panel" data-tab="alumni" hidden>
+		<div class="cop-about-panel" id="alumni" data-tab="alumni" hidden>
 
 			<?php cop_section_header( array( 'eyebrow' => cop_text( 'about_alumni_eyebrow', 'NBA alumni' ), 'title' => cop_text( 'about_alumni_title', 'Where are they now' ) ) ); ?>
 			<p class="cop-about-alumni-lede"><?php echo cop_text( 'about_alumni_lede_1', 'As of November 2026, 85 former City of Palms Classic players are on NBA rosters: 47 in the Eastern Conference and 38 in the Western Conference.' ); ?></p>
@@ -340,7 +340,7 @@ $cop_also_played_here = array( 'LaMarcus Aldridge', 'Joe Johnson', 'Kevin Love',
 
 		</div>
 
-		<div class="cop-about-panel cop-about-panel--records" data-tab="records" hidden>
+		<div class="cop-about-panel cop-about-panel--records" id="records" data-tab="records" hidden>
 
 			<h2 class="cop-about-records__heading"><?php echo cop_text( 'records_tab_heading', 'City of Palms Classic &#8211; Historical Records' ); ?></h2>
 

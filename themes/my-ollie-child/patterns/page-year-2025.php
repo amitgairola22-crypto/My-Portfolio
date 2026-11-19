@@ -82,7 +82,7 @@ foreach ( $cop_brackets as $b ) {
 		</div>
 		<h1 class="cop-year-hero__title"><?php echo cop_text( 'year25_hero_title', 'How they finished<br /><span>2025</span>' ); ?></h1>
 		<p class="cop-year-hero__lede"><?php echo cop_text( 'year25_hero_lede', 'The ' . (int) $cop_team_count . ' programs that made up last year\'s field, and how each one\'s season ended after Fort Myers.' ); ?></p>
-		<p class="cop-year-hero__disclaimer"><?php echo cop_text( 'year25_hero_disclaimer', 'These are each team\'s own state-tournament results for the 2024&#8211;25 season, not City of Palms game scores &#8212; the tournament\'s own 2025 game-by-game results aren\'t published anywhere this project has access to.' ); ?></p>
+
 	</div>
 </section>
 
