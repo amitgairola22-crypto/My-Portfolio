@@ -101,7 +101,7 @@ $cop_milestone_years = preg_match( '/\d+/', $cop_milestone, $m ) ? $m[0] . ' yea
 				<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/year/2025/' ) ); ?>">2025 results <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
 				<div class="cop-hero__watch-cta">
 					<a class="cop-btn-ghost cop-btn-ghost--lg" href="<?php echo esc_url( home_url( '/watch/' ) ); ?>"><?php echo cop_icon( 'tv', 16 ); ?> How to watch</a>
-					<span class="cop-hero__watch-note"><?php echo cop_text( 'hero_watch_note', 'Some games will be available to watch. We&#8217;ll provide more details as we get closer to the start of the tournament.' ); ?></span>
+					<span class="cop-hero__watch-note"><?php echo cop_text( 'hero_watch_note', '' ); ?></span>
 				</div>
 			</div>
 
@@ -135,7 +135,7 @@ $cop_milestone_years = preg_match( '/\d+/', $cop_milestone, $m ) ? $m[0] . ' yea
 					<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/scores/' ) ); ?>">Full schedule <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
 					<div class="cop-hero__watch-cta">
 					<a class="cop-btn-ghost cop-btn-ghost--lg" href="<?php echo esc_url( home_url( '/watch/' ) ); ?>"><?php echo cop_icon( 'tv', 16 ); ?> How to watch</a>
-					<span class="cop-hero__watch-note"><?php echo cop_text( 'hero_watch_note', 'Some games will be available to watch. We&#8217;ll provide more details as we get closer to the start of the tournament.' ); ?></span>
+					<span class="cop-hero__watch-note"><?php echo cop_text( 'hero_watch_note', '' ); ?></span>
 				</div>
 				</div>
 
