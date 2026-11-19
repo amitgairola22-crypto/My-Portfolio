@@ -14,6 +14,7 @@ require_once get_stylesheet_directory() . '/inc/tournament-admin.php';
 require_once get_stylesheet_directory() . '/inc/rest-api.php';
 require_once get_stylesheet_directory() . '/inc/inline-edit.php';
 require_once get_stylesheet_directory() . '/inc/create-records-page.php';
+require_once get_stylesheet_directory() . '/inc/meta-tags.php';
 
 // Ollie's woocommerce compatibility calls get_all_registered() at init/999
 // on every request — including admin — which executes every theme pattern PHP
