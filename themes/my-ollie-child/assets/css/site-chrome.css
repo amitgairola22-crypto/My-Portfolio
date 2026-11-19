@@ -1177,6 +1177,16 @@
 
 /* ===== Gravity Forms ===== */
 
+/* GF inputs must always have dark text — the page body inherits white from
+   the site's default dark-theme token scope and would otherwise make typed
+   text invisible against the white input background. */
+.gform_wrapper input:not([type="submit"]):not([type="button"]):not([type="radio"]):not([type="checkbox"]),
+.gform_wrapper textarea,
+.gform_wrapper select {
+	color: var(--n-950, #171410);
+	background-color: #fff;
+}
+
 .gform_wrapper input::placeholder,
 .gform_wrapper textarea::placeholder {
 	color: var(--n-700, #453f33);

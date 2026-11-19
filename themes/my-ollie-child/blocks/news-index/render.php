@@ -43,7 +43,7 @@ $cop_news_query = new WP_Query( array(
 							<?php if ( has_post_thumbnail() ) : ?>
 								<?php the_post_thumbnail( 'medium_large', array( 'class' => 'cop-news-card__image', 'loading' => 'lazy' ) ); ?>
 							<?php else : ?>
-								<img class="cop-news-card__image cop-news-card__image--fallback" src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/cop-classic-logo.png' ); ?>" alt="" loading="lazy" />
+								<img class="cop-news-card__image cop-news-card__image--fallback" src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/cop-classic-logo.png' ); ?>" alt="City of Palms Classic" loading="lazy" />
 							<?php endif; ?>
 						</a>
 						<div class="cop-news-card__body">

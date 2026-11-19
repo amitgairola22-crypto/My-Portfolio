@@ -62,7 +62,7 @@ $hero_style = $hero_src
 			</a>
 			<div class="cop-team-detail__hero-row">
 				<?php if ( $logo_src ) : ?>
-					<img class="cop-team-detail__badge cop-team-detail__badge--logo" src="<?php echo esc_url( $logo_src ); ?>" alt="">
+					<img class="cop-team-detail__badge cop-team-detail__badge--logo" src="<?php echo esc_url( $logo_src ); ?>" alt="<?php echo esc_attr( $title . ' logo' ); ?>">
 				<?php else : ?>
 					<span class="cop-team-detail__badge" aria-hidden="true"><?php echo esc_html( $monogram ); ?></span>
 				<?php endif; ?>

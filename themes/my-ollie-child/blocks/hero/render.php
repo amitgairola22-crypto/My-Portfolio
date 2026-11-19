@@ -77,7 +77,7 @@ $cop_milestone_years = preg_match( '/\d+/', $cop_milestone, $m ) ? $m[0] . ' yea
 ?>
 <section class="cop-hero<?php echo $cop_phase === 'preseason' ? '' : ' cop-hero--split'; ?>">
 	<div class="cop-hero__bg">
-		<img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/hero-preseason.webp' ); ?>" alt="" />
+		<img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/hero-preseason.webp' ); ?>" alt="City of Palms Classic basketball tournament — FSW Arena, Fort Myers, Florida" />
 	</div>
 	<div class="cop-hero__scrim" aria-hidden="true"></div>
 

@@ -127,7 +127,7 @@ $cop_year_term = $cop_year_id ? get_term( $cop_year_id, 'cop_year' ) : null;
 					?>
 					<div class="cop-field__logo-slot">
 						<?php if ( $cop_logo_url ) : ?>
-							<img src="<?php echo esc_url( $cop_logo_url ); ?>" alt="" loading="lazy" />
+							<img src="<?php echo esc_url( $cop_logo_url ); ?>" alt="<?php echo esc_attr( $t['short_name'] . ' logo' ); ?>" loading="lazy" />
 						<?php else : ?>
 							<span class="cop-field__logo-mono"><?php echo esc_html( cop_gc_monogram( $t['short_name'] ) ); ?></span>
 						<?php endif; ?>
