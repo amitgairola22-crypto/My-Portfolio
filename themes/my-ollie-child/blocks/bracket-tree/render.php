@@ -86,7 +86,7 @@ function cop_bt_group( $title, $rounds, $aside = null, $id = null ) {
 	// QF order matches the new first-round pairing: game 16 (SUN 4:15, fed by slots 1+2) beside pair 1,
 	// game 15 (SUN 2:30, fed by slots 3+4) beside pair 2.
 	cop_bt_group( 'Classic — Championship Bracket', array(
-		array( 'label' => 'First Round', 'games' => array( array( 2, 5 ), array( 3, 4 ), array( 7, 11 ), array( 8, 12 ) ) ),
+		array( 'label' => 'First Round', 'games' => array( array( 5, 2 ), array( 3, 4 ), array( 11, 7 ), array( 8, 12 ) ) ),
 		array( 'label' => 'Quarterfinal', 'games' => array( 16, 15, 21, 24 ) ),
 		array( 'label' => 'Semifinal', 'games' => array( 31, 32 ) ),
 		array( 'label' => 'Championship', 'games' => array( 38 ) ),
