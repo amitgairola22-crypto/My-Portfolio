@@ -203,4 +203,4 @@ function disable_comments_admin_bar() {
 		remove_action( 'admin_bar_menu', 'wp_admin_bar_comments_menu', 60 );
 	}
 }
-}
+add_action( 'init', 'disable_comments_admin_bar' );
