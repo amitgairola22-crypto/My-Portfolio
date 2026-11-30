@@ -1,0 +1,34 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"site-header"} /-->
+<main class="site-main sfp-page sfp-page--stack-archive sfp-page-wrap">
+
+<!-- wp:paragraph {"className":"sfp-stack-archive__eyebrow"} -->
+<p class="wp-block-paragraph sfp-stack-archive__eyebrow">Projects tagged</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:query-title {"type":"archive","className":"sfp-stack-archive__title"} /-->
+
+<!-- wp:query {"query":{"perPage":12,"pages":0,"offset":0,"order":"asc","orderBy":"menu_order","inherit":true}} -->
+<div class="wp-block-query">
+
+<!-- wp:post-template -->
+<!-- wp:group {"tagName":"article","className":"sfp-stack-item"} -->
+<article class="wp-block-group sfp-stack-item">
+<!-- wp:post-title {"isLink":true,"level":3,"className":"sfp-stack-item__title"} /-->
+<!-- wp:post-excerpt {"moreText":"","excerptLength":30,"className":"sfp-stack-item__excerpt"} /-->
+</article>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph {"className":"sfp-stack-archive__empty"} -->
+<p class="sfp-stack-archive__empty">No projects found with this technology.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results -->
+
+<!-- wp:query-pagination {"className":"sfp-news-pagination","layout":{"type":"flex","flexWrap":"wrap"}} /-->
+
+</div>
+<!-- /wp:query -->
+
+</main>
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"site-footer"} /-->

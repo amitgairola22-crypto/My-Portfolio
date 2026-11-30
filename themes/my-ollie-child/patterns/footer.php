@@ -1,114 +1,101 @@
 <?php
 /**
  * Title: Site Footer
- * Slug: cop/footer
- * Description: Site footer — wordmark, venue address, nav columns, legal bar.
+ * Slug: sfp/footer
+ * Description: Site footer — wordmark, nav columns, social links, legal bar.
  * Categories: footer
  * Keywords: footer, nav, links
  * Viewport Width: 1500
  * Block Types: core/template-part/footer
  * Post Types: wp_template
  * Inserter: false
- *
- * Markup, copy and every size/spacing/color value below are taken verbatim
- * from the approved prototype's own component source — ui_kits/site-desktop/
- * SiteHeader.jsx (SiteFooter is defined in the same file), decompiled out of
- * handoff/05-standalone/1 · Desktop Site (open me).html — not eyeballed off
- * a screenshot. The prototype's own footer links are all href="#" (it's a
- * single-bundle demo); below they point at the real destinations this build
- * already has — that's the one deliberate deviation, visual markup is exact.
- * Social icons are Lucide (ISC); see assets/icons/LICENSE.txt. Social URLs
- * (2026-10-22) are the real profiles, fetched directly from the client's
- * live site footer (cityofpalmsclassic.com/news/) — previously href="#"
- * placeholders since no real URLs existed anywhere in the handoff docs.
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$cop_logo_src = get_stylesheet_directory_uri() . '/assets/images/logo-50th.webp';
-$cop_location = get_field( 'location_label', 'option' ) ?: 'Fort Myers, Florida';
+$sfp_dev_name = function_exists( 'get_field' ) ? ( get_field( 'developer_name', 'option' ) ?: 'Amit Gairola' ) : 'Amit Gairola';
+$sfp_bio      = function_exists( 'get_field' ) ? ( get_field( 'footer_bio', 'option' ) ?: '' ) : '';
+$sfp_bio      = $sfp_bio ?: 'PHP &amp; WordPress Developer at Digital Suntech. Building custom themes, plugins, REST APIs, and AI-powered automation workflows. Based in Chandigarh, India.';
 
-$cop_columns = array(
+$sfp_columns = array(
 	array(
-		'heading' => __( 'Tournament', 'my-ollie-child' ),
+		'heading' => __( 'Work', 'my-ollie-child' ),
 		'links'   => array(
-			array( 'label' => __( 'Schedule', 'my-ollie-child' ), 'href' => '/bracket/' ),
-			array( 'label' => __( 'Scores & Stats', 'my-ollie-child' ), 'href' => '/scores/' ),
-			array( 'label' => __( 'Brackets', 'my-ollie-child' ), 'href' => '/bracket/' ),
-			array( 'label' => __( 'Past results', 'my-ollie-child' ), 'href' => '/year/2025/' ),
+			array( 'label' => __( 'Projects', 'my-ollie-child' ),   'href' => '/projects/' ),
+			array( 'label' => __( 'Services', 'my-ollie-child' ),   'href' => '/services/' ),
+			array( 'label' => __( 'Case Studies', 'my-ollie-child' ),'href' => '/projects/' ),
 		),
 	),
 	array(
-		'heading' => __( 'Teams', 'my-ollie-child' ),
+		'heading' => __( 'Learn', 'my-ollie-child' ),
 		'links'   => array(
-			array( 'label' => __( '2026 teams', 'my-ollie-child' ), 'href' => '/teams/' ),
-			array( 'label' => __( 'Commitments', 'my-ollie-child' ), 'href' => '/recruits/commitments/' ),
-			array( 'label' => __( 'Rosters', 'my-ollie-child' ), 'href' => '/teams/' ),
-			array( 'label' => __( 'Records', 'my-ollie-child' ), 'href' => '/about/#records' ),
+			array( 'label' => __( 'Articles', 'my-ollie-child' ),    'href' => '/articles/' ),
+			array( 'label' => __( 'Resources', 'my-ollie-child' ),   'href' => '/resources/' ),
+			array( 'label' => __( 'Stack', 'my-ollie-child' ),       'href' => '/about/#stack' ),
 		),
 	),
 	array(
-		'heading' => __( 'About', 'my-ollie-child' ),
+		'heading' => __( 'Connect', 'my-ollie-child' ),
 		'links'   => array(
-			array( 'label' => __( 'History', 'my-ollie-child' ), 'href' => '/about/' ),
-			array( 'label' => __( 'Sponsors', 'my-ollie-child' ), 'href' => '/sponsors/' ),
-			array( 'label' => __( 'Media inquiries', 'my-ollie-child' ), 'href' => '/2026-media-inquiries/' ),
-			array( 'label' => __( 'Volunteer', 'my-ollie-child' ), 'href' => '/volunteer-and-internship-opportunities/' ),
+			array( 'label' => __( 'About', 'my-ollie-child' ),    'href' => '/about/' ),
+			array( 'label' => __( 'Contact', 'my-ollie-child' ),  'href' => '/contact/' ),
+			array( 'label' => __( 'LinkedIn', 'my-ollie-child' ), 'href' => 'https://in.linkedin.com/in/amit-gairola-10509035b' ),
+			array( 'label' => __( 'GitHub', 'my-ollie-child' ),   'href' => 'https://github.com/amitgairola22-crypto' ),
 		),
 	),
 );
 
-$cop_social = array(
-	'facebook'  => 'https://www.facebook.com/cityofpalmsclassicbasketballtournament',
-	'instagram' => 'https://www.instagram.com/cityofpalmsclassic/',
-	'twitter'   => 'https://twitter.com/CityOfPalmsBKB',
-	'youtube'   => 'https://www.youtube.com/user/cityofpalmsbkb/videos',
+$sfp_social = function_exists( 'get_field' ) ? ( get_field( 'social_links', 'option' ) ?: array() ) : array();
+// Merge with defaults so the footer always has at least placeholder keys
+$sfp_social_defaults = array(
+	'github'   => '',
+	'linkedin' => '',
+	'twitter'  => '',
 );
+if ( is_array( $sfp_social ) ) {
+	$sfp_social_merged = array_merge( $sfp_social_defaults, $sfp_social );
+} else {
+	$sfp_social_merged = $sfp_social_defaults;
+}
 ?>
-<!-- Plain wp:html, not wp:group — see patterns/header.php for why (this
-markup can't round-trip through a Group block's attributes, so a wp:group
-wrapper gets flagged "invalid content" / Attempt Recovery in the editor,
-and clicking that would regenerate-and-wipe this whole footer). No nested
-dynamic blocks in here, so unlike the header this doesn't need splitting. -->
 <!-- wp:html -->
-<footer class="cop-footer alignfull" data-theme="dark">
+<footer class="sfp-footer alignfull" data-theme="dark">
 
-	<div class="cop-footer-grid">
-		<div class="cop-footer-brand">
-			<img src="<?php echo esc_url( $cop_logo_src ); ?>" alt="City of Palms Classic" height="72" />
-			<p><?php echo cop_text( 'footer_venue_address', sprintf(
-				'Suncoast Credit Union Arena, Florida SouthWestern State College &middot; %s. Presented by Classic Basketball Inc.',
-				esc_html( $cop_location )
-			) ); ?></p>
+	<div class="sfp-footer-grid">
+		<div class="sfp-footer-brand">
+			<div class="sfp-footer-logo">
+				<svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#2563EB"/><text x="50%" y="50%" dy="0.36em" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="14" fill="white" letter-spacing="-0.5">AG</text></svg>
+				<span class="sfp-footer-wordmark"><?php echo esc_html( $sfp_dev_name ); ?></span>
+			</div>
+			<p><?php echo esc_html( $sfp_bio ); ?></p>
 		</div>
 
-		<?php foreach ( $cop_columns as $cop_col ) : ?>
-		<div class="cop-footer-col">
-			<div class="cop-footer-col__heading"><?php echo esc_html( $cop_col['heading'] ); ?></div>
-			<div class="cop-footer-col__links">
-				<?php foreach ( $cop_col['links'] as $cop_link ) : ?>
-					<a href="<?php echo esc_url( $cop_link['href'] ); ?>"><?php echo esc_html( $cop_link['label'] ); ?></a>
+		<?php foreach ( $sfp_columns as $sfp_col ) : ?>
+		<div class="sfp-footer-col">
+			<div class="sfp-footer-col__heading"><?php echo esc_html( $sfp_col['heading'] ); ?></div>
+			<div class="sfp-footer-col__links">
+				<?php foreach ( $sfp_col['links'] as $sfp_link ) : ?>
+					<a href="<?php echo esc_url( $sfp_link['href'] ); ?>"><?php echo esc_html( $sfp_link['label'] ); ?></a>
 				<?php endforeach; ?>
 			</div>
 		</div>
 		<?php endforeach; ?>
 	</div>
 
-	<div class="cop-footer-legal-wrap">
-		<div class="cop-footer-legal">
-			<span class="cop-footer-copyright"><?php echo esc_html( sprintf( __( '© %s City of Palms Classic. All rights reserved.', 'my-ollie-child' ), gmdate( 'Y' ) ) ); ?></span>
-			<span class="cop-footer-social">
-				<?php foreach ( $cop_social as $cop_service => $cop_social_url ) :
-					$cop_icon_file = get_stylesheet_directory() . '/assets/icons/' . $cop_service . '.svg';
-					if ( ! file_exists( $cop_icon_file ) ) {
-						continue;
-					}
-					$cop_svg = file_get_contents( $cop_icon_file );
-					$cop_svg = preg_replace( '/<!--.*?-->/s', '', $cop_svg );
-					$cop_svg = preg_replace( '/width="24"/', 'width="16"', $cop_svg, 1 );
-					$cop_svg = preg_replace( '/height="24"/', 'height="16"', $cop_svg, 1 );
+	<div class="sfp-footer-legal-wrap">
+		<div class="sfp-footer-legal">
+			<span class="sfp-footer-copyright"><?php echo esc_html( sprintf( __( '© %s %s. All rights reserved.', 'my-ollie-child' ), gmdate( 'Y' ), $sfp_dev_name ) ); ?></span>
+			<span class="sfp-footer-social">
+				<?php foreach ( $sfp_social_merged as $sfp_service => $sfp_url ) :
+					if ( empty( $sfp_url ) ) continue;
+					$sfp_icon_file = get_stylesheet_directory() . '/assets/icons/' . $sfp_service . '.svg';
+					if ( ! file_exists( $sfp_icon_file ) ) continue;
+					$sfp_svg = file_get_contents( $sfp_icon_file );
+					$sfp_svg = preg_replace( '/<!--.*?-->/s', '', $sfp_svg );
+					$sfp_svg = preg_replace( '/width="24"/', 'width="16"', $sfp_svg, 1 );
+					$sfp_svg = preg_replace( '/height="24"/', 'height="16"', $sfp_svg, 1 );
 					?>
-					<a href="<?php echo esc_url( $cop_social_url ); ?>" aria-label="<?php echo esc_attr( ucfirst( $cop_service ) ); ?>" target="_blank" rel="noopener noreferrer"><?php echo $cop_svg; // phpcs:ignore -- static trusted SVG ?></a>
+					<a href="<?php echo esc_url( $sfp_url ); ?>" aria-label="<?php echo esc_attr( ucfirst( $sfp_service ) ); ?>" target="_blank" rel="noopener noreferrer"><?php echo $sfp_svg; // phpcs:ignore ?></a>
 				<?php endforeach; ?>
 			</span>
 		</div>

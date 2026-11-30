@@ -1,171 +1,134 @@
 <?php
-/**
- * Homepage hero — two different designs selected by tournament phase,
- * both decompiled from the 06-standalone bundle (confirmed by serving
- * handoff/06-standalone/ and opening each standalone page directly, not
- * just reading source):
- *
- * - Preseason: CountdownHero from ui_kits/site-desktop/HomeAlt.jsx —
- *   confirmed as "03 Homepage - Preseason.html"'s actual lead section
- *   (HomePreseason.jsx composes CountdownHero → FieldFormat →
- *   SponsorRibbon → PresentingBand → SponsorWall). Single-column,
- *   centered, countdown tiles, "Future NBA on display" title, merged
- *   "28 programs · 5 series" + "Defending champion" tags inline.
- * - In-tournament / recap: HomeHero.jsx — confirmed as "01 Desktop
- *   Site.html"'s composed default homepage lead section. Two-column,
- *   left-aligned, "City of Palms / Classic" title, no countdown, a
- *   separate "Defending champion" result panel on the right.
- *
- * Countdown tiles only render in the preseason phase — once
- * tournament_start passes they'd freeze at 00:00:00:00 and the caption
- * would still say "counting down", which is nonsensical mid-tournament.
- *
- * "Defending champion: Paul VI Catholic (Va.), beat Stepinac 57–53" is
- * the prototype's own literal text in both designs. Per user instruction
- * (2026-10-09) kept as-is pending client confirmation — neither the
- * client's real site's Past Winners page nor Client Assets/Donnie
- * Information/cop 2025 how they finished.pdf confirms this specific
- * result (both schools ARE real 2025 Traditional Bracket participants
- * per that PDF, just not the confirmed champion/score). See
- * [[reference_real_site]].
- *
- * Panel content now reads from cop_2025_championship() (inc/template-tags.php),
- * 2026-10-24 — same result, same fallback text, but editable in wp-admin
- * instead of hardcoded here. Fields live on Site Settings → Last Year tab
- * (not the `/year/2025/` page — tried that first, but moved per user
- * decision since this data never actually renders on that page itself,
- * only here and on the homepage's Last Year's Championship card; Site
- * Settings is also where that card's own rankings/leaders sidebar fields
- * already live, so one screen covers the whole section now). See
- * blocks/last-year-championship/render.php, which reads the same fields.
- */
-
 defined( 'ABSPATH' ) || exit;
 
-$cop_year_id = get_field( 'current_year', 'option' );
+$sfp_name    = function_exists( 'get_field' ) ? ( get_field( 'developer_name', 'option' ) ?: 'Amit Gairola' ) : 'Amit Gairola';
+$sfp_role    = function_exists( 'get_field' ) ? ( get_field( 'hero_role', 'option' ) ?: 'PHP & WordPress Developer' ) : 'PHP & WordPress Developer';
+$sfp_heading = function_exists( 'get_field' ) ? ( get_field( 'hero_heading', 'option' ) ?: 'Building WordPress<br>Solutions That Scale.' ) : 'Building WordPress<br>Solutions That Scale.';
+$sfp_sub     = function_exists( 'get_field' ) ? ( get_field( 'hero_subtext', 'option' ) ?: 'Custom themes, plugins, REST APIs &amp; AI-powered workflows. PHP &amp; WordPress Developer at Digital Suntech, Chandigarh.' ) : 'Custom themes, plugins, REST APIs &amp; AI-powered workflows. PHP &amp; WordPress Developer at Digital Suntech, Chandigarh.';
+$sfp_cta1_label = function_exists( 'get_field' ) ? ( get_field( 'hero_cta1_label', 'option' ) ?: 'View my work' ) : 'View my work';
+$sfp_cta1_href  = function_exists( 'get_field' ) ? ( get_field( 'hero_cta1_href', 'option' ) ?: '/projects/' ) : '/projects/';
+$sfp_cta2_label = function_exists( 'get_field' ) ? ( get_field( 'hero_cta2_label', 'option' ) ?: 'Get in touch' ) : 'Get in touch';
+$sfp_cta2_href  = function_exists( 'get_field' ) ? ( get_field( 'hero_cta2_href', 'option' ) ?: '/contact/' ) : '/contact/';
 
-$cop_team_posts = get_posts( array(
-	'post_type'      => 'cop_team',
-	'posts_per_page' => -1,
-	'post_status'    => 'publish',
-	'tax_query'      => $cop_year_id ? array( array(
-		'taxonomy' => 'cop_year',
-		'field'    => 'term_id',
-		'terms'    => (int) $cop_year_id,
-	) ) : array(),
-) );
-
-$cop_program_count = 0;
-$cop_series_seen   = array();
-foreach ( $cop_team_posts as $p ) {
-	$slugs = wp_get_object_terms( $p->ID, 'cop_series', array( 'fields' => 'slugs' ) );
-	if ( $slugs ) {
-		$cop_program_count++;
-		$cop_series_seen[ $slugs[0] ] = true;
-	}
+$sfp_tags_raw = function_exists( 'get_field' ) ? get_field( 'hero_tags', 'option' ) : array();
+if ( ! $sfp_tags_raw ) {
+	$sfp_tags_raw = array(
+		array( 'label' => 'WordPress',  'icon' => '' ),
+		array( 'label' => 'PHP',        'icon' => '' ),
+		array( 'label' => 'Astro',      'icon' => '' ),
+		array( 'label' => 'REST API',   'icon' => '' ),
+		array( 'label' => 'Gutenberg',  'icon' => '' ),
+		array( 'label' => 'n8n',        'icon' => '' ),
+		array( 'label' => 'CI/CD',      'icon' => '' ),
+	);
 }
+// Split name for typographic treatment + GSAP letter reveal
+$sfp_name_parts = explode( ' ', trim( $sfp_name ), 2 );
+$sfp_first_name = $sfp_name_parts[0] ?? $sfp_name;
+$sfp_last_name  = $sfp_name_parts[1] ?? '';
 
-$cop_milestone   = get_field( 'milestone', 'option' ) ?: '53rd Annual';
-$cop_date_label  = get_field( 'date_label', 'option' ) ?: 'Dec. 18–23, 2026';
-$cop_tickets_url = home_url( '/tickets/' );
-$cop_phase       = cop_current_phase();
-
-// "53rd Annual" (the kicker's ordinal form) -> "53 years" (the preseason
-// lede's cardinal form, matching HomeAlt.jsx's "Fifty years of..."
-// structure with the real figure substituted for its hardcoded "Fifty").
-$cop_milestone_years = preg_match( '/\d+/', $cop_milestone, $m ) ? $m[0] . ' years' : $cop_milestone;
+// Build letter spans for GSAP reveal — guard against redeclaration
+if ( ! function_exists( 'sfp_letter_spans' ) ) {
+function sfp_letter_spans( $word ) {
+	$output = '';
+	$chars  = function_exists( 'mb_str_split' ) ? mb_str_split( $word ) : str_split( $word );
+	$i      = 0;
+	foreach ( $chars as $char ) {
+		if ( $char === ' ' ) {
+			$output .= '<span class="sfp-hero__letter sfp-hero__letter--space" aria-hidden="true">&nbsp;</span>';
+		} else {
+			// --i drives the CSS stagger delay when GSAP is absent
+			$output .= '<span class="sfp-hero__letter" aria-hidden="true" style="--i:' . $i . '">' . esc_html( $char ) . '</span>';
+			$i++;
+		}
+	}
+	return $output;
+}
+} // end if !function_exists
 ?>
-<section class="cop-hero<?php echo $cop_phase === 'preseason' ? '' : ' cop-hero--split'; ?>">
-	<div class="cop-hero__bg">
-		<img src="<?php echo esc_url( get_stylesheet_directory_uri() . '/assets/images/hero-preseason.webp' ); ?>" alt="City of Palms Classic basketball tournament — FSW Arena, Fort Myers, Florida" />
+<section class="sfp-hero alignfull">
+	<div class="sfp-hero__inner">
+		<div class="sfp-hero__content">
+
+			<p class="sfp-hero__eyebrow">
+				<?php echo esc_html( $sfp_role ); ?>
+			</p>
+
+			<h1 class="sfp-hero__heading sfp-display" aria-label="<?php echo esc_attr( $sfp_name ); ?>">
+				<span class="sfp-hero__word">
+					<?php echo sfp_letter_spans( $sfp_first_name ); // phpcs:ignore -- output escaped inside ?>
+				</span>
+				<?php if ( $sfp_last_name ) : ?><br>
+				<strong>
+					<span class="sfp-hero__word">
+						<?php echo sfp_letter_spans( $sfp_last_name ); // phpcs:ignore ?>
+					</span>
+				</strong>
+				<?php endif; ?>
+			</h1>
+
+			<div class="sfp-hero__meta">
+				<span class="sfp-hero__role-label">PHP &amp; WordPress Developer</span>
+				<span class="sfp-hero__meta-sep" aria-hidden="true"></span>
+				<span class="sfp-hero__location-label">Chandigarh, India</span>
+			</div>
+
+			<p class="sfp-hero__sub"><?php echo wp_kses_post( $sfp_sub ); ?></p>
+
+			<div class="sfp-hero__actions">
+				<a class="sfp-btn-brand" href="<?php echo esc_url( home_url( $sfp_cta1_href ) ); ?>"><?php echo esc_html( $sfp_cta1_label ); ?></a>
+				<a class="sfp-btn-ghost" href="<?php echo esc_url( home_url( $sfp_cta2_href ) ); ?>"><?php echo esc_html( $sfp_cta2_label ); ?></a>
+			</div>
+
+			<div class="sfp-hero__tags">
+				<?php foreach ( $sfp_tags_raw as $sfp_t ) : ?>
+					<span class="sfp-tag"><?php echo esc_html( $sfp_t['label'] ); ?></span>
+				<?php endforeach; ?>
+			</div>
+
+		</div>
+
+		<div class="sfp-hero__visual" aria-hidden="true">
+			<!-- Energy rings — animated via GSAP on scroll, clipped by hero overflow:hidden -->
+			<div class="sfp-hero__rings" aria-hidden="true">
+				<div class="sfp-hero__ring sfp-hero__ring--1"></div>
+				<div class="sfp-hero__ring sfp-hero__ring--2"></div>
+				<div class="sfp-hero__ring sfp-hero__ring--3"></div>
+			</div>
+			<div class="sfp-hero__code-window">
+				<div class="sfp-hero__code-bar">
+					<span class="sfp-hero__dot sfp-hero__dot--red"></span>
+					<span class="sfp-hero__dot sfp-hero__dot--yellow"></span>
+					<span class="sfp-hero__dot sfp-hero__dot--green"></span>
+					<span class="sfp-hero__code-filename">developer.php</span>
+				</div>
+				<pre class="sfp-hero__code sfp-mono"><code><span class="sfp-code__tag">&lt;?php</span>
+
+<span class="sfp-code__kw">class</span> <span class="sfp-code__prop">Developer</span> {
+  <span class="sfp-code__kw">public</span> <span class="sfp-code__kw">string</span> <span class="sfp-code__prop">$name</span>      = <span class="sfp-code__str">'<?php echo esc_html( $sfp_name ); ?>'</span>;
+  <span class="sfp-code__kw">public</span> <span class="sfp-code__kw">string</span> <span class="sfp-code__prop">$company</span>   = <span class="sfp-code__str">'Digital Suntech'</span>;
+  <span class="sfp-code__kw">public</span> <span class="sfp-code__kw">string</span> <span class="sfp-code__prop">$location</span>  = <span class="sfp-code__str">'Chandigarh, IN'</span>;
+  <span class="sfp-code__kw">public</span> <span class="sfp-code__kw">bool</span>   <span class="sfp-code__prop">$available</span> = <span class="sfp-code__bool">true</span>;
+
+  <span class="sfp-code__kw">public</span> <span class="sfp-code__kw">array</span> <span class="sfp-code__prop">$stack</span> = [
+    <span class="sfp-code__str">'WordPress'</span>, <span class="sfp-code__str">'PHP'</span>, <span class="sfp-code__str">'Astro'</span>,
+    <span class="sfp-code__str">'REST API'</span>, <span class="sfp-code__str">'JavaScript'</span>, <span class="sfp-code__str">'n8n'</span>,
+  ];
+
+  <span class="sfp-code__kw">public function</span> <span class="sfp-code__prop">hire</span>(): <span class="sfp-code__kw">string</span> {
+    <span class="sfp-code__kw">return</span> <span class="sfp-code__str">'amitgairola20@gmail.com'</span>;
+  }
+}</code></pre>
+			</div>
+		</div>
 	</div>
-	<div class="cop-hero__scrim" aria-hidden="true"></div>
 
-	<?php if ( $cop_phase === 'preseason' ) : ?>
-
-		<div class="cop-hero__container">
-			<div class="cop-hero__kicker">
-				<span class="cop-hero__kicker-line"></span>
-				<span><?php echo esc_html( $cop_milestone . ' · ' . $cop_date_label . ' · Fort Myers' ); ?></span>
-				<span class="cop-hero__kicker-line"></span>
-			</div>
-
-			<h1 class="cop-hero__title"><?php echo cop_text( 'hero_preseason_title', 'Future <span>NBA</span><br />on display' ); ?></h1>
-
-			<p class="cop-hero__lede"><?php echo cop_text( 'hero_preseason_lede', esc_html( ucfirst( $cop_milestone_years ) ) . ' of the nation\'s #1 high school basketball tournament. Twenty-eight programs return to Suncoast Credit Union Arena December 18&#8211;23 &#8212; six days, five series, one championship.' ); ?></p>
-
-			<?php echo do_blocks( '<!-- wp:cop/countdown /-->' ); // phpcs:ignore ?>
-
-			<div class="cop-hero__actions">
-				<a class="cop-btn-gold" href="<?php echo esc_url( $cop_tickets_url ); ?>"><?php echo cop_icon( 'ticket', 16 ); ?> Get tickets</a>
-				<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/year/2025/' ) ); ?>">2025 results <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
-				<div class="cop-hero__watch-cta">
-					<a class="cop-btn-ghost cop-btn-ghost--lg" href="<?php echo esc_url( home_url( '/watch/' ) ); ?>"><?php echo cop_icon( 'tv', 16 ); ?> How to watch</a>
-					<span class="cop-hero__watch-note"><?php echo cop_text( 'hero_watch_note', '' ); ?></span>
-				</div>
-			</div>
-
-			<div class="cop-hero__tags">
-				<?php
-				cop_tag( $cop_program_count . ' programs · ' . count( $cop_series_seen ) . ' series', 'users' );
-				cop_tag( cop_text( 'hero_preseason_defending_champ', 'Defending champion: Paul VI Catholic (Va.)' ), 'trophy' );
-				cop_tag( cop_text( 'hero_preseason_venue', 'Suncoast Credit Union Arena' ), 'map-pin' );
-				cop_tag( cop_text( 'hero_preseason_broadcast_1', 'ESPN2' ), 'tv', 'broadcast' );
-				cop_tag( cop_text( 'hero_preseason_broadcast_2', 'NBA TV' ), 'tv', 'broadcast' );
-				?>
-			</div>
+	<!-- Scroll indicator — fades out as user scrolls -->
+	<div class="sfp-hero__scroll-hint" aria-hidden="true">
+		<div class="sfp-hero__scroll-mouse">
+			<div class="sfp-hero__scroll-wheel"></div>
 		</div>
+		<span class="sfp-hero__scroll-label">Scroll</span>
+	</div>
 
-	<?php else : ?>
-
-		<div class="cop-hero__bottom-fade" aria-hidden="true"></div>
-		<div class="cop-hero__inner">
-			<div class="cop-hero__main">
-				<div class="cop-hero__kicker">
-					<span class="cop-hero__kicker-line"></span>
-					<span><?php echo esc_html( $cop_milestone . ' · ' . $cop_date_label ); ?></span>
-				</div>
-
-				<h1 class="cop-hero__title"><?php echo cop_text( 'hero_tournament_title', 'City of Palms<br /><span>Classic</span>' ); ?></h1>
-
-				<p class="cop-hero__lede"><?php echo cop_text( 'hero_tournament_lede', 'Twenty-eight of the nation\'s best high school programs meet in Fort Myers for six days of basketball at Suncoast Credit Union Arena.' ); ?></p>
-
-				<div class="cop-hero__actions">
-					<a class="cop-btn-gold" href="<?php echo esc_url( $cop_tickets_url ); ?>"><?php echo cop_icon( 'ticket', 16 ); ?> Get tickets</a>
-					<a class="cop-btn-secondary" href="<?php echo esc_url( home_url( '/scores/' ) ); ?>">Full schedule <?php echo cop_icon( 'chevron-right', 15 ); ?></a>
-					<div class="cop-hero__watch-cta">
-					<a class="cop-btn-ghost cop-btn-ghost--lg" href="<?php echo esc_url( home_url( '/watch/' ) ); ?>"><?php echo cop_icon( 'tv', 16 ); ?> How to watch</a>
-					<span class="cop-hero__watch-note"><?php echo cop_text( 'hero_watch_note', '' ); ?></span>
-				</div>
-				</div>
-
-				<div class="cop-hero__tags">
-					<?php
-					cop_tag( $cop_date_label, 'calendar' );
-					cop_tag( $cop_program_count . ' ' . cop_text( 'hero_tournament_programs_label', 'programs' ), 'users' );
-					cop_tag( cop_text( 'hero_tournament_location', 'Fort Myers, Fla.' ), 'map-pin' );
-					cop_tag( cop_text( 'hero_tournament_broadcast_1', 'ESPN2' ), 'tv', 'broadcast' );
-					cop_tag( cop_text( 'hero_tournament_broadcast_2', 'NBA TV' ), 'tv', 'broadcast' );
-					?>
-				</div>
-			</div>
-
-			<?php $cop_y25 = cop_2025_championship(); ?>
-			<aside class="cop-hero__panel">
-				<div class="cop-hero__panel-eyebrow"><?php echo cop_text( 'hero_panel_eyebrow', 'Defending champion · 2025' ); ?></div>
-				<div class="cop-hero__panel-body">
-					<?php echo cop_icon( 'trophy', 30 ); // phpcs:ignore ?>
-					<div class="cop-hero__panel-text">
-						<span class="cop-hero__panel-team"><?php echo esc_html( $cop_y25['y25_champion_name'] ); ?></span>
-						<span class="cop-hero__panel-note">Beat <?php echo esc_html( $cop_y25['y25_runner_up_short_name'] ); ?> <?php echo esc_html( $cop_y25['y25_champion_score'] ); ?>&ndash;<?php echo esc_html( $cop_y25['y25_runner_up_score'] ); ?> in the final</span>
-					</div>
-				</div>
-				<div class="cop-hero__panel-actions">
-					<a class="cop-btn-gold" href="<?php echo esc_url( home_url( '/year/2025/' ) ); ?>">Championship box score</a>
-					<a class="cop-btn-secondary" href="<?php echo esc_url( $cop_tickets_url ); ?>">Tickets for 2026</a>
-				</div>
-			</aside>
-		</div>
-
-	<?php endif; ?>
 </section>

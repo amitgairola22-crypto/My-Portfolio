@@ -35,14 +35,13 @@
 				{ "name": "Grayscale", "slug": "grayscale", "colors": ["#000", "#fff"] }
 			],
 			"gradients": [
-				{ "name": "Gold", "slug": "gold", "gradient": "var(--grad-gold)" },
-				{ "name": "Chyron", "slug": "chyron", "gradient": "var(--grad-chyron)" }
+				{ "name": "Brand", "slug": "brand", "gradient": "var(--grad-brand)" }
 			],
 			"palette": [
-				{ "name": "Brand", "slug": "primary", "color": "var(--gold-500)" },
-				{ "name": "Brand Accent", "slug": "primary-accent", "color": "var(--gold-200)" },
-				{ "name": "Brand Alt", "slug": "primary-alt", "color": "var(--accent-500)" },
-				{ "name": "Brand Alt Accent", "slug": "primary-alt-accent", "color": "var(--accent-600)" },
+				{ "name": "Brand", "slug": "primary", "color": "var(--indigo-500)" },
+				{ "name": "Brand Accent", "slug": "primary-accent", "color": "var(--indigo-200)" },
+				{ "name": "Brand Alt", "slug": "primary-alt", "color": "var(--cyan-500)" },
+				{ "name": "Brand Alt Accent", "slug": "primary-alt-accent", "color": "var(--cyan-600)" },
 				{ "name": "Contrast", "slug": "main", "color": "var(--text-primary)" },
 				{ "name": "Contrast Accent", "slug": "main-accent", "color": "var(--n-200)" },
 				{ "name": "Base", "slug": "base", "color": "var(--n-950)" },
@@ -101,7 +100,7 @@
 				{ "name": "4xl", "size": "var(--sp-10)", "slug": "xxxx-large" }
 			],
 			"units": ["px", "em", "rem", "vh", "vw", "%"],
-			"blockGap": true,
+			"blockGap": false,
 			"padding": true,
 			"margin": true
 		},
@@ -314,11 +313,10 @@
 	"customTemplates": [
 		{ "name": "page-no-title", "title": "Page (Full Width, No Title)", "postTypes": ["page", "ollie_pattern", "post"] },
 		{ "name": "page-with-sidebar", "title": "Page (With Sidebar)", "postTypes": ["post", "page"] },
-		{ "name": "page-bracket", "title": "Bracket", "postTypes": ["page"] },
-		{ "name": "page-scores", "title": "Scores", "postTypes": ["page"] },
-		{ "name": "page-tickets", "title": "Tickets", "postTypes": ["page"] },
 		{ "name": "page-about", "title": "About", "postTypes": ["page"] },
-		{ "name": "page-alumni", "title": "Alumni & Legacy", "postTypes": ["page"] }
+		{ "name": "page-projects", "title": "Projects", "postTypes": ["page"] },
+		{ "name": "page-contact", "title": "Contact", "postTypes": ["page"] },
+		{ "name": "page-articles", "title": "Articles", "postTypes": ["page"] }
 	],
 	"templateParts": [
 		{ "name": "header", "title": "Header", "area": "header" },

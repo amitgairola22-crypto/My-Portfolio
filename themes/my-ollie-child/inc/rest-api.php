@@ -1,122 +1,174 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-/* -----------------------------------------------------------------------
-   City of Palms — public REST API
-   GET /wp-json/cop/v1/ticker  → all current-year games, live-first order.
-   Polled by the score-strip view.js every 25 s during tournament mode.
-   Headers force no-cache so Convesio's full-page cache never serves stale
-   scores to the JS client.
------------------------------------------------------------------------ */
+/*
+ * Public REST API endpoints (all read-only, no auth required):
+ *   GET /wp-json/sfp/v1/projects        → all published projects
+ *   GET /wp-json/sfp/v1/projects/<id>   → single project
+ *   GET /wp-json/sfp/v1/stats           → portfolio summary stats
+ *   GET /wp-json/sfp/v1/settings        → public site settings
+ */
 
-add_action( 'rest_api_init', 'cop_rest_register_routes' );
-function cop_rest_register_routes() {
-	register_rest_route( 'cop/v1', '/ticker', array(
+add_action( 'rest_api_init', 'sfp_rest_register_routes' );
+function sfp_rest_register_routes() {
+
+	register_rest_route( 'sfp/v1', '/projects', array(
 		'methods'             => WP_REST_Server::READABLE,
-		'callback'            => 'cop_rest_ticker',
+		'callback'            => 'sfp_rest_projects',
+		'permission_callback' => '__return_true',
+		'args'                => array(
+			'category' => array( 'type' => 'string', 'default' => '' ),
+			'stack'    => array( 'type' => 'string', 'default' => '' ),
+			'featured' => array( 'type' => 'boolean', 'default' => false ),
+		),
+	) );
+
+	register_rest_route( 'sfp/v1', '/projects/(?P<id>\d+)', array(
+		'methods'             => WP_REST_Server::READABLE,
+		'callback'            => 'sfp_rest_single_project',
+		'permission_callback' => '__return_true',
+		'args'                => array(
+			'id' => array( 'validate_callback' => function( $v ) { return is_numeric( $v ); } ),
+		),
+	) );
+
+	register_rest_route( 'sfp/v1', '/stats', array(
+		'methods'             => WP_REST_Server::READABLE,
+		'callback'            => 'sfp_rest_stats',
+		'permission_callback' => '__return_true',
+	) );
+
+	register_rest_route( 'sfp/v1', '/settings', array(
+		'methods'             => WP_REST_Server::READABLE,
+		'callback'            => 'sfp_rest_settings',
 		'permission_callback' => '__return_true',
 	) );
 }
 
-function cop_rest_ticker( WP_REST_Request $request ): WP_REST_Response {
-	$year_option = get_field( 'current_year', 'option' );
-	$tax_q = $year_option ? array( array(
-		'taxonomy' => 'cop_year',
-		'field'    => 'term_id',
-		'terms'    => (int) $year_option,
-	) ) : array();
+function sfp_rest_projects( WP_REST_Request $request ): WP_REST_Response {
+	$tax_query = array();
 
-	$posts = get_posts( array(
-		'post_type'      => 'cop_game',
-		'posts_per_page' => -1,
-		'post_status'    => 'publish',
-		'orderby'        => 'meta_value_num',
-		'meta_key'       => 'game_number',
-		'order'          => 'ASC',
-		'tax_query'      => $tax_q,
-	) );
-
-	$games = array();
-	foreach ( $posts as $post ) {
-		$id     = $post->ID;
-		$status = get_field( 'status', $id ) ?: 'scheduled';
-
-		$teams   = cop_get_teams( $id );
-		$home_id = $teams['home'] ?? null;
-		$away_id = $teams['away'] ?? null;
-
-		$home_score = get_field( 'home_score', $id );
-		$away_score = get_field( 'away_score', $id );
-		$period     = get_field( 'period',     $id );
-		$clock      = get_field( 'clock',      $id );
-		$tipoff_raw = get_field( 'tipoff',     $id );
-
-		$home_abbr = '';
-		$away_abbr = '';
-		if ( $home_id ) {
-			$sn = get_field( 'short_name', $home_id );
-			$home_abbr = mb_strtoupper( $sn ?: get_the_title( $home_id ) );
-		}
-		if ( $away_id ) {
-			$sn = get_field( 'short_name', $away_id );
-			$away_abbr = mb_strtoupper( $sn ?: get_the_title( $away_id ) );
-		}
-		if ( ! $home_abbr && ! $away_abbr ) {
-			$home_abbr = cop_matchup_label( $id ) ?: '—';
-		}
-
-		$home_winner = false;
-		$away_winner = false;
-		if ( $status === 'final' && $home_score !== null && $away_score !== null ) {
-			$home_winner = (int) $home_score > (int) $away_score;
-			$away_winner = ! $home_winner;
-		}
-
-		// Status label for the ticker tile
-		if ( $status === 'in_progress' ) {
-			$status_label = $period ? 'Q' . $period . ( $clock ? ' ' . $clock : '' ) : 'LIVE';
-		} elseif ( $status === 'final' ) {
-			$status_label = 'FINAL';
-		} else {
-			$tipoff_display = '';
-			if ( $tipoff_raw ) {
-				$dt = false;
-				foreach ( array( 'd/m/Y g:i a', 'Y-m-d H:i:s', 'Y-m-d H:i' ) as $fmt ) {
-					$dt = DateTime::createFromFormat( $fmt, $tipoff_raw, new DateTimeZone( 'America/New_York' ) );
-					if ( $dt ) break;
-				}
-				if ( $dt ) $tipoff_display = $dt->format( 'g:i A' );
-			}
-			$status_label = $tipoff_display ?: '—';
-		}
-
-		$games[] = array(
-			'id'           => $id,
-			'game_number'  => (int) get_field( 'game_number', $id ),
-			'status'       => $status,
-			'status_label' => $status_label,
-			'home_score'   => $home_score !== null && $home_score !== '' ? (int) $home_score : null,
-			'away_score'   => $away_score !== null && $away_score !== '' ? (int) $away_score : null,
-			'home_abbr'    => $home_abbr,
-			'away_abbr'    => $away_abbr,
-			'home_winner'  => $home_winner,
-			'away_winner'  => $away_winner,
+	if ( $request['category'] ) {
+		$tax_query[] = array(
+			'taxonomy' => 'sfp_project_category',
+			'field'    => 'slug',
+			'terms'    => sanitize_text_field( $request['category'] ),
+		);
+	}
+	if ( $request['stack'] ) {
+		$tax_query[] = array(
+			'taxonomy' => 'sfp_stack',
+			'field'    => 'slug',
+			'terms'    => sanitize_text_field( $request['stack'] ),
 		);
 	}
 
-	$tz  = new DateTimeZone( 'America/New_York' );
-	$now = new DateTime( 'now', $tz );
+	$meta_query = array();
+	if ( $request['featured'] ) {
+		$meta_query[] = array(
+			'key'   => 'featured',
+			'value' => '1',
+		);
+	}
 
-	$response = new WP_REST_Response( array(
-		'updated_at'       => $now->format( 'g:i A' ) . ' ET',
-		'updated_at_epoch' => $now->getTimestamp(),
-		'games'            => $games,
+	$posts = get_posts( array(
+		'post_type'      => 'sfp_project',
+		'posts_per_page' => -1,
+		'post_status'    => 'publish',
+		'orderby'        => 'menu_order',
+		'order'          => 'ASC',
+		'tax_query'      => $tax_query ?: array(),
+		'meta_query'     => $meta_query ?: array(),
+	) );
+
+	$projects = array_map( 'sfp_format_project', $posts );
+
+	return new WP_REST_Response( array(
+		'total'    => count( $projects ),
+		'projects' => $projects,
 	), 200 );
+}
 
-	// Force no-cache so Convesio / CDN never serves a stale snapshot
-	$response->header( 'Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0' );
-	$response->header( 'Pragma',        'no-cache' );
-	$response->header( 'Expires',       '0' );
+function sfp_rest_single_project( WP_REST_Request $request ): WP_REST_Response {
+	$id   = (int) $request['id'];
+	$post = get_post( $id );
 
-	return $response;
+	if ( ! $post || $post->post_type !== 'sfp_project' || $post->post_status !== 'publish' ) {
+		return new WP_REST_Response( array( 'message' => 'Not found' ), 404 );
+	}
+
+	return new WP_REST_Response( sfp_format_project( $post, true ), 200 );
+}
+
+function sfp_format_project( WP_Post $post, bool $full = false ): array {
+	$id  = $post->ID;
+	$out = array(
+		'id'          => $id,
+		'slug'        => $post->post_name,
+		'title'       => get_the_title( $id ),
+		'excerpt'     => get_the_excerpt( $post ),
+		'url'         => get_permalink( $id ),
+		'featured'    => (bool) get_field( 'featured', $id ),
+		'live_url'    => get_field( 'live_url', $id ) ?: '',
+		'repo_url'    => get_field( 'repo_url', $id ) ?: '',
+		'year'        => (int) ( get_field( 'project_year', $id ) ?: gmdate( 'Y' ) ),
+		'stack'       => wp_get_post_terms( $id, 'sfp_stack', array( 'fields' => 'names' ) ) ?: array(),
+		'categories'  => wp_get_post_terms( $id, 'sfp_project_category', array( 'fields' => 'names' ) ) ?: array(),
+		'thumbnail'   => '',
+	);
+
+	$thumb = get_post_thumbnail_id( $id );
+	if ( $thumb ) {
+		$img  = wp_get_attachment_image_src( $thumb, 'large' );
+		if ( $img ) $out['thumbnail'] = $img[0];
+	}
+
+	if ( $full ) {
+		$out['content'] = apply_filters( 'the_content', $post->post_content );
+		$out['gallery'] = sfp_project_gallery( $id );
+	}
+
+	return $out;
+}
+
+function sfp_project_gallery( int $id ): array {
+	$gallery = get_field( 'gallery', $id );
+	if ( ! $gallery || ! is_array( $gallery ) ) return array();
+	return array_map( function( $img ) {
+		return array(
+			'url' => is_array( $img ) ? ( $img['url'] ?? '' ) : (string) $img,
+			'alt' => is_array( $img ) ? ( $img['alt'] ?? '' ) : '',
+		);
+	}, $gallery );
+}
+
+function sfp_rest_stats( WP_REST_Request $request ): WP_REST_Response {
+	$project_count = wp_count_posts( 'sfp_project' )->publish ?? 0;
+	$post_count    = wp_count_posts( 'post' )->publish ?? 0;
+	$stack_count   = wp_count_terms( array( 'taxonomy' => 'sfp_stack' ) );
+
+	return new WP_REST_Response( array(
+		'projects'      => (int) $project_count,
+		'articles'      => (int) $post_count,
+		'technologies'  => is_wp_error( $stack_count ) ? 0 : (int) $stack_count,
+	), 200 );
+}
+
+function sfp_rest_settings( WP_REST_Request $request ): WP_REST_Response {
+	$name     = function_exists( 'get_field' ) ? get_field( 'developer_name', 'option' ) : '';
+	$tagline  = function_exists( 'get_field' ) ? get_field( 'tagline', 'option' ) : '';
+	$bio      = function_exists( 'get_field' ) ? get_field( 'bio', 'option' ) : '';
+	$location = function_exists( 'get_field' ) ? get_field( 'location', 'option' ) : '';
+	$email    = function_exists( 'get_field' ) ? get_field( 'contact_email', 'option' ) : '';
+	$social   = function_exists( 'get_field' ) ? get_field( 'social_links', 'option' ) : array();
+
+	return new WP_REST_Response( array(
+		'name'     => $name    ?: 'Developer Name',
+		'tagline'  => $tagline ?: 'Build the web. Own the stack.',
+		'bio'      => $bio     ?: '',
+		'location' => $location ?: '',
+		'email'    => $email   ?: '',
+		'social'   => is_array( $social ) ? $social : array(),
+		'site_url' => home_url(),
+	), 200 );
 }

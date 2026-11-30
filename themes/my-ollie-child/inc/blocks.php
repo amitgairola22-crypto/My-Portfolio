@@ -1,8 +1,8 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
-add_action( 'init', 'cop_register_blocks' );
-function cop_register_blocks() {
+add_action( 'init', 'sfp_register_blocks' );
+function sfp_register_blocks() {
 	$blocks_dir = get_stylesheet_directory() . '/blocks';
 	if ( ! is_dir( $blocks_dir ) ) {
 		return;
